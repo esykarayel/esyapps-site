@@ -48,7 +48,7 @@ Inter and Fraunces are bundled by `next/font`. `next/font/google` fetches fonts 
 ## Deployment — GM owns this step
 
 1. Import `esykarayel/esyapps-site` into a **new** Vercel project, root directory repository root. Do not attach it to AutoNarrate's project.
-2. Framework: Next.js. Install: `npm ci`; build: `npm run build`; output: `out`. No environment variables or secrets are needed.
+2. Framework preset: **Other** (ramework: null in vercel.json); the source is still Next.js. Install: `npm ci`; build: `npm run build`; output: `out`. No environment variables or secrets are needed.
 3. Keep Vercel Analytics, Speed Insights and other injected integrations off. Do not enable a production Toolbar. Review Preview-only Toolbar injection separately when measuring third-party requests.
 4. `vercel.json` supplies clean URLs and exact HTTP 301 redirects. `next.config.ts` keeps the corresponding redirect definitions, but deliberately does not enable `redirects()` with `output:'export'`: Next static export cannot execute redirects. Do not remove static output merely to enable them.
 5. Check Preview's `/`, `/tr`, `/de`, `/fr`, `/es`, their privacy/terms routes, `/robots.txt`, `/sitemap.xml`, `/og.png`, and `/autonarrate` / `/hyathlete` redirects. Vercel Preview can set an `X-Robots-Tag: noindex`; verify the **production** domain is indexable after release.
