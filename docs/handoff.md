@@ -92,7 +92,7 @@ These are proposals, not an approved registered logo. Website remains a text wor
 
 `next.config.ts` includes matching redirect definitions, but `redirects()` is not enabled: [Next static export explicitly does not support runtime redirects](https://nextjs.org/docs/app/guides/static-exports). Enabling server redirects to satisfy that part literally would conflict with the required static-only architecture. The executable rules live in Vercel host configuration; GM verifies them on Preview/production. [Vercel redirect documentation](https://vercel.com/docs/routing/redirects).
 
-GM: import this **separate repo** into a new Vercel project; Next.js preset, `npm ci`, `npm run build`, output `out`. No env vars. Disable optional analytics/injected third-party integrations. Add both domains, make apex primary, verify www direction is 301 and no loop. Provide Preview URL. Never alter AutoNarrate's project settings for this work.
+GM: import this **separate repo** into a new Vercel project; **Other** preset (ramework: null), `npm ci`, `npm run build`, output `out`. No env vars. Disable optional analytics/injected third-party integrations. Add both domains, make apex primary, verify www direction is 301 and no loop. Provide Preview URL. Never alter AutoNarrate's project settings for this work.
 
 ## DNS — Elif only
 
