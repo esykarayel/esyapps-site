@@ -6,6 +6,8 @@ Ready for review and release through GM's existing Vercel project. **The custom-
 
 ## Changes requested by Elif
 
+Latest color preference: orange replaces green throughout the website, including the approved wordmark and OG card. Warm peach panels replace green-tinted surfaces; the light desktop layout and all text remain unchanged.
+
 - Replace the dark presentation with a light, spacious desktop website. The page now has a two-column hero, persistent header navigation, About, Products, Vision & Mission, and Contact. Small-screen layouts remain supported.
 - Use the first **Editorial / Fraunces** logo. Elif approved it; it is now the site wordmark and is supplied as transparent SVG and PNG.
 - Use **www.esyapps.com** as primary. This supersedes the initial apex preference: canonical/OG/sitemap use www and the code redirects apex → www. **GM must remove any opposite www → apex project redirect before release to avoid a loop.**
@@ -15,7 +17,7 @@ The independent hosting-only fix is [PR #1](https://github.com/esykarayel/esyapp
 
 ## Delivered
 
-- A light studio page: `#FAFAF6` background, `#182C25` text, emerald-family accents, Fraunces headings and Inter body. The desktop layout has a 1360px maximum content width and a three-column product area (the two YouTube cards share the third column); mobile uses one column.
+- A light studio page: `#FAFAF6` background, `#30241F` text, orange `#B94B0A` accents, Fraunces headings and Inter body. The desktop layout has a 1360px maximum content width and a three-column product area (the two YouTube cards share the third column); mobile uses one column.
 - Approved ESYAPPS wordmark, one-sentence introduction and Ankara, Türkiye. About adds factual product context. Vision and Mission are explicitly aims, not claims of achieved results. No legal entity designation, establishment date, team size, prices, reviews or invented usage counts.
 - AutoNarrate, HyAthlete Beta with email-only request, ESYTravels and Baby Bear Bobo. No social icons or external embeds. AI transparency paragraph and direct email contact.
 - English default `/`, then `/tr`, `/de`, `/fr`, `/es`; privacy and terms in all five languages. All authored copy in messages JSON. Each legal page is two factual paragraphs, not invented liability/retention/jurisdiction terms. Elif should review these factual notices before publication, particularly actual hosting settings.
@@ -53,17 +55,17 @@ No claims were added to make a translation sound more promotional. Product names
 
 ### Mobile Lighthouse — measured, not estimated
 
-Lighthouse **13.5.0**, 20 September 2026, 20:17–20:18 UTC. Production `out/` served on localhost using gzip and immutable Next asset caching; mobile 412×823, default Lighthouse simulated mobile throttling. A fresh headless Chrome process/profile for **each** language, no user extensions. **These are local production-export measurements, not Vercel Preview or live-domain scores.** Recheck after deployment.
+Lighthouse **13.5.0**, 20 September 2026, 20:38 UTC; German stability check at 20:40 UTC. Production `out/` served on localhost using gzip and immutable Next asset caching; mobile 412×823, default Lighthouse simulated mobile throttling. A fresh headless Chrome process/profile for **each** language, no user extensions. **These are local production-export measurements, not Vercel Preview or live-domain scores.** Recheck after deployment.
 
 | Page           | Performance | Accessibility | SEO | Report                                                  |
 | -------------- | ----------: | ------------: | --: | ------------------------------------------------------- |
-| English `/`    |          96 |           100 | 100 | [HTML](lighthouse/en.html) · [JSON](lighthouse/en.json) |
-| Türkçe `/tr`   |          94 |           100 | 100 | [HTML](lighthouse/tr.html) · [JSON](lighthouse/tr.json) |
+| English `/`    |          94 |           100 | 100 | [HTML](lighthouse/en.html) · [JSON](lighthouse/en.json) |
+| Türkçe `/tr`   |          96 |           100 | 100 | [HTML](lighthouse/tr.html) · [JSON](lighthouse/tr.json) |
 | Deutsch `/de`  |          94 |           100 | 100 | [HTML](lighthouse/de.html) · [JSON](lighthouse/de.json) |
-| Français `/fr` |          94 |           100 | 100 | [HTML](lighthouse/fr.html) · [JSON](lighthouse/fr.json) |
-| Español `/es`  |          94 |           100 | 100 | [HTML](lighthouse/es.html) · [JSON](lighthouse/es.json) |
+| Français `/fr` |          92 |           100 | 100 | [HTML](lighthouse/fr.html) · [JSON](lighthouse/fr.json) |
+| Español `/es`  |          93 |           100 | 100 | [HTML](lighthouse/es.html) · [JSON](lighthouse/es.json) |
 
-An earlier revision run reused one Chrome process: English scored 94 and subsequent languages 73–76. Running each language in a fresh process removed that order-dependent difference, without changing the site or throttling. The runner now isolates every language this way; the table reports the complete final run. Remaining opportunities include framework JS and font request chains; none of the final scores is below 90. Local lab scores are not real-user performance measurements.
+The orange revision had one low German performance sample (73), with accessibility and SEO still 100. Three fresh-process stability measurements returned 94, 94, 96; the German report above is their median (94), not the maximum. The initial sample and rerun scores are retained in `lighthouse/de-initial-orange.json` and `lighthouse/de-orange-reruns.json`. Settings and site code were unchanged between measurements. Local lab scores vary with the host and are not real-user measurements.
 
 ### Home-page screenshots
 
@@ -93,7 +95,7 @@ Original alternatives remain for reference:
 
 1. **Editorial** — Fraunces; closest relationship to AutoNarrate. [SVG](brand/01-editorial.svg) / [PNG](brand/01-editorial.png).
 2. **Studio** — spaced Inter; more neutral umbrella identity. [SVG](brand/02-studio.svg) / [PNG](brand/02-studio.png).
-3. **Two-tone** — emerald ESY, dark APPS. [SVG](brand/03-two-tone.svg) / [PNG](brand/03-two-tone.png).
+3. **Two-tone** — orange ESY, dark APPS. [SVG](brand/03-two-tone.svg) / [PNG](brand/03-two-tone.png).
 
 ## Redirects and Vercel ownership
 

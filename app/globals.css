@@ -3,10 +3,10 @@
   color-scheme: light;
   --bg: #fafaf6;
   --surface: #fff;
-  --text: #182c25;
-  --muted: #56655e;
-  --line: #d7dfd8;
-  --green: #17654c;
+  --text: #30241f;
+  --muted: #6b5b50;
+  --line: #e4d9ce;
+  --accent: #b94b0a;
 }
 * {
   box-sizing: border-box;
@@ -31,7 +31,7 @@ a:hover {
   text-underline-offset: 5px;
 }
 a:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent);
   outline-offset: 5px;
   border-radius: 2px;
 }
@@ -95,7 +95,7 @@ a {
   min-height: 28px;
 }
 .languages [aria-current] {
-  color: var(--green);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 6px;
   font-weight: 650;
@@ -134,7 +134,7 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--accent);
   flex-shrink: 0;
 }
 h1 {
@@ -161,7 +161,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 22px;
-  color: var(--green);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 600;
   padding-block: 12px;
@@ -172,15 +172,15 @@ h1 {
   justify-content: space-between;
   gap: 32px;
   padding: 15px 23px;
-  background: var(--green);
+  background: var(--accent);
   color: white;
   font-size: 13px;
   font-weight: 550;
   border-radius: 3px;
 }
 .studio-directory {
-  background: #eaf0e7;
-  border: 1px solid #dce4d7;
+  background: #fff0e1;
+  border: 1px solid #edd7bf;
   padding: 30px 32px;
 }
 .directory-links {
@@ -192,11 +192,11 @@ h1 {
   align-items: center;
   gap: 15px;
   padding: 17px 0;
-  border-top: 1px solid #cbd8cb;
+  border-top: 1px solid #e8c9aa;
 }
 .directory-number {
   font-size: 10px;
-  color: var(--green);
+  color: var(--accent);
 }
 .directory-links strong {
   font-family: var(--font-fraunces), Georgia, serif;
@@ -215,7 +215,7 @@ h1 {
   gap: 5px 20px;
   font-size: 10px;
   color: var(--muted);
-  border-top: 1px solid #cbd8cb;
+  border-top: 1px solid #e8c9aa;
   padding-top: 20px;
   margin-top: 5px;
 }
@@ -272,8 +272,8 @@ h1 {
   background: var(--surface);
 }
 .featured {
-  background: #eff5ef;
-  border-color: #c7d8c9;
+  background: #fff6ed;
+  border-color: #ecd0b3;
 }
 .card-top {
   display: flex;
@@ -302,7 +302,7 @@ h1 {
   margin: 25px 0 32px;
   list-style: none;
   font-size: 12px;
-  color: #405b4e;
+  color: #675040;
 }
 .features li {
   padding: 11px 0;
@@ -320,15 +320,15 @@ h1 {
   padding-top: 22px;
   font-size: 12px;
   font-weight: 650;
-  color: var(--green);
+  color: var(--accent);
 }
 .badge {
   font-size: 10px;
   padding: 2px 9px;
-  border: 1px solid #aac3ae;
+  border: 1px solid #d9ae89;
   border-radius: 20px;
-  color: var(--green);
-  background: #f0f6ee;
+  color: var(--accent);
+  background: #fff4e8;
 }
 .channel-stack {
   display: grid;
@@ -341,9 +341,9 @@ h1 {
   margin-bottom: 23px;
 }
 .purpose {
-  background: #edf1e9;
+  background: #fff1e4;
   padding: 34px 40px 46px;
-  border: 1px solid #dce4d7;
+  border: 1px solid #edd7bf;
 }
 .purpose .section-heading {
   padding: 0 0 32px;
@@ -357,11 +357,11 @@ h1 {
   display: grid;
   grid-template-columns: 34px 1fr;
   gap: 20px;
-  border-top: 1px solid #c7d4c6;
+  border-top: 1px solid #e7c7aa;
   padding-top: 29px;
 }
 .purpose-number {
-  color: var(--green);
+  color: var(--accent);
   font-family: var(--font-fraunces), Georgia, serif;
   font-size: 26px;
 }
@@ -403,7 +403,7 @@ h1 {
   align-items: center;
   gap: 25px;
   font-size: 24px;
-  color: var(--green);
+  color: var(--accent);
 }
 footer {
   border-top: 1px solid var(--line);
@@ -437,7 +437,7 @@ footer .languages {
   left: 16px;
   top: -100px;
   z-index: 10;
-  background: var(--green);
+  background: var(--accent);
   color: white;
   padding: 12px 20px;
 }
@@ -451,7 +451,7 @@ footer .languages {
 }
 .legal .back {
   font-size: 12px;
-  color: var(--green);
+  color: var(--accent);
   display: inline-block;
   margin-bottom: 55px;
   padding: 8px 0;
