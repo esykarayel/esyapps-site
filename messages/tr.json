@@ -122,5 +122,15 @@
       "title": "Misyonumuz",
       "description": "Misyonumuz, fikirleri anlaşılır uygulamalara ve içeriklere dönüştürmek. AI kullanımımız konusunda şeffaf kalarak belirli ihtiyaçlara yanıt vermeyi, ürünlerimizin ne yaptığını anlatmayı ve onları geri bildirimlerle geliştirmeyi amaçlıyoruz."
     }
+  },
+  "visual": {
+    "label": "ESYAPPS stüdyosunun görsel kompozisyonu: video, ses, antrenman ve hikâyeler.",
+    "idea": "Fikirler harekete geçiyor",
+    "script": "Senaryo",
+    "voice": "Ses",
+    "video": "Video",
+    "training": "Antrenman",
+    "stories": "Hikâyeler",
+    "caption": "Uygulamalar. İçerikler. Tek bir yaratıcı stüdyo."
   }
 }

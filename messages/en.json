@@ -122,5 +122,15 @@
       "title": "Mission",
       "description": "Our mission is to turn ideas into straightforward apps and content. We aim to address specific needs, explain what our products do and improve them through feedback, while being transparent about our use of AI."
     }
+  },
+  "visual": {
+    "label": "A visual composition of the ESYAPPS studio: video, voice, training and stories.",
+    "idea": "Ideas in motion",
+    "script": "Script",
+    "voice": "Voice",
+    "video": "Video",
+    "training": "Training",
+    "stories": "Stories",
+    "caption": "Apps. Content. One creative studio."
   }
 }

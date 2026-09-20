@@ -1,12 +1,14 @@
-# Codex → GM: ESYAPPS light desktop revision — hazır
+# Codex → GM: ESYAPPS gray/orange visual studio revision — hazır
 
-Date: 20 September 2026. Repository: https://github.com/esykarayel/esyapps-site
+Date: 21 September 2026 (Türkiye). Repository: https://github.com/esykarayel/esyapps-site
 
 Ready for review and release through GM's existing Vercel project. **The custom-domain launch is not verified.** Codex did not create another Vercel project, connect domains, modify DNS, or use Search Console. Branch pushes trigger the existing project's automatic previews.
 
 ## Changes requested by Elif
 
-Latest visual preference: a more serious, neutral gray design. Cool gray backgrounds and panels, anthracite wordmark/headings/buttons, firmer borders and restrained orange detail accents replace the orange/peach presentation. The approved first wordmark shape and all authored copy remain unchanged.
+Latest visual preference: a serious gray design with stronger orange accents, original graphics and tasteful animation. The cool gray page, anthracite wordmark and firm borders remain; an orange headline line and primary button, a dark illustrated studio composition, four product illustrations and a contrasting Vision/Mission section add visual emphasis. The approved first wordmark shape and product claims remain unchanged. New artwork labels are translated in all five message files.
+
+Elif explicitly requested graphics and animation in the latest message, superseding the original no-illustration/no-animation brief. The artwork is original SVG/CSS, not external imagery, screenshots of unbuilt features or charts of invented user data. The hero connects video, voice, training and stories; product artwork depicts video frames, a running track/pulse, a globe and an open book. CSS intro animations finish within four seconds, do not loop, and respect `prefers-reduced-motion`. Card hover/focus effects also respect that preference. No animation package or runtime external request was added.
 
 - Replace the dark presentation with a light, spacious desktop website. The page now has a two-column hero, persistent header navigation, About, Products, Vision & Mission, and Contact. Small-screen layouts remain supported.
 - Use the first **Editorial / Fraunces** logo. Elif approved it; it is now the site wordmark and is supplied as transparent SVG and PNG.
@@ -17,7 +19,7 @@ The independent hosting-only fix is [PR #1](https://github.com/esykarayel/esyapp
 
 ## Delivered
 
-- A light studio page: `#F2F3F5` background, `#242830` text, cool gray panels and restrained orange `#B94B0A` details, Fraunces headings and Inter body. The desktop layout has a 1360px maximum content width and a three-column product area (the two YouTube cards share the third column); mobile uses one column.
+- A light studio page: `#F2F3F5` background, `#242830` text, cool gray panels, dark graphic/purpose sections and orange `#B94B0A` accents, Fraunces headings and Inter body. The desktop layout has a 1360px maximum content width, a two-column illustrated hero and a three-column product area (the two YouTube cards share the third column); mobile uses one column. A compact product index links to the relevant sections.
 - Approved ESYAPPS wordmark, one-sentence introduction and Ankara, Türkiye. About adds factual product context. Vision and Mission are explicitly aims, not claims of achieved results. No legal entity designation, establishment date, team size, prices, reviews or invented usage counts.
 - AutoNarrate, HyAthlete Beta with email-only request, ESYTravels and Baby Bear Bobo. No social icons or external embeds. AI transparency paragraph and direct email contact.
 - English default `/`, then `/tr`, `/de`, `/fr`, `/es`; privacy and terms in all five languages. All authored copy in messages JSON. Each legal page is two factual paragraphs, not invented liability/retention/jurisdiction terms. Elif should review these factual notices before publication, particularly actual hosting settings.
@@ -55,17 +57,17 @@ No claims were added to make a translation sound more promotional. Product names
 
 ### Mobile Lighthouse — measured, not estimated
 
-Lighthouse **13.5.0**, 20 September 2026, 20:57 UTC. Production `out/` served on localhost using gzip and immutable Next asset caching; mobile 412×823, default Lighthouse simulated mobile throttling. A fresh headless Chrome process/profile for **each** language, no user extensions. **These are local production-export measurements, not Vercel Preview or live-domain scores.** Recheck after deployment.
+Lighthouse **13.5.0**, 20 September 2026, 21:15 UTC. Production `out/` served on localhost using gzip and immutable Next asset caching; mobile 412×823, default Lighthouse simulated mobile throttling. A fresh headless Chrome process/profile for **each** language, no user extensions. **These are local production-export measurements, not Vercel Preview or live-domain scores.** Recheck after deployment.
 
 | Page           | Performance | Accessibility | SEO | Report                                                  |
 | -------------- | ----------: | ------------: | --: | ------------------------------------------------------- |
 | English `/`    |          94 |           100 | 100 | [HTML](lighthouse/en.html) · [JSON](lighthouse/en.json) |
 | Türkçe `/tr`   |          94 |           100 | 100 | [HTML](lighthouse/tr.html) · [JSON](lighthouse/tr.json) |
-| Deutsch `/de`  |          93 |           100 | 100 | [HTML](lighthouse/de.html) · [JSON](lighthouse/de.json) |
-| Français `/fr` |          94 |           100 | 100 | [HTML](lighthouse/fr.html) · [JSON](lighthouse/fr.json) |
+| Deutsch `/de`  |          95 |           100 | 100 | [HTML](lighthouse/de.html) · [JSON](lighthouse/de.json) |
+| Français `/fr` |          95 |           100 | 100 | [HTML](lighthouse/fr.html) · [JSON](lighthouse/fr.json) |
 | Español `/es`  |          94 |           100 | 100 | [HTML](lighthouse/es.html) · [JSON](lighthouse/es.json) |
 
-These measurements cover the current neutral gray revision, one fresh-process run per language with identical default mobile throttling. All scores pass the requested 90 threshold. Older orange-revision diagnostic files retain explicit orange filenames and are not used for this table. Local lab scores vary with the host and are not real-user measurements.
+These measurements cover the current gray/orange graphics and motion revision, one fresh-process run per language with identical default mobile throttling. All scores pass the requested 90 threshold. Older orange-revision diagnostic files retain explicit orange filenames and are not used for this table. Local lab scores vary with the host and are not real-user measurements.
 
 ### Home-page screenshots
 

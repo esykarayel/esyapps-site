@@ -122,5 +122,15 @@
       "title": "Misión",
       "description": "Nuestra misión es convertir ideas en aplicaciones y contenido fáciles de entender. Buscamos atender necesidades concretas, explicar qué hacen nuestros productos y mejorarlos con los comentarios recibidos, siendo transparentes sobre nuestro uso de la IA."
     }
+  },
+  "visual": {
+    "label": "Una composición visual del estudio ESYAPPS: vídeo, voz, entrenamiento e historias.",
+    "idea": "Ideas en movimiento",
+    "script": "Guion",
+    "voice": "Voz",
+    "video": "Vídeo",
+    "training": "Entrenamiento",
+    "stories": "Historias",
+    "caption": "Aplicaciones. Contenido. Un estudio creativo."
   }
 }

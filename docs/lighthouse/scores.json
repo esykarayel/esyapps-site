@@ -5,7 +5,7 @@
     "performance": 94,
     "accessibility": 100,
     "seo": 100,
-    "time": "2026-09-20T20:57:05.724Z",
+    "time": "2026-09-20T21:15:15.616Z",
     "version": "13.5.0"
   },
   {
@@ -14,25 +14,25 @@
     "performance": 94,
     "accessibility": 100,
     "seo": 100,
-    "time": "2026-09-20T20:57:16.278Z",
+    "time": "2026-09-20T21:15:24.423Z",
     "version": "13.5.0"
   },
   {
     "lang": "de",
     "url": "http://localhost:8091/de",
-    "performance": 93,
+    "performance": 95,
     "accessibility": 100,
     "seo": 100,
-    "time": "2026-09-20T20:57:26.686Z",
+    "time": "2026-09-20T21:15:33.303Z",
     "version": "13.5.0"
   },
   {
     "lang": "fr",
     "url": "http://localhost:8091/fr",
-    "performance": 94,
+    "performance": 95,
     "accessibility": 100,
     "seo": 100,
-    "time": "2026-09-20T20:57:39.270Z",
+    "time": "2026-09-20T21:15:41.937Z",
     "version": "13.5.0"
   },
   {
@@ -41,7 +41,7 @@
     "performance": 94,
     "accessibility": 100,
     "seo": 100,
-    "time": "2026-09-20T20:57:49.753Z",
+    "time": "2026-09-20T21:15:50.317Z",
     "version": "13.5.0"
   }
 ]

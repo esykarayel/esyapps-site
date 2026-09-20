@@ -122,5 +122,15 @@
       "title": "Mission",
       "description": "Unsere Mission ist es, Ideen in verständliche Apps und Inhalte zu verwandeln. Wir möchten konkrete Bedürfnisse aufgreifen, erklären, was unsere Produkte leisten, und sie durch Feedback verbessern. Dabei machen wir unsere Nutzung von KI transparent."
     }
+  },
+  "visual": {
+    "label": "Eine visuelle Komposition des ESYAPPS-Studios: Video, Stimme, Training und Geschichten.",
+    "idea": "Ideen in Bewegung",
+    "script": "Skript",
+    "voice": "Stimme",
+    "video": "Video",
+    "training": "Training",
+    "stories": "Geschichten",
+    "caption": "Apps. Inhalte. Ein kreatives Studio."
   }
 }

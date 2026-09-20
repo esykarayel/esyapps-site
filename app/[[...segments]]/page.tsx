@@ -9,6 +9,7 @@ import {
   type Page,
 } from "@/lib/content";
 import LanguageLinks from "@/components/LanguageLinks";
+import StudioVisual, { ProductGraphic } from "@/components/StudioVisual";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return languages.flatMap((lang) =>
@@ -112,7 +113,13 @@ export default async function Site({ params }: Props) {
                   <span className="marker" aria-hidden="true" />
                   {m.brand} · {m.hero.kicker}
                 </p>
-                <h1 id="hero-title">{m.hero.heading}</h1>
+                <h1 id="hero-title">
+                  {m.hero.heading.split("\n").map((line) => (
+                    <span className="hero-title-line" key={line}>
+                      {line}
+                    </span>
+                  ))}
+                </h1>
                 <p className="intro">{m.hero.description}</p>
                 <div className="hero-actions">
                   <a className="primary-link" href="#work">
@@ -124,38 +131,29 @@ export default async function Site({ params }: Props) {
                   </a>
                 </div>
               </div>
-              <div className="studio-directory">
-                <p className="eyebrow">{m.hero.panelLabel}</p>
-                <div className="directory-links">
-                  {[
-                    [m.autonarrate, "#autonarrate"],
-                    [m.hyathlete, "#hyathlete"],
-                    [m.travels, "#channels"],
-                    [m.bobo, "#channels"],
-                  ].map(([product, href], i) => {
-                    const p = product as typeof m.travels;
-                    return (
-                      <a href={href as string} key={p.name}>
-                        <span className="directory-number" aria-hidden="true">
-                          0{i + 1}
-                        </span>
-                        <span>
-                          <strong>{p.name}</strong>
-                          <span className="directory-category">
-                            {p.category}
-                          </span>
-                        </span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    );
-                  })}
-                </div>
-                <div className="studio-note">
-                  <p>{m.hero.location}</p>
-                  <p>{m.hero.focus}</p>
-                </div>
-              </div>
+              <StudioVisual labels={m.visual} brand={m.brand} />
             </section>
+            <nav className="studio-index" aria-label={m.hero.panelLabel}>
+              {[
+                { product: m.autonarrate, href: "#autonarrate" },
+                { product: m.hyathlete, href: "#hyathlete" },
+                { product: m.travels, href: "#channels" },
+                { product: m.bobo, href: "#channels" },
+              ].map(({ product, href }, i) => (
+                <a href={href} key={product.name}>
+                  <span className="index-number" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <span>
+                    <strong>{product.name}</strong>
+                    <small>{product.category}</small>
+                  </span>
+                  <span className="index-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              ))}
+            </nav>
             <section id="about" className="about" aria-labelledby="about-title">
               <div>
                 <p className="eyebrow">{m.about.kicker}</p>
@@ -180,6 +178,7 @@ export default async function Site({ params }: Props) {
                       01
                     </span>
                   </div>
+                  <ProductGraphic kind="video" />
                   <h3>{m.autonarrate.name}</h3>
                   <p>{m.autonarrate.description}</p>
                   <ul className="features">
@@ -197,6 +196,7 @@ export default async function Site({ params }: Props) {
                     <span className="eyebrow">{m.hyathlete.category}</span>
                     <span className="badge">{m.hyathlete.status}</span>
                   </div>
+                  <ProductGraphic kind="training" />
                   <h3>{m.hyathlete.name}</h3>
                   <p>{m.hyathlete.description}</p>
                   <ul className="features">
@@ -218,6 +218,7 @@ export default async function Site({ params }: Props) {
                           0{i + 3}
                         </span>
                       </div>
+                      <ProductGraphic kind={i === 0 ? "travel" : "story"} />
                       <h3>{p.name}</h3>
                       <p>{p.description}</p>
                       <a className="card-link" href={p.href}>

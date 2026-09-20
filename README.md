@@ -43,7 +43,9 @@ With the QA server still running, run `npm run audit:mobile` in another terminal
 
 Inter and Fraunces are bundled by `next/font`. `next/font/google` fetches fonts **at build time only**, then serves them from `/_next/static/media/`. There is no browser font CDN request. Builds need access to the font provider and npm registry; visitors do not. OFL notices are in `docs/licenses/`.
 
-Elif selected the first, **Editorial / Fraunces**, wordmark. `npm run build` regenerates `public/logo.svg`, a static 1200×630 PNG wordmark OG card, and the original alternatives. SVG lettering is outlined, so it needs no installed fonts to display. The approved logo is available as transparent [SVG](docs/brand/approved-logo.svg) and [PNG](docs/brand/approved-logo.png). No stock artwork, invented symbol, third-party logo, animation or social icon is included.
+Elif selected the first, **Editorial / Fraunces**, wordmark. `npm run build` regenerates `public/logo.svg`, a static 1200×630 PNG wordmark OG card, and the original alternatives. SVG lettering is outlined, so it needs no installed fonts to display. The approved logo is available as transparent [SVG](docs/brand/approved-logo.svg) and [PNG](docs/brand/approved-logo.png). No stock artwork, third-party logo or social icon is included.
+
+Following Elif's latest request for more graphics and motion, `components/StudioVisual.tsx` adds original decorative SVG/CSS compositions for video, voice, training, travel and stories. These are conceptual artwork, not product screenshots or user measurements. `app/studio-visuals.css` keeps a cool gray/anthracite palette with orange accents. Intro animations finish within four seconds, do not loop, and are disabled by `prefers-reduced-motion`; card hover/focus movement is disabled there too. No animation library, canvas runtime or external asset is required. This approved direction supersedes the initial no-animation/no-illustration brief.
 
 ## Deployment — GM owns this step
 
