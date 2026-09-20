@@ -77,9 +77,17 @@ export default async function Site({ params }: Props) {
       </a>
       <header className="site-header shell">
         <a className="wordmark" href={home} aria-label={m.homeLabel}>
-          {m.brand}
+          <img src="/logo.svg" alt={m.brand} width="230" height="46" />
         </a>
-        {selector}
+        <div className="header-right">
+          {selector}
+          <nav className="main-nav" aria-label={m.nav.label}>
+            <a href={`${home}#about`}>{m.nav.about}</a>
+            <a href={`${home}#work`}>{m.nav.work}</a>
+            <a href={`${home}#purpose`}>{m.nav.purpose}</a>
+            <a href={`${home}#contact`}>{m.nav.contact}</a>
+          </nav>
+        </div>
       </header>
       <main id="main" className="shell">
         {page ? (
@@ -102,23 +110,61 @@ export default async function Site({ params }: Props) {
               <div>
                 <p className="eyebrow">
                   <span className="marker" aria-hidden="true" />
-                  {m.hero.kicker}
+                  {m.brand} · {m.hero.kicker}
                 </p>
-                <h1 id="hero-title">
-                  {m.brand}
-                  <span className="accent" aria-hidden="true">
-                    .
-                  </span>
-                </h1>
+                <h1 id="hero-title">{m.hero.heading}</h1>
                 <p className="intro">{m.hero.description}</p>
-                <a className="text-link" href="#work">
-                  {m.hero.cta} <span aria-hidden="true">↓</span>
-                </a>
+                <div className="hero-actions">
+                  <a className="primary-link" href="#work">
+                    {m.hero.cta} <span aria-hidden="true">↓</span>
+                  </a>
+                  <a className="text-link" href="#about">
+                    {m.hero.secondaryCta}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
-              <div className="studio-note">
-                <span className="note-rule" />
-                <p>{m.hero.location}</p>
-                <p>{m.hero.focus}</p>
+              <div className="studio-directory">
+                <p className="eyebrow">{m.hero.panelLabel}</p>
+                <div className="directory-links">
+                  {[
+                    [m.autonarrate, "#autonarrate"],
+                    [m.hyathlete, "#hyathlete"],
+                    [m.travels, "#channels"],
+                    [m.bobo, "#channels"],
+                  ].map(([product, href], i) => {
+                    const p = product as typeof m.travels;
+                    return (
+                      <a href={href as string} key={p.name}>
+                        <span className="directory-number" aria-hidden="true">
+                          0{i + 1}
+                        </span>
+                        <span>
+                          <strong>{p.name}</strong>
+                          <span className="directory-category">
+                            {p.category}
+                          </span>
+                        </span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    );
+                  })}
+                </div>
+                <div className="studio-note">
+                  <p>{m.hero.location}</p>
+                  <p>{m.hero.focus}</p>
+                </div>
+              </div>
+            </section>
+            <section id="about" className="about" aria-labelledby="about-title">
+              <div>
+                <p className="eyebrow">{m.about.kicker}</p>
+                <h2 id="about-title">{m.about.title}</h2>
+              </div>
+              <div className="about-copy">
+                {m.about.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
               </div>
             </section>
             <section id="work" className="work" aria-labelledby="work-title">
@@ -163,7 +209,7 @@ export default async function Site({ params }: Props) {
                     <span aria-hidden="true">↗</span>
                   </a>
                 </article>
-                <div className="channel-stack">
+                <div className="channel-stack" id="channels">
                   {[m.travels, m.bobo].map((p, i) => (
                     <article className="product channel" key={p.name}>
                       <div className="card-top">
@@ -181,6 +227,29 @@ export default async function Site({ params }: Props) {
                     </article>
                   ))}
                 </div>
+              </div>
+            </section>
+            <section
+              id="purpose"
+              className="purpose"
+              aria-labelledby="purpose-title"
+            >
+              <div className="section-heading">
+                <p className="eyebrow">{m.purpose.kicker}</p>
+                <h2 id="purpose-title">{m.purpose.title}</h2>
+              </div>
+              <div className="purpose-grid">
+                {[m.purpose.vision, m.purpose.mission].map((p, i) => (
+                  <article key={p.title}>
+                    <span className="purpose-number" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    <div>
+                      <h3>{p.title}</h3>
+                      <p>{p.description}</p>
+                    </div>
+                  </article>
+                ))}
               </div>
             </section>
             <section className="transparency">

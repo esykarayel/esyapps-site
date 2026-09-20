@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://esyapps.com/sitemap.xml
+Sitemap: https://www.esyapps.com/sitemap.xml

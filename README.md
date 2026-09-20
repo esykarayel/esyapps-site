@@ -1,6 +1,6 @@
 # ESYAPPS site
 
-Single-page studio website plus privacy and terms in English, Turkish, German, French and Spanish. Next.js App Router, TypeScript and Tailwind; `output: 'export'`. No deployed server, database, form service, analytics or runtime third-party requests.
+Single-page studio website plus privacy and terms in English, Turkish, German, French and Spanish. An open, light desktop layout with About, Products, Vision & Mission and Contact; responsive down to small phones. Next.js App Router, TypeScript and Tailwind; `output: 'export'`. No deployed server, database, form service, analytics or runtime third-party requests.
 
 ## Local use
 
@@ -22,7 +22,7 @@ npm run serve
 
 The export is `out/`; the QA server is http://localhost:8091. It serves clean URLs and gzip, similar to CDN delivery. `scripts/serve.mjs` is a local test utility, NOT an application backend and is not deployed.
 
-With the QA server still running, run `npm run audit:mobile` in another terminal. This needs a locally installed Chrome and creates five mobile Lighthouse reports in `docs/lighthouse/`. The audit uses a separate temporary headless Chrome profile, not your signed-in browser. On Windows Chrome may release temporary profile files late; a cleanup warning does not mean an audit failed. Inspect the scores and runtimeError fields.
+With the QA server still running, run `npm run audit:mobile` in another terminal. This needs a locally installed Chrome and creates five mobile Lighthouse reports in `docs/lighthouse/`. Each language gets a fresh temporary headless Chrome process/profile, not your signed-in browser, with the same default simulated mobile throttling. On Windows Chrome may release temporary profile files late; a cleanup warning does not mean an audit failed. Inspect the scores and runtimeError fields.
 
 ## Content and translations
 
@@ -43,15 +43,15 @@ With the QA server still running, run `npm run audit:mobile` in another terminal
 
 Inter and Fraunces are bundled by `next/font`. `next/font/google` fetches fonts **at build time only**, then serves them from `/_next/static/media/`. There is no browser font CDN request. Builds need access to the font provider and npm registry; visitors do not. OFL notices are in `docs/licenses/`.
 
-`npm run build` regenerates a static 1200×630 PNG wordmark OG card and three proposed wordmarks. Their SVG lettering is converted to paths; they need no installed fonts to display. Alternatives are in [docs/brand](docs/brand/). The site keeps a plain text wordmark until Elif chooses. No stock artwork, invented symbol, third-party logo, animation or social icon is included.
+Elif selected the first, **Editorial / Fraunces**, wordmark. `npm run build` regenerates `public/logo.svg`, a static 1200×630 PNG wordmark OG card, and the original alternatives. SVG lettering is outlined, so it needs no installed fonts to display. The approved logo is available as transparent [SVG](docs/brand/approved-logo.svg) and [PNG](docs/brand/approved-logo.png). No stock artwork, invented symbol, third-party logo, animation or social icon is included.
 
 ## Deployment — GM owns this step
 
 1. Import `esykarayel/esyapps-site` into a **new** Vercel project, root directory repository root. Do not attach it to AutoNarrate's project.
-2. Framework: Next.js. Install: `npm ci`; build: `npm run build`; output: `out`. No environment variables or secrets are needed.
+2. Framework preset: **Other** (`"framework": null` in `vercel.json`). Install: `npm ci`; build: `npm run build`; output: `out`. The app still builds with Next.js, but Vercel must host the exported static files. Selecting the Next.js hosting preset with output `out` makes its adapter look for `out/routes-manifest.json` and fails deployment. No environment variables or secrets are needed.
 3. Keep Vercel Analytics, Speed Insights and other injected integrations off. Do not enable a production Toolbar. Review Preview-only Toolbar injection separately when measuring third-party requests.
 4. `vercel.json` supplies clean URLs and exact HTTP 301 redirects. `next.config.ts` keeps the corresponding redirect definitions, but deliberately does not enable `redirects()` with `output:'export'`: Next static export cannot execute redirects. Do not remove static output merely to enable them.
 5. Check Preview's `/`, `/tr`, `/de`, `/fr`, `/es`, their privacy/terms routes, `/robots.txt`, `/sitemap.xml`, `/og.png`, and `/autonarrate` / `/hyathlete` redirects. Vercel Preview can set an `X-Robots-Tag: noindex`; verify the **production** domain is indexable after release.
-6. Add both domains; primary `esyapps.com`, `www.esyapps.com` → primary with 301. Elif applies DNS only after GM supplies the domain configuration. See [handoff](docs/handoff.md) for email-safe DNS boundaries and the final checklist.
+6. Add both domains; primary **`www.esyapps.com`**, `esyapps.com` → primary with **301**. This follows Elif's latest www preference and reverses the initial brief. Remove any opposite www → apex project redirect to avoid a loop. Canonical, sitemap and OG URLs use www. Elif applies DNS only after GM supplies the domain configuration. See [handoff](docs/handoff.md) for email-safe DNS boundaries and the final checklist.
 
-Codex has not created a Vercel project, deployed this site, changed DNS or used Search Console.
+GM created the Vercel project. Repository pushes trigger that project's automatic previews; Codex has not created another project, changed DNS or used Search Console. Build evidence and release boundaries are in the handoff.

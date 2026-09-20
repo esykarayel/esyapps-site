@@ -41,7 +41,7 @@ test("all 15 exported routes have exact language, SEO, links, and no external re
       assert.equal($("h1").length, 1);
       assert.equal(
         new URL($("link[rel=canonical]").attr("href")).href,
-        new URL("https://esyapps.com" + (route || "/")).href,
+        new URL("https://www.esyapps.com" + (route || "/")).href,
       );
       assert.equal($("link[rel=alternate][hreflang]").length, 6);
       assert.match($("meta[name=robots]").attr("content"), /index, follow/);
@@ -61,10 +61,36 @@ test("all 15 exported routes have exact language, SEO, links, and no external re
             fs.existsSync(p === "/" ? "out/index.html" : `out${p}.html`),
             href,
           );
+          const fragment = href.split("#")[1];
+          if (fragment) {
+            const target = load(
+              fs.readFileSync(
+                p === "/" ? "out/index.html" : `out${p}.html`,
+                "utf8",
+              ),
+            );
+            assert.equal(target(`[id="${fragment}"]`).length, 1, href);
+          }
         }
       }
       assert.equal($("nav[aria-label] a[lang]").length, 10);
     }
+});
+test("static hosting uses www canonical redirects without the Next server adapter", () => {
+  const config = JSON.parse(fs.readFileSync("vercel.json"));
+  assert.equal(config.framework, null);
+  assert.equal(config.outputDirectory, "out");
+  const redirect = config.redirects.find((r) =>
+    r.has?.some((h) => h.type === "host"),
+  );
+  assert.equal(redirect.has[0].value, "esyapps.com");
+  assert.equal(redirect.destination, "https://www.esyapps.com/:path*");
+  assert.equal(redirect.statusCode, 301);
+  assert.match(
+    fs.readFileSync("public/sitemap.xml", "utf8"),
+    /https:\/\/www\.esyapps\.com\//,
+  );
+  assert.ok(fs.existsSync("out/logo.svg"));
 });
 test("translations preserve structure and product links; legal text stays at two paragraphs", () => {
   const en = JSON.parse(fs.readFileSync("messages/en.json"));

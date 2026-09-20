@@ -1,13 +1,22 @@
-# Codex → GM: ESYAPPS v1 — hazır
+# Codex → GM: ESYAPPS light desktop revision — hazır
 
 Date: 20 September 2026. Repository: https://github.com/esykarayel/esyapps-site
 
-Ready for your Vercel preview/deployment step. **Not yet live.** Codex did not create a Vercel project, connect domains, modify DNS, or validate anything in Search Console. Preview URL comes from GM.
+Ready for review and release through GM's existing Vercel project. **The custom-domain launch is not verified.** Codex did not create another Vercel project, connect domains, modify DNS, or use Search Console. Branch pushes trigger the existing project's automatic previews.
+
+## Changes requested by Elif
+
+- Replace the dark presentation with a light, spacious desktop website. The page now has a two-column hero, persistent header navigation, About, Products, Vision & Mission, and Contact. Small-screen layouts remain supported.
+- Use the first **Editorial / Fraunces** logo. Elif approved it; it is now the site wordmark and is supplied as transparent SVG and PNG.
+- Use **www.esyapps.com** as primary. This supersedes the initial apex preference: canonical/OG/sitemap use www and the code redirects apex → www. **GM must remove any opposite www → apex project redirect before release to avoid a loop.**
+- Fix the reported Vercel failure: Next's server adapter was looking for `out/routes-manifest.json` inside a static export. `vercel.json` now uses `"framework": null` (Other), with the same `npm run build` and `out` directory. There is no fabricated manifest and static output stays enabled.
+
+The independent hosting-only fix is [PR #1](https://github.com/esykarayel/esyapps-site/pull/1), commit `262a699`. Its [Vercel preview build passed](https://vercel.com/autonarrate/esyapps-site/5D5yonzBKBbrdyY5WMUHEqBYBCas), as did [CI](https://github.com/esykarayel/esyapps-site/actions/runs/35534518010). The design revision includes the same hosting setting so it also works if reviewed independently.
 
 ## Delivered
 
-- A restrained dark studio page: `#1B1D22` background, `#E5E7EB` text, emerald-family accent with lighter AA-readable link text, Fraunces headings and Inter body. Mobile single column, desktop three columns (the two YouTube cards share the third column).
-- ESYAPPS text wordmark, one-sentence introduction and Ankara, Türkiye. No legal entity designation, establishment date, team size, prices, reviews or invented usage counts.
+- A light studio page: `#FAFAF6` background, `#182C25` text, emerald-family accents, Fraunces headings and Inter body. The desktop layout has a 1360px maximum content width and a three-column product area (the two YouTube cards share the third column); mobile uses one column.
+- Approved ESYAPPS wordmark, one-sentence introduction and Ankara, Türkiye. About adds factual product context. Vision and Mission are explicitly aims, not claims of achieved results. No legal entity designation, establishment date, team size, prices, reviews or invented usage counts.
 - AutoNarrate, HyAthlete Beta with email-only request, ESYTravels and Baby Bear Bobo. No social icons or external embeds. AI transparency paragraph and direct email contact.
 - English default `/`, then `/tr`, `/de`, `/fr`, `/es`; privacy and terms in all five languages. All authored copy in messages JSON. Each legal page is two factual paragraphs, not invented liability/retention/jurisdiction terms. Elif should review these factual notices before publication, particularly actual hosting settings.
 - Language preference in localStorage, first-entry marker in sessionStorage; no cookies. Unprefixed first entries negotiate supported browser languages. Direct localized links remain stable and crawlable; bot UAs bypass negotiation. Manual language choice overrides browser preference. LocalStorage denial leaves usable navigation.
@@ -44,19 +53,21 @@ No claims were added to make a translation sound more promotional. Product names
 
 ### Mobile Lighthouse — measured, not estimated
 
-Lighthouse **13.5.0**, 20 September 2026, 19:57 UTC. Production `out/` served on localhost using gzip and immutable Next asset caching; mobile 412×823, default Lighthouse simulated mobile throttling. Separate headless Chrome profile, no user extensions. **These are local production-export measurements, not Vercel Preview or live-domain scores.** Recheck after deployment.
+Lighthouse **13.5.0**, 20 September 2026, 20:17–20:18 UTC. Production `out/` served on localhost using gzip and immutable Next asset caching; mobile 412×823, default Lighthouse simulated mobile throttling. A fresh headless Chrome process/profile for **each** language, no user extensions. **These are local production-export measurements, not Vercel Preview or live-domain scores.** Recheck after deployment.
 
 | Page           | Performance | Accessibility | SEO | Report                                                  |
 | -------------- | ----------: | ------------: | --: | ------------------------------------------------------- |
-| English `/`    |          95 |           100 | 100 | [HTML](lighthouse/en.html) · [JSON](lighthouse/en.json) |
+| English `/`    |          96 |           100 | 100 | [HTML](lighthouse/en.html) · [JSON](lighthouse/en.json) |
 | Türkçe `/tr`   |          94 |           100 | 100 | [HTML](lighthouse/tr.html) · [JSON](lighthouse/tr.json) |
 | Deutsch `/de`  |          94 |           100 | 100 | [HTML](lighthouse/de.html) · [JSON](lighthouse/de.json) |
 | Français `/fr` |          94 |           100 | 100 | [HTML](lighthouse/fr.html) · [JSON](lighthouse/fr.json) |
 | Español `/es`  |          94 |           100 | 100 | [HTML](lighthouse/es.html) · [JSON](lighthouse/es.json) |
 
-The first local run exposed a QA-server clean-URL bug and missing compression. These were fixed, and all five URLs were remeasured; the table reflects the final successful run, not the discarded errors. Remaining Lighthouse opportunities are mostly framework JS and font request chains; no score below 90.
+An earlier revision run reused one Chrome process: English scored 94 and subsequent languages 73–76. Running each language in a fresh process removed that order-dependent difference, without changing the site or throttling. The runner now isolates every language this way; the table reports the complete final run. Remaining opportunities include framework JS and font request chains; none of the final scores is below 90. Local lab scores are not real-user performance measurements.
 
 ### Home-page screenshots
+
+Desktop screenshots are **1440px** wide; mobile screenshots are **390px** wide. [Türkçe desktop first viewport](screenshots/tr-desktop-top.png) shows the desktop composition without the tall full-page thumbnail.
 
 | Language | Desktop                                 | Mobile                             |
 | -------- | --------------------------------------- | ---------------------------------- |
@@ -72,27 +83,29 @@ The first local run exposed a QA-server clean-URL bug and missing compression. T
 ![Français home](screenshots/fr-desktop.png)
 ![Español home](screenshots/es-desktop.png)
 
-## Wordmark alternatives — Elif chooses
+## Approved wordmark — first alternative
 
-![Three type-only alternatives](brand/alternatives.png)
+![Approved Editorial wordmark](brand/approved-logo.png)
+
+**Editorial / Fraunces** is approved by Elif and used as `/logo.svg` on every page. Download the transparent [SVG](brand/approved-logo.svg) or [1500×300 PNG](brand/approved-logo.png). SVG glyphs are outlined; OFL font notices are included under `docs/licenses`. This is a design choice, not a claim of trademark registration.
+
+Original alternatives remain for reference:
 
 1. **Editorial** — Fraunces; closest relationship to AutoNarrate. [SVG](brand/01-editorial.svg) / [PNG](brand/01-editorial.png).
 2. **Studio** — spaced Inter; more neutral umbrella identity. [SVG](brand/02-studio.svg) / [PNG](brand/02-studio.png).
-3. **Two-tone** — emerald ESY, light APPS; ties the studio to the product palette without inventing a symbol. [SVG](brand/03-two-tone.svg) / [PNG](brand/03-two-tone.png).
-
-These are proposals, not an approved registered logo. Website remains a text wordmark. SVG glyphs are outlined; OFL font notices are included under `docs/licenses`.
+3. **Two-tone** — emerald ESY, dark APPS. [SVG](brand/03-two-tone.svg) / [PNG](brand/03-two-tone.png).
 
 ## Redirects and Vercel ownership
 
 `vercel.json` supplies exact **301**, not 308:
 
-- `www.esyapps.com/:path*` → `https://esyapps.com/:path*`
+- `esyapps.com/:path*` → `https://www.esyapps.com/:path*`
 - `/autonarrate` → `https://autonarrate.esyapps.com`
 - `/hyathlete` → `/#hyathlete`
 
 `next.config.ts` includes matching redirect definitions, but `redirects()` is not enabled: [Next static export explicitly does not support runtime redirects](https://nextjs.org/docs/app/guides/static-exports). Enabling server redirects to satisfy that part literally would conflict with the required static-only architecture. The executable rules live in Vercel host configuration; GM verifies them on Preview/production. [Vercel redirect documentation](https://vercel.com/docs/routing/redirects).
 
-GM: import this **separate repo** into a new Vercel project; Next.js preset, `npm ci`, `npm run build`, output `out`. No env vars. Disable optional analytics/injected third-party integrations. Add both domains, make apex primary, verify www direction is 301 and no loop. Provide Preview URL. Never alter AutoNarrate's project settings for this work.
+GM: use the **esyapps-site** Vercel project, **Other** preset (`framework: null`), `npm ci`, `npm run build`, output `out`. No env vars. Disable optional analytics/injected third-party integrations. Add both domains, make **www primary**, verify apex → www is 301 and there is no opposite project rule. Never alter AutoNarrate's project settings for this work.
 
 ## DNS — Elif only
 
@@ -109,8 +122,8 @@ Vercel may display a **project-specific CNAME or updated A target**. GM must cop
 
 ## Before calling the public launch complete
 
-1. Elif/GM reviews wording, legal notices and logo choice; translations remain labelled with their review status.
-2. GM creates Preview and validates all 15 pages, assets, zero unexpected third-party requests, and 301 shortcuts.
+1. Elif/GM reviews wording, including the new About/Vision/Mission copy and factual legal notices. The logo choice is already approved; translations remain labelled with their review status.
+2. GM checks the final revision's Preview and validates all 15 pages, assets, zero unexpected third-party requests, and 301 shortcuts.
 3. Elif applies only the confirmed website DNS changes. GM verifies HTTPS on both hosts and production indexability (including HTTP `X-Robots-Tag`, not just HTML).
 4. Re-run five-language mobile Lighthouse on the deployed site; local scores are not a promise about hosting/network performance.
 5. Elif submits sitemap / uses Search Console **Validate fix**. Indexing timing is Google's decision; no indexing claim is made by this delivery.

@@ -22,7 +22,10 @@
     "description": "Un pequeño estudio que crea aplicaciones y contenido con IA.",
     "location": "Ankara, Türkiye",
     "focus": "Software, entrenamiento e historias.",
-    "cta": "Descubre nuestro trabajo"
+    "cta": "Descubre nuestro trabajo",
+    "heading": "Aplicaciones e historias.\nUn solo estudio.",
+    "panelLabel": "Dentro de ESYAPPS",
+    "secondaryCta": "Sobre el estudio"
   },
   "work": {
     "kicker": "Del estudio",
@@ -92,5 +95,32 @@
       "Este sitio presenta los productos y contenidos de ESYAPPS. No vende productos, acepta pagos ni ofrece un servicio de cuentas. HyAthlete está en beta; el enlace para solicitar acceso abre un correo, no constituye una compra ni una plaza confirmada en la beta.",
       "La disponibilidad y las funciones de los productos se describen en sus respectivos sitios. Esos productos y las plataformas enlazadas tienen sus propias condiciones. Para preguntas sobre este sitio, escribe a info@esyapps.com."
     ]
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "about": "Sobre nosotros",
+    "work": "Nuestros proyectos",
+    "purpose": "Visión y misión",
+    "contact": "Contacto"
+  },
+  "about": {
+    "kicker": "Sobre ESYAPPS",
+    "title": "Ideas diferentes.\nUn enfoque compartido.",
+    "paragraphs": [
+      "ESYAPPS es un pequeño estudio con sede en Ankara, Türkiye. Desarrollamos aplicaciones con IA y creamos contenido, desde creación de vídeo y entrenamiento hasta series originales de YouTube.",
+      "AutoNarrate, HyAthlete, ESYTravels y Baby Bear Bobo exploran necesidades e intereses diferentes. Los une nuestro enfoque en experiencias claras y una actitud abierta sobre cómo utilizamos la IA."
+    ]
+  },
+  "purpose": {
+    "kicker": "Nuestro rumbo",
+    "title": "Lo que queremos construir.",
+    "vision": {
+      "title": "Visión",
+      "description": "Queremos que la tecnología dé espacio a más personas para crear, aprender y seguir sus intereses. Nuestra visión es construir un estudio donde las herramientas prácticas y las historias originales crezcan juntas."
+    },
+    "mission": {
+      "title": "Misión",
+      "description": "Nuestra misión es convertir ideas en aplicaciones y contenido fáciles de entender. Buscamos atender necesidades concretas, explicar qué hacen nuestros productos y mejorarlos con los comentarios recibidos, siendo transparentes sobre nuestro uso de la IA."
+    }
   }
 }

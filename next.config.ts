@@ -5,8 +5,8 @@ import type { NextConfig } from "next";
 export const hostRedirects = [
   {
     source: "/:path*",
-    has: [{ type: "host" as const, value: "www.esyapps.com" }],
-    destination: "https://esyapps.com/:path*",
+    has: [{ type: "host" as const, value: "esyapps.com" }],
+    destination: "https://www.esyapps.com/:path*",
     statusCode: 301 as const,
   },
   {
