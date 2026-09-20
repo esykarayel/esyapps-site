@@ -1,0 +1,2 @@
+# Preserve generated evidence instead of reformatting Lighthouse's report HTML.
+docs/lighthouse/* -whitespace

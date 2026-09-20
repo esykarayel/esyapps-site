@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+package-lock.json
+docs/lighthouse
+docs/brand
+docs/screenshots
+public
+docs/licenses

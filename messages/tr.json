@@ -1,0 +1,93 @@
+{
+  "brand": "ESYAPPS",
+  "homeLabel": "ESYAPPS ana sayfa",
+  "skip": "İçeriğe geç",
+  "back": "Stüdyoya dön",
+  "languageLabel": "Dil",
+  "legalLabel": "Site bilgileri",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "copyright": "© 2026 ESYAPPS",
+  "meta": {
+    "title": "ESYAPPS — AI ile üretilen uygulamalar ve içerikler",
+    "description": "Ankara, Türkiye'de AI destekli uygulamalar ve içerikler üreten küçük bir stüdyo. AutoNarrate, HyAthlete, ESYTravels ve Baby Bear Bobo'yu keşfet."
+  },
+  "hero": {
+    "kicker": "Bağımsız uygulama ve içerik stüdyosu",
+    "description": "AI destekli uygulamalar ve içerikler üreten küçük bir stüdyo.",
+    "location": "Ankara, Türkiye",
+    "focus": "Yazılım, antrenman ve hikâyeler.",
+    "cta": "Çalışmalarımızı keşfet"
+  },
+  "work": { "kicker": "Stüdyodan", "title": "Uygulamalar ve özgün seriler" },
+  "autonarrate": {
+    "name": "AutoNarrate",
+    "category": "Video üretimi",
+    "description": "Senaryo, sahne görselleri, seslendirme ve altyazılarla dikey ve yatay formatlarda AI video üretimi.",
+    "features": [
+      "Tekrarlayan karakterler",
+      "7 dilde video · 5 görsel stil",
+      "9 anlatıcı sesi × 7 ton",
+      "6 altyazı stili · 1–15 dakikalık videolar"
+    ],
+    "href": "https://autonarrate.esyapps.com",
+    "cta": "AutoNarrate'i keşfet"
+  },
+  "hyathlete": {
+    "name": "HyAthlete",
+    "category": "Antrenman ve toparlanma",
+    "status": "Beta",
+    "description": "Dayanıklılık ve kuvveti birleştiren sporcular için antrenman ve toparlanma uygulaması.",
+    "features": [
+      "Apple Health / Health Connect üzerinden otomatik antrenman aktarımı",
+      "AI koç"
+    ],
+    "href": "mailto:info@esyapps.com?subject=HyAthlete%20beta",
+    "cta": "Beta erişimi iste"
+  },
+  "travels": {
+    "name": "ESYTravels",
+    "category": "YouTube serisi",
+    "description": "“Let's Meet …” serisi: her seferinde bir ülke.",
+    "href": "https://www.youtube.com/@esytravels",
+    "cta": "YouTube'da izle"
+  },
+  "bobo": {
+    "name": "Baby Bear Bobo",
+    "category": "YouTube serisi",
+    "description": "Baby Bear Bobo ile çocuklar için bir YouTube serisi.",
+    "href": "https://www.youtube.com/@babybearbobo",
+    "cta": "YouTube'da izle"
+  },
+  "technology": {
+    "title": "AI ile üretiliyor",
+    "description": "Ürünlerimizi geliştirmek ve senaryo, görsel, seslendirme dahil içeriklerimizi üretmek için AI kullanıyoruz. AI, bu stüdyonun çalışma biçiminin bir parçası; bunu açıkça belirtiyoruz."
+  },
+  "contact": {
+    "title": "İletişim",
+    "heading": "Stüdyoyla doğrudan iletişim.",
+    "email": "info@esyapps.com",
+    "href": "mailto:info@esyapps.com"
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "description": "Bu ESYAPPS tanıtım sitesinde dil tercihleri ve iletişim bilgilerinin işlenmesi.",
+    "paragraphs": [
+      "Bu tanıtım sitesi çerez, analitik, gömülü üçüncü taraf medya veya form kullanmaz. Seçtiğin dil tarayıcının localStorage alanında saklanır; sessionStorage işareti ilk ziyaret dil tespitinin tekrarlanmasını önler. Barındırma hizmeti, siteyi sunmak ve korumak için gerekli teknik erişim kayıtlarını içerebilir.",
+      "E-posta bağlantıları e-posta uygulamanı açar. info@esyapps.com adresine yazarsan, yanıt verebilmek için gönderdiğin bilgileri alırız. Bağlantı verilen ürünlerin ve platformların kendi sitelerinde ayrı gizlilik politikaları vardır."
+    ]
+  },
+  "terms": {
+    "title": "Kullanım koşulları",
+    "description": "ESYAPPS stüdyo sitesinin kapsamı hakkında bilgi.",
+    "paragraphs": [
+      "Bu site ESYAPPS ürünlerini ve içeriklerini tanıtır. Ürün satmaz, ödeme almaz ve hesap hizmeti sunmaz. HyAthlete beta aşamasındadır; beta talep bağlantısı e-posta açar, satın alma veya kesinleşmiş beta katılımı anlamına gelmez.",
+      "Ürünlerin kullanılabilirliği ve özellikleri ilgili ürün sitelerinde açıklanır. Bu ürünlerin ve bağlantı verilen platformların kendi koşulları vardır. Bu siteyle ilgili soruların için info@esyapps.com adresine yazabilirsin."
+    ]
+  }
+}

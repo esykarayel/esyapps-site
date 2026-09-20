@@ -1,0 +1,93 @@
+{
+  "brand": "ESYAPPS",
+  "homeLabel": "ESYAPPS home",
+  "skip": "Skip to content",
+  "back": "Back to the studio",
+  "languageLabel": "Language",
+  "legalLabel": "Site information",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "copyright": "© 2026 ESYAPPS",
+  "meta": {
+    "title": "ESYAPPS — Apps & content, made with AI",
+    "description": "A small studio creating AI-powered apps and content in Ankara, Türkiye. Explore AutoNarrate, HyAthlete, ESYTravels and Baby Bear Bobo."
+  },
+  "hero": {
+    "kicker": "Independent app & content studio",
+    "description": "A small studio creating AI-powered apps and content.",
+    "location": "Ankara, Türkiye",
+    "focus": "Software, training and stories.",
+    "cta": "Explore our work"
+  },
+  "work": { "kicker": "From the studio", "title": "Apps & original series" },
+  "autonarrate": {
+    "name": "AutoNarrate",
+    "category": "Video creation",
+    "description": "AI video creation with scripts, scene visuals, narration and captions, in vertical and landscape formats.",
+    "features": [
+      "Recurring characters",
+      "Videos in 7 languages · 5 visual styles",
+      "9 narrator voices × 7 tones",
+      "6 caption styles · 1–15 minute videos"
+    ],
+    "href": "https://autonarrate.esyapps.com",
+    "cta": "Explore AutoNarrate"
+  },
+  "hyathlete": {
+    "name": "HyAthlete",
+    "category": "Training & recovery",
+    "status": "Beta",
+    "description": "A training and recovery app for athletes combining endurance and strength.",
+    "features": [
+      "Automatic workout import via Apple Health / Health Connect",
+      "AI coach"
+    ],
+    "href": "mailto:info@esyapps.com?subject=HyAthlete%20beta",
+    "cta": "Request beta"
+  },
+  "travels": {
+    "name": "ESYTravels",
+    "category": "YouTube series",
+    "description": "The “Let's Meet …” series: a country at a time.",
+    "href": "https://www.youtube.com/@esytravels",
+    "cta": "Watch on YouTube"
+  },
+  "bobo": {
+    "name": "Baby Bear Bobo",
+    "category": "YouTube series",
+    "description": "A YouTube series for children, with Baby Bear Bobo.",
+    "href": "https://www.youtube.com/@babybearbobo",
+    "cta": "Watch on YouTube"
+  },
+  "technology": {
+    "title": "Made with AI",
+    "description": "We use AI to develop our products and create our content, including scripts, images and narration. AI is part of how this studio works, and we make that visible."
+  },
+  "contact": {
+    "title": "Contact",
+    "heading": "A direct line to the studio.",
+    "email": "info@esyapps.com",
+    "href": "mailto:info@esyapps.com"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "How this ESYAPPS information site handles language preferences and contact.",
+    "paragraphs": [
+      "This information site uses no cookies, analytics, embedded third-party media or forms. A language you select is saved in your browser's localStorage; a sessionStorage marker avoids repeated first-visit language detection. Hosting may involve technical access logs needed to deliver and protect the site.",
+      "Email links open your email app. If you write to info@esyapps.com, we receive the information you send so we can reply. Linked products and platforms have their own privacy policies on their sites."
+    ]
+  },
+  "terms": {
+    "title": "Terms",
+    "description": "Information about the scope of the ESYAPPS studio site.",
+    "paragraphs": [
+      "This site introduces ESYAPPS products and content. It does not sell products, take payments or provide an account service. HyAthlete is in beta; its beta request link opens an email, not a purchase or a confirmed place in the beta.",
+      "Product availability and features are described on the relevant product sites. Those products and linked platforms have their own terms. For questions about this site, contact info@esyapps.com."
+    ]
+  }
+}

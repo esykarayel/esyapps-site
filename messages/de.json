@@ -1,0 +1,93 @@
+{
+  "brand": "ESYAPPS",
+  "homeLabel": "ESYAPPS Startseite",
+  "skip": "Zum Inhalt springen",
+  "back": "Zurück zum Studio",
+  "languageLabel": "Sprache",
+  "legalLabel": "Website-Informationen",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "copyright": "© 2026 ESYAPPS",
+  "meta": {
+    "title": "ESYAPPS — Apps und Inhalte, mit KI erstellt",
+    "description": "Ein kleines Studio für KI-gestützte Apps und Inhalte in Ankara, Türkiye. Entdecke AutoNarrate, HyAthlete, ESYTravels und Baby Bear Bobo."
+  },
+  "hero": {
+    "kicker": "Unabhängiges Studio für Apps und Inhalte",
+    "description": "Ein kleines Studio, das KI-gestützte Apps und Inhalte erstellt.",
+    "location": "Ankara, Türkiye",
+    "focus": "Software, Training und Geschichten.",
+    "cta": "Unsere Arbeit entdecken"
+  },
+  "work": { "kicker": "Aus dem Studio", "title": "Apps und eigene Serien" },
+  "autonarrate": {
+    "name": "AutoNarrate",
+    "category": "Videoerstellung",
+    "description": "KI-Videoerstellung mit Skripten, Szenenbildern, Sprachaufnahmen und Untertiteln im Hoch- und Querformat.",
+    "features": [
+      "Wiederkehrende Charaktere",
+      "Videos in 7 Sprachen · 5 visuelle Stile",
+      "9 Erzählstimmen × 7 Tonlagen",
+      "6 Untertitelstile · Videos von 1–15 Minuten"
+    ],
+    "href": "https://autonarrate.esyapps.com",
+    "cta": "AutoNarrate entdecken"
+  },
+  "hyathlete": {
+    "name": "HyAthlete",
+    "category": "Training und Erholung",
+    "status": "Beta",
+    "description": "Eine Trainings- und Erholungs-App für Sportler, die Ausdauer und Kraft kombinieren.",
+    "features": [
+      "Automatischer Trainingsimport über Apple Health / Health Connect",
+      "KI-Coach"
+    ],
+    "href": "mailto:info@esyapps.com?subject=HyAthlete%20beta",
+    "cta": "Beta-Zugang anfragen"
+  },
+  "travels": {
+    "name": "ESYTravels",
+    "category": "YouTube-Serie",
+    "description": "Die Serie „Let's Meet …“: ein Land nach dem anderen.",
+    "href": "https://www.youtube.com/@esytravels",
+    "cta": "Auf YouTube ansehen"
+  },
+  "bobo": {
+    "name": "Baby Bear Bobo",
+    "category": "YouTube-Serie",
+    "description": "Eine YouTube-Serie für Kinder mit Baby Bear Bobo.",
+    "href": "https://www.youtube.com/@babybearbobo",
+    "cta": "Auf YouTube ansehen"
+  },
+  "technology": {
+    "title": "Mit KI erstellt",
+    "description": "Wir nutzen KI, um unsere Produkte zu entwickeln und unsere Inhalte zu erstellen, einschließlich Skripten, Bildern und Sprachaufnahmen. KI ist Teil der Arbeitsweise dieses Studios, und das machen wir sichtbar."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "heading": "Der direkte Draht zum Studio.",
+    "email": "info@esyapps.com",
+    "href": "mailto:info@esyapps.com"
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "description": "Wie diese ESYAPPS-Informationsseite mit Spracheinstellungen und Kontakt umgeht.",
+    "paragraphs": [
+      "Diese Informationsseite verwendet keine Cookies, Analysen, eingebetteten Medien Dritter oder Formulare. Deine ausgewählte Sprache wird im localStorage deines Browsers gespeichert; eine sessionStorage-Markierung verhindert die wiederholte Spracherkennung beim ersten Besuch. Das Hosting kann technische Zugriffsprotokolle umfassen, die für die Bereitstellung und den Schutz der Website benötigt werden.",
+      "E-Mail-Links öffnen deine E-Mail-App. Wenn du an info@esyapps.com schreibst, erhalten wir die von dir gesendeten Informationen, um antworten zu können. Verlinkte Produkte und Plattformen haben eigene Datenschutzrichtlinien auf ihren Websites."
+    ]
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "description": "Informationen zum Umfang der ESYAPPS-Studio-Website.",
+    "paragraphs": [
+      "Diese Website stellt Produkte und Inhalte von ESYAPPS vor. Sie verkauft keine Produkte, nimmt keine Zahlungen entgegen und bietet keinen Kontodienst an. HyAthlete ist in der Beta-Phase; der Link zur Beta-Anfrage öffnet eine E-Mail und bedeutet weder einen Kauf noch einen bestätigten Beta-Platz.",
+      "Verfügbarkeit und Funktionen der Produkte werden auf den jeweiligen Produktseiten beschrieben. Diese Produkte und verlinkte Plattformen haben eigene Bedingungen. Bei Fragen zu dieser Website wende dich an info@esyapps.com."
+    ]
+  }
+}
