@@ -22,9 +22,15 @@
     "description": "AI destekli uygulamalar ve içerikler üreten küçük bir stüdyo.",
     "location": "Ankara, Türkiye",
     "focus": "Yazılım, antrenman ve hikâyeler.",
-    "cta": "Çalışmalarımızı keşfet"
+    "cta": "Çalışmalarımızı keşfet",
+    "heading": "Uygulamalar ve hikâyeler.\nTek bir stüdyo.",
+    "panelLabel": "ESYAPPS içinde",
+    "secondaryCta": "Stüdyo hakkında"
   },
-  "work": { "kicker": "Stüdyodan", "title": "Uygulamalar ve özgün seriler" },
+  "work": {
+    "kicker": "Stüdyodan",
+    "title": "Uygulamalar ve özgün seriler"
+  },
   "autonarrate": {
     "name": "AutoNarrate",
     "category": "Video üretimi",
@@ -89,5 +95,42 @@
       "Bu site ESYAPPS ürünlerini ve içeriklerini tanıtır. Ürün satmaz, ödeme almaz ve hesap hizmeti sunmaz. HyAthlete beta aşamasındadır; beta talep bağlantısı e-posta açar, satın alma veya kesinleşmiş beta katılımı anlamına gelmez.",
       "Ürünlerin kullanılabilirliği ve özellikleri ilgili ürün sitelerinde açıklanır. Bu ürünlerin ve bağlantı verilen platformların kendi koşulları vardır. Bu siteyle ilgili soruların için info@esyapps.com adresine yazabilirsin."
     ]
+  },
+  "nav": {
+    "label": "Ana menü",
+    "about": "Hakkımızda",
+    "work": "Çalışmalarımız",
+    "purpose": "Vizyon ve misyon",
+    "contact": "İletişim"
+  },
+  "about": {
+    "kicker": "ESYAPPS hakkında",
+    "title": "Farklı fikirler.\nOrtak bir yaklaşım.",
+    "paragraphs": [
+      "ESYAPPS, Ankara, Türkiye merkezli küçük bir stüdyo. Video üretimi, antrenman ve özgün YouTube serilerini kapsayan çalışmalarımızla AI destekli uygulamalar geliştiriyor ve içerikler üretiyoruz.",
+      "AutoNarrate, HyAthlete, ESYTravels ve Baby Bear Bobo farklı ihtiyaçları ve ilgi alanlarını ele alıyor. Onları birleştiren, anlaşılır deneyimlere odaklanmamız ve AI kullanımımızı açıkça anlatmamız."
+    ]
+  },
+  "purpose": {
+    "kicker": "Yönümüz",
+    "title": "Neyi inşa etmek istiyoruz?",
+    "vision": {
+      "title": "Vizyonumuz",
+      "description": "Teknolojinin daha fazla insanın üretmesine, öğrenmesine ve ilgi alanlarına yönelmesine alan açmasını istiyoruz. Vizyonumuz, pratik araçlarla özgün hikâyelerin birlikte geliştiği bir stüdyo kurmak."
+    },
+    "mission": {
+      "title": "Misyonumuz",
+      "description": "Misyonumuz, fikirleri anlaşılır uygulamalara ve içeriklere dönüştürmek. AI kullanımımız konusunda şeffaf kalarak belirli ihtiyaçlara yanıt vermeyi, ürünlerimizin ne yaptığını anlatmayı ve onları geri bildirimlerle geliştirmeyi amaçlıyoruz."
+    }
+  },
+  "visual": {
+    "label": "ESYAPPS stüdyosunun görsel kompozisyonu: video, ses, antrenman ve hikâyeler.",
+    "idea": "Fikirler harekete geçiyor",
+    "script": "Senaryo",
+    "voice": "Ses",
+    "video": "Video",
+    "training": "Antrenman",
+    "stories": "Hikâyeler",
+    "caption": "Uygulamalar. İçerikler. Tek bir yaratıcı stüdyo."
   }
 }

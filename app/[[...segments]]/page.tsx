@@ -9,6 +9,7 @@ import {
   type Page,
 } from "@/lib/content";
 import LanguageLinks from "@/components/LanguageLinks";
+import StudioVisual, { ProductGraphic } from "@/components/StudioVisual";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return languages.flatMap((lang) =>
@@ -77,9 +78,17 @@ export default async function Site({ params }: Props) {
       </a>
       <header className="site-header shell">
         <a className="wordmark" href={home} aria-label={m.homeLabel}>
-          {m.brand}
+          <img src="/logo.svg" alt={m.brand} width="230" height="46" />
         </a>
-        {selector}
+        <div className="header-right">
+          {selector}
+          <nav className="main-nav" aria-label={m.nav.label}>
+            <a href={`${home}#about`}>{m.nav.about}</a>
+            <a href={`${home}#work`}>{m.nav.work}</a>
+            <a href={`${home}#purpose`}>{m.nav.purpose}</a>
+            <a href={`${home}#contact`}>{m.nav.contact}</a>
+          </nav>
+        </div>
       </header>
       <main id="main" className="shell">
         {page ? (
@@ -102,23 +111,58 @@ export default async function Site({ params }: Props) {
               <div>
                 <p className="eyebrow">
                   <span className="marker" aria-hidden="true" />
-                  {m.hero.kicker}
+                  {m.brand} · {m.hero.kicker}
                 </p>
                 <h1 id="hero-title">
-                  {m.brand}
-                  <span className="accent" aria-hidden="true">
-                    .
-                  </span>
+                  {m.hero.heading.split("\n").map((line) => (
+                    <span className="hero-title-line" key={line}>
+                      {line}
+                    </span>
+                  ))}
                 </h1>
                 <p className="intro">{m.hero.description}</p>
-                <a className="text-link" href="#work">
-                  {m.hero.cta} <span aria-hidden="true">↓</span>
-                </a>
+                <div className="hero-actions">
+                  <a className="primary-link" href="#work">
+                    {m.hero.cta} <span aria-hidden="true">↓</span>
+                  </a>
+                  <a className="text-link" href="#about">
+                    {m.hero.secondaryCta}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
-              <div className="studio-note">
-                <span className="note-rule" />
-                <p>{m.hero.location}</p>
-                <p>{m.hero.focus}</p>
+              <StudioVisual labels={m.visual} brand={m.brand} />
+            </section>
+            <nav className="studio-index" aria-label={m.hero.panelLabel}>
+              {[
+                { product: m.autonarrate, href: "#autonarrate" },
+                { product: m.hyathlete, href: "#hyathlete" },
+                { product: m.travels, href: "#channels" },
+                { product: m.bobo, href: "#channels" },
+              ].map(({ product, href }, i) => (
+                <a href={href} key={product.name}>
+                  <span className="index-number" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <span>
+                    <strong>{product.name}</strong>
+                    <small>{product.category}</small>
+                  </span>
+                  <span className="index-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              ))}
+            </nav>
+            <section id="about" className="about" aria-labelledby="about-title">
+              <div>
+                <p className="eyebrow">{m.about.kicker}</p>
+                <h2 id="about-title">{m.about.title}</h2>
+              </div>
+              <div className="about-copy">
+                {m.about.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
               </div>
             </section>
             <section id="work" className="work" aria-labelledby="work-title">
@@ -134,6 +178,7 @@ export default async function Site({ params }: Props) {
                       01
                     </span>
                   </div>
+                  <ProductGraphic kind="video" />
                   <h3>{m.autonarrate.name}</h3>
                   <p>{m.autonarrate.description}</p>
                   <ul className="features">
@@ -151,6 +196,7 @@ export default async function Site({ params }: Props) {
                     <span className="eyebrow">{m.hyathlete.category}</span>
                     <span className="badge">{m.hyathlete.status}</span>
                   </div>
+                  <ProductGraphic kind="training" />
                   <h3>{m.hyathlete.name}</h3>
                   <p>{m.hyathlete.description}</p>
                   <ul className="features">
@@ -163,7 +209,7 @@ export default async function Site({ params }: Props) {
                     <span aria-hidden="true">↗</span>
                   </a>
                 </article>
-                <div className="channel-stack">
+                <div className="channel-stack" id="channels">
                   {[m.travels, m.bobo].map((p, i) => (
                     <article className="product channel" key={p.name}>
                       <div className="card-top">
@@ -172,6 +218,7 @@ export default async function Site({ params }: Props) {
                           0{i + 3}
                         </span>
                       </div>
+                      <ProductGraphic kind={i === 0 ? "travel" : "story"} />
                       <h3>{p.name}</h3>
                       <p>{p.description}</p>
                       <a className="card-link" href={p.href}>
@@ -181,6 +228,29 @@ export default async function Site({ params }: Props) {
                     </article>
                   ))}
                 </div>
+              </div>
+            </section>
+            <section
+              id="purpose"
+              className="purpose"
+              aria-labelledby="purpose-title"
+            >
+              <div className="section-heading">
+                <p className="eyebrow">{m.purpose.kicker}</p>
+                <h2 id="purpose-title">{m.purpose.title}</h2>
+              </div>
+              <div className="purpose-grid">
+                {[m.purpose.vision, m.purpose.mission].map((p, i) => (
+                  <article key={p.title}>
+                    <span className="purpose-number" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    <div>
+                      <h3>{p.title}</h3>
+                      <p>{p.description}</p>
+                    </div>
+                  </article>
+                ))}
               </div>
             </section>
             <section className="transparency">

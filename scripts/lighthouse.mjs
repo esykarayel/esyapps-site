@@ -2,12 +2,14 @@ import lighthouse from "lighthouse";
 import * as chromeLauncher from "chrome-launcher";
 import fs from "node:fs";
 fs.mkdirSync("docs/lighthouse", { recursive: true });
-const chrome = await chromeLauncher.launch({
-  chromeFlags: ["--headless", "--no-first-run", "--disable-gpu"],
-});
 const scores = [];
-try {
-  for (const lang of ["en", "tr", "de", "fr", "es"]) {
+for (const lang of ["en", "tr", "de", "fr", "es"]) {
+  // Isolate every locale from prior runs' browser/instrumentation state.
+  // Keep identical default simulated mobile throttling for all five.
+  const chrome = await chromeLauncher.launch({
+    chromeFlags: ["--headless", "--no-first-run", "--disable-gpu"],
+  });
+  try {
     const url = "http://localhost:8091" + (lang === "en" ? "/" : "/" + lang);
     const result = await lighthouse(
       url,
@@ -58,21 +60,21 @@ try {
           })),
       ),
     );
-  }
-  fs.writeFileSync(
-    "docs/lighthouse/scores.json",
-    JSON.stringify(scores, null, 2),
-  );
-} finally {
-  try {
-    await chrome.kill();
-  } catch (e) {
-    if (e.code !== "EPERM") throw e;
-    console.warn(
-      "Chrome stopped; Windows delayed cleanup of the temporary Lighthouse profile.",
-    );
+  } finally {
+    try {
+      await chrome.kill();
+    } catch (e) {
+      if (e.code !== "EPERM") throw e;
+      console.warn(
+        "Chrome stopped; Windows delayed cleanup of the temporary Lighthouse profile.",
+      );
+    }
   }
 }
+fs.writeFileSync(
+  "docs/lighthouse/scores.json",
+  JSON.stringify(scores, null, 2),
+);
 if (
   scores.some((s) => s.performance < 90 || s.accessibility < 90 || s.seo < 90)
 )

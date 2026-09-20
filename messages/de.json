@@ -22,9 +22,15 @@
     "description": "Ein kleines Studio, das KI-gestützte Apps und Inhalte erstellt.",
     "location": "Ankara, Türkiye",
     "focus": "Software, Training und Geschichten.",
-    "cta": "Unsere Arbeit entdecken"
+    "cta": "Unsere Arbeit entdecken",
+    "heading": "Apps und Geschichten.\nEin Studio.",
+    "panelLabel": "Bei ESYAPPS",
+    "secondaryCta": "Über das Studio"
   },
-  "work": { "kicker": "Aus dem Studio", "title": "Apps und eigene Serien" },
+  "work": {
+    "kicker": "Aus dem Studio",
+    "title": "Apps und eigene Serien"
+  },
   "autonarrate": {
     "name": "AutoNarrate",
     "category": "Videoerstellung",
@@ -89,5 +95,42 @@
       "Diese Website stellt Produkte und Inhalte von ESYAPPS vor. Sie verkauft keine Produkte, nimmt keine Zahlungen entgegen und bietet keinen Kontodienst an. HyAthlete ist in der Beta-Phase; der Link zur Beta-Anfrage öffnet eine E-Mail und bedeutet weder einen Kauf noch einen bestätigten Beta-Platz.",
       "Verfügbarkeit und Funktionen der Produkte werden auf den jeweiligen Produktseiten beschrieben. Diese Produkte und verlinkte Plattformen haben eigene Bedingungen. Bei Fragen zu dieser Website wende dich an info@esyapps.com."
     ]
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "about": "Über uns",
+    "work": "Unsere Arbeit",
+    "purpose": "Vision und Mission",
+    "contact": "Kontakt"
+  },
+  "about": {
+    "kicker": "Über ESYAPPS",
+    "title": "Verschiedene Ideen.\nEin gemeinsamer Ansatz.",
+    "paragraphs": [
+      "ESYAPPS ist ein kleines Studio mit Sitz in Ankara, Türkiye. Wir entwickeln KI-gestützte Apps und erstellen Inhalte: von der Videoerstellung über Training bis zu eigenen YouTube-Serien.",
+      "AutoNarrate, HyAthlete, ESYTravels und Baby Bear Bobo beschäftigen sich mit unterschiedlichen Bedürfnissen und Interessen. Sie verbindet unser Fokus auf verständliche Erlebnisse und ein offener Umgang mit unserer Nutzung von KI."
+    ]
+  },
+  "purpose": {
+    "kicker": "Unsere Richtung",
+    "title": "Was wir aufbauen möchten.",
+    "vision": {
+      "title": "Vision",
+      "description": "Wir möchten, dass Technologie mehr Menschen Raum gibt, kreativ zu sein, zu lernen und ihren Interessen nachzugehen. Unsere Vision ist ein Studio, in dem praktische Werkzeuge und eigene Geschichten gemeinsam wachsen."
+    },
+    "mission": {
+      "title": "Mission",
+      "description": "Unsere Mission ist es, Ideen in verständliche Apps und Inhalte zu verwandeln. Wir möchten konkrete Bedürfnisse aufgreifen, erklären, was unsere Produkte leisten, und sie durch Feedback verbessern. Dabei machen wir unsere Nutzung von KI transparent."
+    }
+  },
+  "visual": {
+    "label": "Eine visuelle Komposition des ESYAPPS-Studios: Video, Stimme, Training und Geschichten.",
+    "idea": "Ideen in Bewegung",
+    "script": "Skript",
+    "voice": "Stimme",
+    "video": "Video",
+    "training": "Training",
+    "stories": "Geschichten",
+    "caption": "Apps. Inhalte. Ein kreatives Studio."
   }
 }

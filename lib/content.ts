@@ -7,7 +7,7 @@ export const languages = ["en", "tr", "de", "fr", "es"] as const;
 export type Language = (typeof languages)[number];
 export type Page = "" | "privacy" | "terms";
 export const messages = { en, tr, de, fr, es };
-export const origin = "https://esyapps.com";
+export const origin = "https://www.esyapps.com";
 export function pathFor(lang: Language, page: Page = "") {
   return `${lang === "en" ? "" : "/" + lang}${page ? "/" + page : ""}` || "/";
 }

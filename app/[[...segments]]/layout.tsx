@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { route } from "@/lib/content";
 import { preferredPath } from "@/lib/language-redirect.mjs";
 import "../globals.css";
+import "../studio-visuals.css";
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-inter",
