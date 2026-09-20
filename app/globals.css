@@ -1,11 +1,11 @@
 @import "tailwindcss";
 :root {
   color-scheme: light;
-  --bg: #fafaf6;
+  --bg: #f2f3f5;
   --surface: #fff;
-  --text: #30241f;
-  --muted: #6b5b50;
-  --line: #e4d9ce;
+  --text: #242830;
+  --muted: #5c626b;
+  --line: #cbd0d6;
   --accent: #b94b0a;
 }
 * {
@@ -105,7 +105,7 @@ a {
   flex-wrap: wrap;
   gap: 10px 28px;
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 600;
 }
 .main-nav a {
   padding-block: 6px;
@@ -161,26 +161,28 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 22px;
-  color: var(--accent);
+  color: var(--text);
   font-size: 13px;
   font-weight: 600;
   padding-block: 12px;
 }
 .primary-link {
+  border-left: 3px solid var(--accent);
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
   padding: 15px 23px;
-  background: var(--accent);
+  background: var(--text);
   color: white;
   font-size: 13px;
   font-weight: 550;
-  border-radius: 3px;
+  border-radius: 0;
 }
 .studio-directory {
-  background: #fff0e1;
-  border: 1px solid #edd7bf;
+  background: #e3e6ea;
+  border: 1px solid #bfc5cc;
+  border-top: 3px solid var(--text);
   padding: 30px 32px;
 }
 .directory-links {
@@ -192,11 +194,11 @@ h1 {
   align-items: center;
   gap: 15px;
   padding: 17px 0;
-  border-top: 1px solid #e8c9aa;
+  border-top: 1px solid #bcc3cb;
 }
 .directory-number {
   font-size: 10px;
-  color: var(--accent);
+  color: var(--text);
 }
 .directory-links strong {
   font-family: var(--font-fraunces), Georgia, serif;
@@ -215,7 +217,7 @@ h1 {
   gap: 5px 20px;
   font-size: 10px;
   color: var(--muted);
-  border-top: 1px solid #e8c9aa;
+  border-top: 1px solid #bcc3cb;
   padding-top: 20px;
   margin-top: 5px;
 }
@@ -272,8 +274,8 @@ h1 {
   background: var(--surface);
 }
 .featured {
-  background: #fff6ed;
-  border-color: #ecd0b3;
+  background: #e8ebee;
+  border-color: #bfc5cc;
 }
 .card-top {
   display: flex;
@@ -288,6 +290,7 @@ h1 {
   color: var(--muted);
 }
 .product h3 {
+  font-weight: 550;
   font-size: 31px;
   letter-spacing: -0.025em;
   margin-bottom: 18px;
@@ -302,7 +305,7 @@ h1 {
   margin: 25px 0 32px;
   list-style: none;
   font-size: 12px;
-  color: #675040;
+  color: #454d58;
 }
 .features li {
   padding: 11px 0;
@@ -320,15 +323,15 @@ h1 {
   padding-top: 22px;
   font-size: 12px;
   font-weight: 650;
-  color: var(--accent);
+  color: var(--text);
 }
 .badge {
   font-size: 10px;
   padding: 2px 9px;
-  border: 1px solid #d9ae89;
-  border-radius: 20px;
-  color: var(--accent);
-  background: #fff4e8;
+  border: 1px solid #b8bfc8;
+  border-radius: 2px;
+  color: var(--text);
+  background: #eceff2;
 }
 .channel-stack {
   display: grid;
@@ -341,9 +344,9 @@ h1 {
   margin-bottom: 23px;
 }
 .purpose {
-  background: #fff1e4;
+  background: #e4e7eb;
   padding: 34px 40px 46px;
-  border: 1px solid #edd7bf;
+  border: 1px solid #bfc5cc;
 }
 .purpose .section-heading {
   padding: 0 0 32px;
@@ -357,11 +360,11 @@ h1 {
   display: grid;
   grid-template-columns: 34px 1fr;
   gap: 20px;
-  border-top: 1px solid #e7c7aa;
+  border-top: 1px solid #b9c1ca;
   padding-top: 29px;
 }
 .purpose-number {
-  color: var(--accent);
+  color: var(--text);
   font-family: var(--font-fraunces), Georgia, serif;
   font-size: 26px;
 }
@@ -403,7 +406,7 @@ h1 {
   align-items: center;
   gap: 25px;
   font-size: 24px;
-  color: var(--accent);
+  color: var(--text);
 }
 footer {
   border-top: 1px solid var(--line);
@@ -451,7 +454,7 @@ footer .languages {
 }
 .legal .back {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--text);
   display: inline-block;
   margin-bottom: 55px;
   padding: 8px 0;

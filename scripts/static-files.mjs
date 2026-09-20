@@ -37,13 +37,13 @@ function lettering(font, text, size, x, y, color, spacing = 0) {
   return svg;
 }
 function wrap(content, w = 1200, h = 630) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#fafaf6"/>${content}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#f2f3f5"/>${content}</svg>`;
 }
 const og = wrap(
-  `<path d="M80 80H1120M80 550H1120" stroke="#e4d9ce"/>${lettering(serif, "ESYAPPS", 146, 78, 357, "#b94b0a")}<rect x="80" y="401" width="80" height="4" fill="#b94b0a"/>`,
+  `<path d="M80 80H1120M80 550H1120" stroke="#cbd0d6"/>${lettering(serif, "ESYAPPS", 146, 78, 357, "#242830")}<rect x="80" y="401" width="80" height="4" fill="#b94b0a"/>`,
 );
 await sharp(Buffer.from(og)).png().toFile("public/og.png");
-const approvedLogo = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="100" viewBox="0 0 500 100">${lettering(serif, "ESYAPPS", 90, 0, 80, "#b94b0a")}</svg>`;
+const approvedLogo = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="100" viewBox="0 0 500 100">${lettering(serif, "ESYAPPS", 90, 0, 80, "#242830")}</svg>`;
 fs.writeFileSync("public/logo.svg", approvedLogo);
 await sharp(Buffer.from(approvedLogo))
   .resize(1500, 300)
@@ -51,12 +51,12 @@ await sharp(Buffer.from(approvedLogo))
   .toFile("docs/brand/approved-logo.png");
 fs.writeFileSync("docs/brand/approved-logo.svg", approvedLogo);
 const variants = [
-  ["01-editorial", lettering(serif, "ESYAPPS", 100, 60, 205, "#b94b0a")],
-  ["02-studio", lettering(sans, "ESYAPPS", 88, 60, 205, "#30241f", 6)],
+  ["01-editorial", lettering(serif, "ESYAPPS", 100, 60, 205, "#242830")],
+  ["02-studio", lettering(sans, "ESYAPPS", 88, 60, 205, "#242830", 6)],
   [
     "03-two-tone",
     lettering(sans, "ESY", 88, 60, 205, "#b94b0a", 3) +
-      lettering(sans, "APPS", 88, 243, 205, "#30241f", 3),
+      lettering(sans, "APPS", 88, 243, 205, "#242830", 3),
   ],
 ];
 for (const [name, paths] of variants) {
