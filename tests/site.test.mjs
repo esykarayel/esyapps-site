@@ -136,6 +136,53 @@ test("every app has a themed English page and a support page that export cleanly
         assert.equal(redirectFor(`/${app.slug}/privacy`), app.privacy);
     }
 });
+test("app pages show real, local, sized screenshots and explain features", () => {
+  const withShots = [
+    "hyathlete",
+    "yumika",
+    "winkway",
+    "qilto",
+    "signalseed",
+    "marpesia",
+  ];
+  for (const app of apps) {
+    const html = fs.readFileSync(`out/${app.slug}.html`, "utf8");
+    const $ = load(html);
+    const imgs = $("main img").get();
+    for (const el of imgs) {
+      const src = $(el).attr("src");
+      assert.ok(src.startsWith(`/apps/${app.slug}/`) && src.endsWith(".webp"));
+      assert.ok(fs.existsSync("out" + src), src);
+      assert.ok(Number($(el).attr("width")) > 0, src);
+      assert.ok(Number($(el).attr("height")) > 0, src);
+      assert.ok($(el).attr("alt"), src);
+    }
+    // only the hero screenshot loads eagerly
+    assert.ok(
+      imgs.filter((el) => $(el).attr("loading") !== "lazy").length <= 1,
+      app.slug,
+    );
+    if (withShots.includes(app.slug)) {
+      assert.ok(imgs.length >= 4, `${app.slug} screenshots`);
+      assert.ok($(".story").length >= 2, `${app.slug} stories`);
+    }
+    assert.ok($("#features .feature h3").length >= 4, app.slug);
+  }
+  const hy = load(fs.readFileSync("out/hyathlete.html", "utf8"));
+  assert.ok(hy(".story").length >= 6);
+  assert.ok(hy(".track.shots img").length >= 9);
+  const an = load(fs.readFileSync("out/autonarrate.html", "utf8"));
+  assert.ok(an(".pipeline li").length >= 5);
+  // every committed screenshot is used on its app's page
+  for (const slug of fs.readdirSync("public/apps"))
+    for (const f of fs.readdirSync(`public/apps/${slug}`))
+      assert.ok(
+        fs
+          .readFileSync(`out/${slug}.html`, "utf8")
+          .includes(`/apps/${slug}/${f}`),
+        `unused ${slug}/${f}`,
+      );
+});
 test("QILTO store-facing pages and app-ads.txt survive the redesign", () => {
   const privacy = fs.readFileSync("public/qilto/privacy/index.html", "utf8");
   assert.match(privacy, /QILTO\. Privacy/);
