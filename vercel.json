@@ -7,7 +7,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.esyapps.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.esyapps.com"
+        }
+      ],
       "destination": "https://esyapps.com/:path*",
       "statusCode": 301
     },
@@ -16,6 +21,21 @@
       "destination": "https://autonarrate.esyapps.com",
       "statusCode": 301
     },
-    { "source": "/hyathlete", "destination": "/#hyathlete", "statusCode": 301 }
+    {
+      "source": "/hyathlete",
+      "destination": "/#hyathlete",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/app-ads.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   ]
 }
