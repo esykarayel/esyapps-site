@@ -288,3 +288,49 @@ test("translations preserve structure and product links; legal text stays at two
     15 + apps.length * 2,
   );
 });
+test("phones are rendered 3D devices and moves play as loops", () => {
+  for (const app of apps) {
+    const $ = load(fs.readFileSync(`out/${app.slug}.html`, "utf8"));
+    // every phone on the page is a render, in the hero and in the stories
+    const hero = $(".app-hero .device img").attr("src") ?? "";
+    if (!$(".app-hero .device.web").length)
+      assert.match(hero, /\/device-[a-z0-9]+-hero\.webp$/, app.slug);
+    for (const el of $(".frame-phone img").get())
+      assert.match($(el).attr("src"), /\/device-[a-z0-9]+-[ab]\.webp$/);
+    for (const el of $("main img[src*='/device-']").get())
+      assert.ok(
+        fs.statSync("out" + $(el).attr("src")).size < 250 * 1024,
+        $(el).attr("src"),
+      );
+  }
+  const mp = load(fs.readFileSync("out/marpesia.html", "utf8"));
+  const loops = mp("main video[data-clip]").get();
+  assert.equal(loops.length, 7);
+  for (const el of loops) {
+    assert.ok(fs.existsSync("out" + mp(el).attr("src")));
+    assert.ok(mp(el).attr("muted") !== undefined);
+    assert.ok(mp(el).attr("loop") !== undefined);
+    assert.equal(mp(el).attr("preload"), "none");
+  }
+});
+test("the home page counts the real number of apps and describes the studio by its work", () => {
+  for (const [lang, file] of [
+    ["en", "index"],
+    ["tr", "tr"],
+    ["de", "de"],
+    ["fr", "fr"],
+    ["es", "es"],
+  ]) {
+    const $ = load(fs.readFileSync(`out/${file}.html`, "utf8"));
+    assert.equal($(".stats dd").first().text(), String(apps.length), lang);
+    assert.equal($("#studio .step").length, 4, lang);
+    const own = [
+      $("title").text(),
+      $('meta[name="description"]').attr("content"),
+      $(".hero").text(),
+      $("#studio").text(),
+      $("#apps h2").text(),
+    ].join(" ");
+    assert.doesNotMatch(own, /\b(AI|KI|IA)\b|yapay|\d+ (products|ürün)/, lang);
+  }
+});

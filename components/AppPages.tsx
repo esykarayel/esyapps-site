@@ -1,6 +1,13 @@
 import type { CSSProperties } from "react";
 import { apps, privacyHref, type App } from "@/lib/apps";
-import { detailFor, type Shot, type Story } from "@/lib/app-details";
+import {
+  detailFor,
+  deviceRender,
+  hasDeviceRender,
+  type Pose,
+  type Shot,
+  type Story,
+} from "@/lib/app-details";
 import { messages } from "@/lib/content";
 import AppCard from "@/components/AppCard";
 import AppIcon from "@/components/AppIcon";
@@ -76,24 +83,27 @@ export function AppFooter({ app }: { app: App }) {
   );
 }
 
-/** A real screenshot inside a device bezel (phone, watch) or a plain card. */
+/** A real screenshot on a rendered 3D phone, in a watch bezel or as a plain card. */
 function Frame({
   shot,
   eager = false,
   caption = false,
+  pose = "a",
 }: {
   shot: Shot;
   eager?: boolean;
   caption?: boolean;
+  pose?: Pose;
 }) {
   const kind = shot.frame ?? "phone";
+  const img = shot.device ? deviceRender(shot.device, pose) : shot;
   return (
     <figure className={`frame frame-${kind}`}>
       <div className="frame-body">
         <img
-          src={shot.src}
-          width={shot.w}
-          height={shot.h}
+          src={img.src}
+          width={img.w}
+          height={img.h}
           alt={shot.alt}
           loading={eager ? undefined : "lazy"}
           decoding="async"
@@ -138,24 +148,34 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
       </div>
     </>
   );
-  if (shot)
+  // a real screenshot, or the placeholder screen of an app that has none yet
+  const key = shot?.device ?? `${app.slug}/concept`;
+  if (hasDeviceRender(key, "hero")) {
+    const img = deviceRender(key, "hero");
     return (
-      <div className="device real" data-scrub>
+      <div className={`device ${shot ? "real" : "concept"}`} data-scrub>
         <div className="device-halo" aria-hidden="true" />
-        <div className="phone">
+        <div className="phone3d">
           <img
-            className="shot"
-            src={shot.src}
-            width={shot.w}
-            height={shot.h}
-            alt={shot.alt}
+            src={img.src}
+            width={img.w}
+            height={img.h}
+            alt={
+              shot?.alt ??
+              `${app.name} on a phone: a placeholder screen with the app's icon`
+            }
             fetchPriority="high"
             decoding="async"
+            draggable={false}
           />
+          {!shot && (app.status === "soon" || app.status === "review") ? (
+            <span className="scr-badge">{m.apps.status[app.status]}</span>
+          ) : null}
         </div>
         <div aria-hidden="true">{chips}</div>
       </div>
     );
+  }
   if (app.status === "web")
     return (
       <div className="device web" aria-hidden="true" data-scrub>
@@ -174,47 +194,7 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
         {chips}
       </div>
     );
-  return (
-    <div className="device" aria-hidden="true" data-scrub>
-      <div className="device-halo" />
-      <div className="phone">
-        <div className="screen">
-          <div className="scr-top">
-            <span className="scr-dot" />
-            <span className="scr-name">{app.name}</span>
-            <span className="scr-pill" />
-          </div>
-          <div className="scr-art">
-            <AppIcon app={app} decorative />
-          </div>
-          <div className="scr-rows">
-            <i style={{ width: "72%" }} />
-            <i style={{ width: "46%" }} />
-            <div className="scr-cards">
-              <span>
-                <b />
-                <i style={{ width: "60%" }} />
-              </span>
-              <span>
-                <b />
-                <i style={{ width: "40%" }} />
-              </span>
-            </div>
-          </div>
-          <div className="scr-tabs">
-            <i className="on" />
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
-        {app.status === "soon" || app.status === "review" ? (
-          <span className="scr-badge">{m.apps.status[app.status]}</span>
-        ) : null}
-      </div>
-      {chips}
-    </div>
-  );
+  throw new Error(`${app.slug}: no hero render (scripts/device-renders.mjs)`);
 }
 
 function StoryRow({ story, flip }: { story: Story; flip: boolean }) {
@@ -227,8 +207,14 @@ function StoryRow({ story, flip }: { story: Story; flip: boolean }) {
         data-scrub
       >
         <div className="story-glow" aria-hidden="true" />
-        {story.shots.map((shot) => (
-          <Frame key={shot.src} shot={shot} caption={kind === "card"} />
+        {story.shots.map((shot, i) => (
+          <Frame
+            key={shot.src}
+            shot={shot}
+            caption={kind === "card"}
+            // the second phone of a pair is turned the other way
+            pose={shot.device && i % 2 ? "b" : "a"}
+          />
         ))}
         {story.figures ? (
           // facts about the feature, set large: an illustration, not a screen

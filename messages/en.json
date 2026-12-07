@@ -14,12 +14,12 @@
   },
   "copyright": "© 2026 ESYAPPS",
   "meta": {
-    "title": "ESYAPPS — Apps & content, made with AI",
-    "description": "A small studio in Ankara, Türkiye building AI-powered apps, games and content. Explore AutoNarrate, HyAthlete, Marpesia, Yumika, Winkway, QILTO and more, plus the ESYTravels and Baby Bear Bobo series."
+    "title": "ESYAPPS — Apps, games and stories",
+    "description": "A small studio in Ankara, Türkiye making apps, games and original series. Explore AutoNarrate, HyAthlete, Marpesia, Yumika, Winkway, QILTO and more, plus the ESYTravels and Baby Bear Bobo series."
   },
   "hero": {
     "kicker": "Independent app & content studio",
-    "description": "A small studio creating AI-powered apps and content.",
+    "description": "A small studio making apps, games and stories.",
     "location": "Ankara, Türkiye",
     "focus": "Software, training and stories.",
     "cta": "Explore our work"
@@ -67,10 +67,6 @@
     "href": "https://www.youtube.com/@babybearbobo",
     "cta": "Watch on YouTube"
   },
-  "technology": {
-    "title": "Made with AI",
-    "description": "We use AI to develop our products and create our content, including scripts, images and narration. AI is part of how this studio works, and we make that visible."
-  },
   "contact": {
     "title": "Contact",
     "heading": "A direct line to the studio.",
@@ -110,7 +106,7 @@
   "scroll": "Scroll",
   "apps": {
     "kicker": "Portfolio",
-    "title": "Nine products. One studio.",
+    "title": "Our apps and games",
     "hint": "Drag or use the arrows",
     "open": "Explore",
     "prev": "Previous",
@@ -122,11 +118,8 @@
       "soon": "Coming soon"
     }
   },
+  "statProducts": "products",
   "stats": [
-    [
-      "9",
-      "products"
-    ],
     [
       "5",
       "languages"
@@ -142,19 +135,24 @@
   ],
   "process": {
     "kicker": "How we work",
-    "title": "Small team. AI-native workflow.",
+    "title": "From idea to your home screen.",
+    "intro": "Every product goes through the same four steps, and none of them is skipped.",
     "steps": [
       [
         "Idea",
-        "Every product starts from a real need we can test fast."
+        "Every product starts from a real need, written down as one clear promise."
       ],
       [
-        "Build",
-        "AI helps us design, code, write and narrate, and we review every step."
+        "Design",
+        "We draw every screen and try the flow until it is easy to follow without instructions."
       ],
       [
-        "Ship",
-        "Apps reach the App Store, Google Play and the web, in five languages."
+        "Build & test",
+        "We build for iPhone, Android and the web, and test from start to finish before anything ships."
+      ],
+      [
+        "Launch & listen",
+        "Apps go live on the App Store, Google Play and the web in five languages. Your feedback shapes the next update."
       ]
     ]
   },

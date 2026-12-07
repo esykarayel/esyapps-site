@@ -878,19 +878,11 @@ p {
   position: sticky;
   top: calc(var(--header) + 40px);
 }
-.ai-note {
-  display: flex;
-  gap: 18px;
-  margin-top: 36px;
-  padding: 24px;
-}
-.ai-note h3 {
-  font-size: 1.35rem;
-}
-.ai-note p {
-  margin-top: 6px;
+.studio-intro {
+  max-width: 26em;
+  margin-top: 22px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1.08rem;
 }
 .steps {
   display: grid;
@@ -1265,133 +1257,26 @@ p {
     opacity: 1;
   }
 }
-.phone {
+/* a rendered 3D phone (scripts/device-renders.mjs): the picture is already
+   lit and turned, so the page only floats it and casts its shadow */
+.phone3d {
   position: relative;
-  aspect-ratio: 9 / 18.6;
-  padding: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 46px;
-  background: linear-gradient(145deg, #2a2a2e, #050506 40%, #18181b);
-  box-shadow:
-    0 50px 90px -30px rgba(0, 0, 0, 0.9),
-    0 0 0 1px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  transform: rotate(4deg);
   animation: phone-float 7s ease-in-out infinite alternate;
+}
+.phone3d img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 44px 46px rgba(0, 0, 0, 0.6));
+  user-select: none;
 }
 @keyframes phone-float {
   from {
-    transform: rotate(4deg) translateY(-6px);
+    transform: translateY(-7px) rotate(0.6deg);
   }
   to {
-    transform: rotate(2.5deg) translateY(8px);
+    transform: translateY(8px) rotate(-0.5deg);
   }
-}
-.screen {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  padding: 20px 16px 14px;
-  border-radius: 38px;
-  background:
-    radial-gradient(
-      120% 55% at 50% 0%,
-      color-mix(in srgb, var(--a) 26%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(180deg, var(--surface), var(--bg));
-}
-.scr-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-.scr-dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--a), var(--a2));
-}
-.scr-name {
-  flex: 1;
-}
-.scr-pill {
-  width: 34px;
-  height: 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-}
-.scr-art {
-  flex: 1;
-  min-height: 0;
-  padding: 14px 4px;
-}
-.scr-rows {
-  display: grid;
-  gap: 8px;
-}
-.scr-rows i,
-.scr-cards i {
-  display: block;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-}
-.scr-rows > i:first-child {
-  background: linear-gradient(90deg, var(--a), var(--a2));
-  animation: bar 3.6s var(--ease) infinite alternate;
-  transform-origin: left;
-}
-@keyframes bar {
-  from {
-    transform: scaleX(0.35);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-.scr-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 6px;
-}
-.scr-cards span {
-  display: grid;
-  gap: 8px;
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-}
-.scr-cards b {
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--a2) 80%, transparent);
-}
-.scr-cards span:last-child b {
-  background: color-mix(in srgb, var(--a) 80%, transparent);
-}
-.scr-tabs {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-.scr-tabs i {
-  width: 18px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-}
-.scr-tabs i.on {
-  width: 28px;
-  background: var(--a);
 }
 .chip {
   position: absolute;
@@ -1744,9 +1629,6 @@ p {
   .btn {
     padding: 12px 18px;
   }
-  .ai-note {
-    flex-direction: column;
-  }
   .chip {
     font-size: 0.75rem;
   }
@@ -1766,14 +1648,9 @@ p {
 }
 
 /* ───────── app pages: real screens ───────── */
-.device.real .phone {
-  aspect-ratio: auto;
-}
-.shot {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 38px;
+.device.real,
+.device.concept {
+  width: min(100%, 392px);
 }
 .scr-badge {
   position: absolute;
@@ -1800,18 +1677,8 @@ p {
   height: auto;
   user-select: none;
 }
-.frame-phone .frame-body {
-  padding: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 36px;
-  background: linear-gradient(145deg, #2a2a2e, #050506 40%, #18181b);
-  box-shadow:
-    0 40px 80px -34px rgba(0, 0, 0, 0.95),
-    0 0 0 1px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
 .frame-phone img {
-  border-radius: 29px;
+  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.55));
 }
 .frame-watch .frame-body {
   padding: 13px;
@@ -1882,10 +1749,14 @@ p {
   z-index: 1;
 }
 .media-phone.n1 .frame {
-  width: min(100%, 300px);
+  width: min(100%, 330px);
 }
 .media-phone.n2 .frame {
-  width: min(47%, 270px);
+  width: min(49%, 300px);
+}
+/* a pair of phones turned toward each other overlaps a little */
+.media-phone.n2 {
+  gap: 0;
 }
 .media-phone.n2 .frame:last-child {
   margin-top: 56px;
@@ -2153,8 +2024,8 @@ p {
   line-height: 1.12;
 }
 .device.real .chip-a {
-  top: 58%;
-  left: -40%;
+  top: 62%;
+  left: -24%;
 }
 .device.real .chip-b {
   top: 12%;
@@ -2162,6 +2033,10 @@ p {
   bottom: auto;
 }
 @media (max-width: 980px) {
+  .device.real,
+  .device.concept {
+    width: min(74vw, 300px);
+  }
   .device.real .chip-a {
     left: -26%;
   }
@@ -2567,8 +2442,8 @@ html:not(.scrub) .scroll-progress {
 }
 /* scroll-linked: --p is -1 below the viewport, 0 centred, 1 above it */
 .scrub .device[data-scrub] {
-  transform: perspective(1300px) translate3d(0, calc(var(--p, 0) * -70px), 0)
-    rotateX(calc(var(--p, 0) * 16deg)) rotateZ(calc(var(--p, 0) * -5deg));
+  transform: perspective(1300px) translate3d(0, calc(var(--p, 0) * -60px), 0)
+    rotateX(calc(var(--p, 0) * 7deg)) rotateZ(calc(var(--p, 0) * -2.5deg));
   will-change: transform;
 }
 .scrub .device[data-scrub] .device-halo {
@@ -2727,10 +2602,10 @@ html:not(.scrub) .scroll-progress {
   align-content: center;
 }
 .stories.tour-on .media-phone.n1 .frame {
-  width: min(100%, 300px, 36vh);
+  width: min(100%, 330px, 38vh);
 }
 .stories.tour-on .media-phone.n2 .frame {
-  width: min(47%, 270px, 31vh);
+  width: min(49%, 300px, 33vh);
 }
 .stories.tour-on .media-watch .frame {
   width: min(44%, 230px, 30vh);

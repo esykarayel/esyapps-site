@@ -1,0 +1,366 @@
+{
+  "annura/concept": {
+    "hero": [
+      853,
+      1597
+    ]
+  },
+  "foldbloom/bloom": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "foldbloom/first": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "foldbloom/fold": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "foldbloom/workshop": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hilalia/concept": {
+    "hero": [
+      853,
+      1597
+    ]
+  },
+  "hushloop/lesson": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hushloop/listen": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hushloop/play": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hushloop/result": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/coach": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/haftam": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/nutrition": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/plan": {
+    "a": [
+      681,
+      1403
+    ],
+    "b": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/recovery": {
+    "a": [
+      681,
+      1403
+    ],
+    "b": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/run": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/share": {
+    "a": [
+      681,
+      1403
+    ],
+    "b": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/strategy": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "hyathlete/today": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "inkrelay/lesson": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "inkrelay/sealed": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "inkrelay/trail": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "marpesia/concept": {
+    "hero": [
+      853,
+      1597
+    ]
+  },
+  "nestledger/balanced": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "nestledger/guided": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "nestledger/weigh": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "qilto/hero": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "qilto/ready": {
+    "b": [
+      681,
+      1403
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "qilto/stars": {
+    "b": [
+      681,
+      1403
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "qilto/won": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "signalseed/bloom": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "signalseed/garden": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "signalseed/guided": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "signalseed/route": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ],
+    "b": [
+      681,
+      1403
+    ]
+  },
+  "winkway/home": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "winkway/l39": {
+    "a": [
+      681,
+      1403
+    ],
+    "b": [
+      681,
+      1403
+    ]
+  },
+  "winkway/levels": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "winkway/mid": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "winkway/swap": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "winkway/win": {
+    "a": [
+      681,
+      1403
+    ],
+    "b": [
+      681,
+      1403
+    ]
+  },
+  "yumika/ch": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "yumika/dark": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "yumika/hob": {
+    "hero": [
+      853,
+      1597
+    ],
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "yumika/league": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "yumika/pattern": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "yumika/rule": {
+    "a": [
+      681,
+      1403
+    ],
+    "b": [
+      681,
+      1403
+    ]
+  },
+  "yumika/su": {
+    "a": [
+      681,
+      1403
+    ]
+  },
+  "yumika/word": {
+    "a": [
+      681,
+      1403
+    ],
+    "b": [
+      681,
+      1403
+    ]
+  }
+}

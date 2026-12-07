@@ -14,12 +14,12 @@
   },
   "copyright": "© 2026 ESYAPPS",
   "meta": {
-    "title": "ESYAPPS — AI ile üretilen uygulamalar ve içerikler",
-    "description": "Ankara, Türkiye'de AI destekli uygulamalar, oyunlar ve içerikler üreten küçük bir stüdyo. AutoNarrate, HyAthlete, Marpesia, Yumika, Winkway, QILTO ve diğerlerini, ESYTravels ile Baby Bear Bobo serilerini keşfet."
+    "title": "ESYAPPS — Uygulamalar, oyunlar ve hikâyeler",
+    "description": "Ankara, Türkiye'de uygulamalar, oyunlar ve özgün seriler üreten küçük bir stüdyo. AutoNarrate, HyAthlete, Marpesia, Yumika, Winkway, QILTO ve diğerlerini, ESYTravels ile Baby Bear Bobo serilerini keşfet."
   },
   "hero": {
     "kicker": "Bağımsız uygulama ve içerik stüdyosu",
-    "description": "AI destekli uygulamalar ve içerikler üreten küçük bir stüdyo.",
+    "description": "Uygulamalar, oyunlar ve hikâyeler üreten küçük bir stüdyo.",
     "location": "Ankara, Türkiye",
     "focus": "Yazılım, antrenman ve hikâyeler.",
     "cta": "Çalışmalarımızı keşfet"
@@ -67,10 +67,6 @@
     "href": "https://www.youtube.com/@babybearbobo",
     "cta": "YouTube'da izle"
   },
-  "technology": {
-    "title": "AI ile üretiliyor",
-    "description": "Ürünlerimizi geliştirmek ve senaryo, görsel, seslendirme dahil içeriklerimizi üretmek için AI kullanıyoruz. AI, bu stüdyonun çalışma biçiminin bir parçası; bunu açıkça belirtiyoruz."
-  },
   "contact": {
     "title": "İletişim",
     "heading": "Stüdyoyla doğrudan iletişim.",
@@ -110,7 +106,7 @@
   "scroll": "Kaydır",
   "apps": {
     "kicker": "Portföy",
-    "title": "Dokuz ürün. Tek stüdyo.",
+    "title": "Uygulamalarımız ve oyunlarımız",
     "hint": "Sürükle ya da okları kullan",
     "open": "Keşfet",
     "prev": "Önceki",
@@ -122,11 +118,8 @@
       "soon": "Yakında"
     }
   },
+  "statProducts": "ürün",
   "stats": [
-    [
-      "9",
-      "ürün"
-    ],
     [
       "5",
       "dil"
@@ -142,19 +135,24 @@
   ],
   "process": {
     "kicker": "Nasıl çalışıyoruz",
-    "title": "Küçük ekip. AI ile çalışan bir akış.",
+    "title": "Fikirden ana ekranına.",
+    "intro": "Her ürün aynı dört adımdan geçer; hiçbiri atlanmaz.",
     "steps": [
       [
         "Fikir",
-        "Her ürün, hızlıca test edebileceğimiz gerçek bir ihtiyaçtan doğar."
+        "Her ürün gerçek bir ihtiyaçtan doğar ve tek, net bir söz olarak yazılır."
       ],
       [
-        "Üretim",
-        "AI tasarlamaya, kodlamaya, yazmaya ve seslendirmeye yardım eder; her adımı biz kontrol ederiz."
+        "Tasarım",
+        "Her ekranı çizer, akışı açıklama gerektirmeyecek kadar kolay olana dek deneriz."
       ],
       [
-        "Yayın",
-        "Uygulamalar App Store, Google Play ve web'de beş dilde yayınlanır."
+        "Geliştirme ve test",
+        "iPhone, Android ve web için geliştirir, yayınlamadan önce baştan sona test ederiz."
+      ],
+      [
+        "Yayın ve geri bildirim",
+        "Uygulamalar App Store, Google Play ve web'de beş dilde yayınlanır. Sıradaki güncellemeye senin geri bildirimin yön verir."
       ]
     ]
   },
