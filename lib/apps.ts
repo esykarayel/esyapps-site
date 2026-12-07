@@ -1,16 +1,5 @@
 import type { Language } from "@/lib/content";
 
-export type Visual =
-  | "film"
-  | "pulse"
-  | "cycle"
-  | "yarn"
-  | "weave"
-  | "line"
-  | "bloom"
-  | "ring"
-  | "crescent";
-
 export type Feature = { icon: string; title: string; text: string };
 
 export type App = {
@@ -21,7 +10,6 @@ export type App = {
   tagline: Record<Language, string>;
   headline: string;
   lead: string;
-  visual: Visual;
   /** bg, surface, accent, accent2 */
   theme: [string, string, string, string];
   features: Feature[];
@@ -55,8 +43,7 @@ export const apps: App[] = [
     },
     headline: "Script. Scenes. Voice. Captions.",
     lead: "AutoNarrate turns a character or topic prompt into a finished, narrated and captioned video. You approve the script and the scenes before anything is rendered.",
-    visual: "film",
-    theme: ["#0e0816", "#1a1026", "#c084fc", "#ff7a3d"],
+    theme: ["#0b0e13", "#161a22", "#34d399", "#8af0c8"],
     features: [
       {
         icon: "spark",
@@ -128,13 +115,22 @@ export const apps: App[] = [
     },
     headline: "Built for hybrid race day.",
     lead: "A plan built around your week and your race date, a coach that knows your data, and your watch recording every run and every station.",
-    visual: "pulse",
-    theme: ["#06110e", "#0d1d18", "#c6ff3d", "#22d3ee"],
+    theme: ["#080907", "#14160e", "#d6f31f", "#d9dde0"],
     features: [
       {
         icon: "bolt",
         title: "Stations & strength",
         text: "Log sled, row, carries, wall balls and lifts properly, not as “other workout”.",
+      },
+      {
+        icon: "play",
+        title: "Movement library",
+        text: "114 movements, each with its video, form cue, the muscles it works and the common mistakes. Open it with “How to do it” wherever a movement is named.",
+      },
+      {
+        icon: "grid",
+        title: "Recipe library & meal plan",
+        text: "331 recipes from eleven regions. A one or two week meal plan matched to your daily target, with swaps and a shopping list.",
       },
       {
         icon: "check",
@@ -194,8 +190,7 @@ export const apps: App[] = [
     },
     headline: "Strong in every phase.",
     lead: "A cycle calendar with a movement library beside it: ready sessions, multi-week programs, meditations, a weekly meal plan and health guides, in five languages.",
-    visual: "cycle",
-    theme: ["#170a0c", "#24120f", "#ff6a2b", "#ffb38a"],
+    theme: ["#170a0c", "#24120f", "#f26a21", "#ffcfae"],
     features: [
       {
         icon: "cycle",
@@ -267,8 +262,7 @@ export const apps: App[] = [
     },
     headline: "Make. Solve. Repeat.",
     lead: "Yumika keeps track of the time you give to your hobbies, and has brain games ready for the moments in between.",
-    visual: "yarn",
-    theme: ["#140d1c", "#211630", "#ffb347", "#7dd3fc"],
+    theme: ["#0c1428", "#17223d", "#f8705f", "#35c4b3"],
     features: [
       {
         icon: "yarn",
@@ -336,8 +330,7 @@ export const apps: App[] = [
     },
     headline: "500 routes. One swap at a time.",
     lead: "A calm puzzle about bringing little lights home. Swap one pair of upcoming arrows per turn, move everyone together, and land every light on its own doorstep.",
-    visual: "weave",
-    theme: ["#05161a", "#0b2328", "#2ee6c5", "#ff9f6e"],
+    theme: ["#071221", "#0f1f38", "#a3bcff", "#ffb08a"],
     features: [
       {
         icon: "grid",
@@ -399,8 +392,7 @@ export const apps: App[] = [
     },
     headline: "Two taps. One line.",
     lead: "Pin a point on the ring, then cast one line through the target. Beat the clock, collect stars and climb the Game Center leaderboard.",
-    visual: "line",
-    theme: ["#070d24", "#0e1736", "#5b8cff", "#ffd166"],
+    theme: ["#0a1128", "#111c3c", "#8fc0f5", "#dbe9ff"],
     features: [
       {
         icon: "hand",
@@ -466,8 +458,7 @@ export const apps: App[] = [
     },
     headline: "Every flower has a beat.",
     lead: "Steer a pulse of light through a night garden so each flower blooms exactly on its own beat.",
-    visual: "bloom",
-    theme: ["#06120c", "#0c1d14", "#7cf29c", "#ffd84d"],
+    theme: ["#0b1610", "#15251b", "#a8f58a", "#d2ffb8"],
     features: [
       {
         icon: "bolt",
@@ -528,8 +519,7 @@ export const apps: App[] = [
     },
     headline: "Fold. Cancel. Bloom.",
     lead: "Fold the paper in four directions until it matches the sample. Petals that land on each other cancel, so every fold changes the pattern.",
-    visual: "bloom",
-    theme: ["#1a0d16",  "#2a1724",  "#ff8fc8",  "#ffd2a1"],
+    theme: ["#1c0f18", "#2c1826", "#ffb3d6", "#ffd9ea"],
     features: [
       {
         icon: "grid",
@@ -590,8 +580,7 @@ export const apps: App[] = [
     },
     headline: "Watch it. Remember it. Play it back.",
     lead: "A row of slots lights up in rhythm. When the cursor comes round again, tap the same beats from memory, then shift the loop or play it backwards.",
-    visual: "pulse",
-    theme: ["#120c1c",  "#1d1529",  "#c79bff",  "#7de0ff"],
+    theme: ["#140e1f", "#211832", "#c4a9ff", "#e2d6ff"],
     features: [
       {
         icon: "play",
@@ -652,8 +641,7 @@ export const apps: App[] = [
     },
     headline: "Collect every stamp. Seal the letter.",
     lead: "Draw one unbroken ink trail across the desk: pick up every stamp, switch nib colour at ink wells, pass only through matching gates and finish at the envelope.",
-    visual: "line",
-    theme: ["#170f0c",  "#251a15",  "#ff7a59",  "#f4d58d"],
+    theme: ["#1b0f19", "#2a1a28", "#ffc0d2", "#ffe0e8"],
     features: [
       {
         icon: "grid",
@@ -714,8 +702,7 @@ export const apps: App[] = [
     },
     headline: "Every bird needs a seat.",
     lead: "Seat each bird in a nest with a matching feather mark and land both branches exactly on their target weights.",
-    visual: "ring",
-    theme: ["#0f140c",  "#1a2215",  "#9fd36b",  "#f2b45a"],
+    theme: ["#15130c", "#231f14", "#eccb78", "#fbe6ad"],
     features: [
       {
         icon: "target",
@@ -776,7 +763,6 @@ export const apps: App[] = [
     },
     headline: "Your year, ring by ring.",
     lead: "Set a few goals for the year and grow them day by day: habits on the weekdays you choose, yearly totals to reach, and milestones planned month by month.",
-    visual: "ring",
     theme: ["#130d05", "#21170a", "#ffc24b", "#ff7a3d"],
     features: [
       {
@@ -847,7 +833,6 @@ export const apps: App[] = [
     },
     headline: "A quiet companion for Ramadan.",
     lead: "Prayer times, suhoor and iftar countdowns in many languages, working fully offline.",
-    visual: "crescent",
     theme: ["#04141a", "#082128", "#e9c46a", "#2a9d8f"],
     features: [
       { icon: "moon", title: "Prayer times", text: "Calculated on device." },
@@ -881,6 +866,8 @@ export const privacyHref = (app: App) =>
     : app.privacy.startsWith("/")
       ? app.privacy
       : `/${app.slug}/privacy`;
+/** The app's own icon (or a placeholder until it has one), 384px square. */
+export const iconFor = (app: App) => `/apps/${app.slug}/icon.webp`;
 export const themeVars = (app: App) =>
   ({
     "--bg": app.theme[0],

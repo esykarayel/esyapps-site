@@ -747,18 +747,6 @@ p {
   min-height: 0;
   padding: 14px 0;
 }
-.card-art .motif {
-  width: auto;
-  height: 100%;
-  max-height: 210px;
-  filter: drop-shadow(
-    0 12px 34px color-mix(in srgb, var(--a) 40%, transparent)
-  );
-  transition: transform 0.7s var(--ease);
-}
-.app-card:hover .motif {
-  transform: scale(1.06) rotate(-2deg);
-}
 .card-body {
   display: flex;
   flex-direction: column;
@@ -808,9 +796,6 @@ p {
   padding: 18px;
   border-radius: 24px;
 }
-.compact .card-art .motif {
-  max-height: 120px;
-}
 .compact .card-name {
   font-size: 1.5rem;
 }
@@ -821,206 +806,6 @@ p {
   display: none;
 }
 
-/* ───────── motifs ───────── */
-.motif {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.motif .sa {
-  stroke: var(--a);
-}
-.motif .sb {
-  stroke: var(--a2);
-}
-.motif .sn {
-  stroke: rgba(255, 255, 255, 0.17);
-}
-.motif .sw {
-  stroke: #fff;
-}
-.motif .cut {
-  stroke: var(--surface);
-}
-.motif .fa {
-  fill: var(--a);
-}
-.motif .fb {
-  fill: var(--a2);
-}
-.motif .fn {
-  fill: rgba(255, 255, 255, 0.14);
-}
-.motif .fd {
-  fill: rgba(255, 255, 255, 0.32);
-}
-.motif .fw {
-  fill: #fff;
-}
-.motif .fs {
-  fill: var(--surface);
-}
-.motif .dim {
-  opacity: 0.35;
-}
-.motif [class*="m-"] {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.m-eq {
-  animation: m-eq 1.1s ease-in-out infinite alternate;
-}
-.m-scan {
-  animation: m-scan 5s linear infinite;
-}
-.m-breathe {
-  animation: m-breathe 2.6s ease-in-out infinite alternate;
-}
-.m-trace,
-.m-draw {
-  stroke-dasharray: 1;
-  animation: m-draw 4.2s var(--ease) infinite;
-}
-.m-draw {
-  animation-duration: 6s;
-}
-.m-flow {
-  stroke-dasharray: 0.16 0.84;
-  animation: m-flow 3.4s linear infinite;
-}
-.motif .m-spin {
-  transform-box: view-box;
-  animation: m-spin 16s linear infinite;
-}
-.motif .m-spin.rev {
-  animation-direction: reverse;
-  animation-duration: 40s;
-}
-.m-wiggle {
-  animation: m-wiggle 3s ease-in-out infinite alternate;
-}
-.m-blink {
-  animation: m-blink 1.8s ease-in-out infinite alternate;
-}
-.m-ping {
-  animation: m-ping 2.2s ease-out infinite;
-}
-.m-bloom {
-  animation: m-bloom 2.4s ease-in-out infinite alternate;
-}
-.m-tick {
-  animation: m-tick 7s linear infinite;
-}
-.m-float {
-  animation: m-float 5s ease-in-out infinite alternate;
-}
-@keyframes m-eq {
-  from {
-    transform: scaleY(0.3);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@keyframes m-scan {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(180px);
-  }
-}
-@keyframes m-breathe {
-  from {
-    transform: scale(0.92);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
-@keyframes m-draw {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  62%,
-  88% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-@keyframes m-flow {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes m-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes m-wiggle {
-  from {
-    transform: rotate(-5deg) translateY(-2px);
-  }
-  to {
-    transform: rotate(6deg) translateY(3px);
-  }
-}
-@keyframes m-blink {
-  from {
-    opacity: 0.25;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes m-ping {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-@keyframes m-bloom {
-  from {
-    transform: scale(0.72) rotate(-18deg);
-  }
-  to {
-    transform: scale(1.06) rotate(12deg);
-  }
-}
-@keyframes m-tick {
-  0% {
-    opacity: 0.18;
-  }
-  6%,
-  84% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.18;
-  }
-}
-@keyframes m-float {
-  from {
-    transform: translateY(-4px) rotate(-3deg);
-  }
-  to {
-    transform: translateY(5px) rotate(3deg);
-  }
-}
 @keyframes beat {
   50% {
     box-shadow: 0 0 0 7px color-mix(in srgb, var(--a) 0%, transparent);
@@ -1681,13 +1466,6 @@ p {
     ),
     linear-gradient(180deg, var(--surface), var(--bg));
 }
-.feature-art .motif {
-  max-width: 300px;
-  height: auto;
-  filter: drop-shadow(
-    0 16px 44px color-mix(in srgb, var(--a) 45%, transparent)
-  );
-}
 .help {
   padding-bottom: 0;
 }
@@ -1804,13 +1582,39 @@ p {
 }
 
 /* ───────── reveal ───────── */
+/* Elements wait below the fold, come in, and leave upwards (`past`) once
+   they scroll out of the top. `--d` staggers siblings. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(30px);
+  transform: translate3d(0, 34px, 0);
   transition:
-    opacity 0.9s var(--ease),
-    transform 0.9s var(--ease),
+    opacity 0.9s var(--ease) var(--d, 0ms),
+    transform 1s var(--ease) var(--d, 0ms),
     border-color 0.4s;
+}
+.js [data-reveal].past {
+  transform: translate3d(0, -34px, 0);
+  transition-delay: 0ms;
+}
+.js [data-reveal="rise"] {
+  transform: translate3d(0, 56px, 0) scale(0.97);
+}
+.js [data-reveal="rise"].past {
+  transform: translate3d(0, -40px, 0) scale(0.97);
+}
+.js [data-reveal="left"] {
+  transform: perspective(1400px) translate3d(-70px, 20px, 0) rotateY(14deg);
+}
+.js [data-reveal="right"] {
+  transform: perspective(1400px) translate3d(70px, 20px, 0) rotateY(-14deg);
+}
+.js [data-reveal="left"].past,
+.js [data-reveal="right"].past {
+  transform: perspective(1400px) translate3d(0, -44px, 0) rotateX(8deg);
+}
+.js [data-reveal="zoom"],
+.js [data-reveal="zoom"].past {
+  transform: scale(0.92);
 }
 .js [data-reveal].in {
   opacity: 1;
@@ -1862,9 +1666,6 @@ p {
   .feature-art {
     grid-column: 1 / -1;
     grid-row: auto;
-  }
-  .feature-art .motif {
-    max-width: 220px;
   }
 }
 @media (max-width: 720px) {
@@ -1961,10 +1762,6 @@ p {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .m-trace,
-  .m-draw {
-    stroke-dasharray: none;
   }
 }
 
@@ -2441,5 +2238,588 @@ p {
 @media (max-width: 980px) {
   .device.real .chip {
     display: none;
+  }
+}
+
+/* ───────── app icons ───────── */
+/* The app's own icon as a floating glass tile. Three calm loops: the tile
+   rocks in 3D, a light crosses it, and the glow behind it breathes in the
+   brand colour. `--i` (the card's index) offsets the loops between cards. */
+.app-icon {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--icon, 150px);
+  aspect-ratio: 1;
+  perspective: 620px;
+}
+.app-icon-glow {
+  position: absolute;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--a) 58%, transparent),
+    transparent 64%
+  );
+  filter: blur(20px);
+  opacity: 0.55;
+  animation: icon-glow 5.2s ease-in-out calc(var(--i, 0) * -0.9s) infinite
+    alternate;
+}
+.app-icon-tilt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+}
+.app-icon-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22.5%;
+  box-shadow:
+    0 26px 44px -18px rgba(0, 0, 0, 0.9),
+    0 10px 30px -12px color-mix(in srgb, var(--a) 55%, transparent),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+  animation: icon-float 8s ease-in-out calc(var(--i, 0) * -1.3s) infinite;
+}
+.app-icon-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+/* a fixed highlight along the top edge, like light on glass */
+.app-icon-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.22),
+    transparent 36%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+.app-icon-sheen {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 58%
+  );
+  transform: translateX(-70%);
+  animation: icon-sheen 6.5s var(--ease) calc(var(--i, 0) * -0.8s) infinite;
+  pointer-events: none;
+}
+@keyframes icon-float {
+  0%,
+  100% {
+    transform: translateY(5px) rotateX(7deg) rotateY(-13deg);
+  }
+  50% {
+    transform: translateY(-7px) rotateX(-5deg) rotateY(13deg);
+  }
+}
+@keyframes icon-glow {
+  from {
+    opacity: 0.38;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+@keyframes icon-sheen {
+  0%,
+  52% {
+    transform: translateX(-70%);
+  }
+  82%,
+  100% {
+    transform: translateX(70%);
+  }
+}
+/* under the pointer the icon leans towards it */
+[data-spot]:hover .app-icon-tilt {
+  transform: rotateX(calc(var(--py, 0) * -14deg))
+    rotateY(calc(var(--px, 0) * 16deg)) scale(1.06);
+}
+.card-art .app-icon {
+  --icon: clamp(120px, 34vw, 152px);
+}
+.compact .card-art .app-icon {
+  --icon: 96px;
+}
+.hero-icon {
+  --icon: clamp(60px, 9vw, 84px);
+  margin-bottom: 26px;
+}
+.scr-art,
+.win-art,
+.mail-art {
+  display: grid;
+  place-items: center;
+}
+.scr-art .app-icon {
+  --icon: 46%;
+}
+.win-art {
+  min-height: 250px;
+}
+.win-art .app-icon {
+  --icon: 132px;
+}
+.feature-art .app-icon {
+  --icon: clamp(120px, 14vw, 176px);
+}
+.mail-art {
+  width: auto;
+  justify-items: start;
+}
+.mail-art .app-icon {
+  --icon: 104px;
+}
+
+/* ───────── ring carousel ───────── */
+/* Without scripts the portfolio is the plain scrolling row above. With them,
+   `ring-on` stands the cards on a cylinder; components/ring.ts places each
+   card every frame (transform, z-index and --dim). */
+.car-count {
+  min-width: 4.4em;
+  margin-right: 4px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.car-count:empty {
+  display: none;
+}
+.ring-on {
+  overflow-x: clip;
+}
+.ring-on .track {
+  position: relative;
+  display: block;
+  height: calc(var(--card-h) + 170px);
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+  perspective: 1500px;
+  perspective-origin: 50% -22%;
+  touch-action: pan-y;
+  user-select: none;
+  --card-h: 468px;
+}
+.ring-on.more .track {
+  --card-h: 348px;
+  perspective: 1300px;
+}
+.ring-on .track:focus-visible {
+  outline-offset: -4px;
+}
+/* the floor the ring stands on */
+.ring-on .track::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(980px, 92%);
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--a) 30%, transparent),
+    transparent
+  );
+  filter: blur(22px);
+  translate: -50% 0;
+  pointer-events: none;
+}
+.ring-on .section-head {
+  margin-bottom: clamp(8px, 1.4vw, 20px);
+}
+.ring-on .app-slide {
+  position: absolute;
+  top: 122px;
+  left: 50%;
+  translate: -50% 0;
+  scroll-snap-align: none;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.ring-on .app-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  border-radius: inherit;
+  background: #050506;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+.ring-on .app-slide:not(.front) .app-card {
+  cursor: pointer;
+}
+.ring-on .app-slide:not(.front) .app-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+.ring-on .app-slide.front .app-card {
+  border-color: color-mix(in srgb, var(--a) 72%, transparent);
+  box-shadow: 0 44px 90px -34px color-mix(in srgb, var(--a) 70%, transparent);
+}
+/* only the cards near the front keep their loops running */
+.ring-on .app-slide:not(.near) .app-icon *,
+.ring-on .app-slide:not(.near) .status::before {
+  animation-play-state: paused;
+}
+
+/* ───────── app pages: motion ───────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--a), var(--a2));
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+html:not(.scrub) .scroll-progress {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* the hero assembles itself: copy line by line, then the device swings in */
+  .app-hero-copy > * {
+    animation: hero-rise 1s var(--ease) backwards;
+  }
+  .app-hero-copy > :nth-child(1) {
+    animation-name: hero-pop;
+    animation-delay: 0.05s;
+  }
+  .app-hero-copy > :nth-child(2) {
+    animation-delay: 0.16s;
+  }
+  .app-hero-copy > :nth-child(3) {
+    animation-delay: 0.26s;
+  }
+  .app-hero-copy > :nth-child(4) {
+    animation-delay: 0.38s;
+  }
+  .app-hero-copy > :nth-child(5) {
+    animation-delay: 0.48s;
+  }
+  .app-hero-copy > :nth-child(6) {
+    animation-delay: 0.58s;
+  }
+  .app-hero .device {
+    animation: device-in 1.4s var(--ease) 0.3s backwards;
+  }
+  .app-hero .chip {
+    animation:
+      chip-in 0.9s var(--ease) 1.2s backwards,
+      chip 6s ease-in-out 2.1s infinite alternate;
+  }
+  .app-hero .chip-b {
+    animation-delay: 1.45s, 2.35s;
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+}
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+    rotate: -18deg;
+  }
+}
+@keyframes device-in {
+  from {
+    opacity: 0;
+    translate: 90px 110px;
+    rotate: 10deg;
+    scale: 0.9;
+  }
+}
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+/* scroll-linked: --p is -1 below the viewport, 0 centred, 1 above it */
+.scrub .device[data-scrub] {
+  transform: perspective(1300px) translate3d(0, calc(var(--p, 0) * -70px), 0)
+    rotateX(calc(var(--p, 0) * 16deg)) rotateZ(calc(var(--p, 0) * -5deg));
+  will-change: transform;
+}
+.scrub .device[data-scrub] .device-halo {
+  translate: 0 calc(var(--p, 0) * 90px);
+}
+.scrub .device[data-scrub] .chip-a {
+  translate: calc(var(--p, 0) * -30px) calc(var(--p, 0) * -90px);
+}
+.scrub .device[data-scrub] .chip-b {
+  translate: calc(var(--p, 0) * 30px) calc(var(--p, 0) * 60px);
+}
+.scrub .story-media[data-scrub] .frame {
+  translate: 0 calc(var(--p, 0) * -26px);
+}
+.scrub .story-media[data-scrub] .frame:nth-of-type(even) {
+  translate: 0 calc(var(--p, 0) * 30px);
+}
+.scrub .story-media[data-scrub] .story-glow {
+  translate: 0 calc(var(--p, 0) * 70px);
+  scale: calc(1 + var(--p, 0) * var(--p, 0) * -0.25);
+}
+.scrub .banner-card[data-scrub] img {
+  scale: calc(1.08 - var(--p, 0) * var(--p, 0) * 0.08);
+  translate: 0 calc(var(--p, 0) * -2.5%);
+}
+.banner-card .frame-body {
+  overflow: hidden;
+}
+
+/* short clips sit over their still frame */
+.frame-body {
+  position: relative;
+}
+.frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story-media.media-card.n3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+/* facts set large, for a feature that has no screenshot yet */
+.media-art {
+  align-items: center;
+}
+.figures {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(24px, 3.4vw, 44px);
+  border: 1px solid color-mix(in srgb, var(--a) 26%, transparent);
+  border-radius: 30px;
+  background:
+    radial-gradient(
+      110% 70% at 20% 0%,
+      color-mix(in srgb, var(--a) 20%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--surface), var(--bg));
+}
+.figures dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.figures dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+.figures dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.figures dd {
+  margin: 0;
+  color: var(--a);
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+}
+.figure-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: clamp(22px, 3vw, 34px) 0 0;
+  padding: clamp(18px, 2.4vw, 26px) 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.figure-tags li {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.86rem;
+}
+.js .figure-tags li {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.6s var(--ease) calc(var(--i) * 55ms + 250ms),
+    translate 0.7s var(--ease) calc(var(--i) * 55ms + 250ms);
+}
+.js .story-media.in .figure-tags li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* sticky tour: one pinned stage, screens cross-fade as the copy scrolls */
+.stories.tour-on {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  row-gap: 0;
+}
+.stories.tour-on .story {
+  display: contents;
+}
+.stories.tour-on .story .story-media {
+  position: sticky;
+  top: calc(var(--header) + 20px);
+  grid-column: 1;
+  grid-row: 1 / span var(--n);
+  align-self: start;
+  align-items: center;
+  order: 0;
+  height: calc(100vh - var(--header) - 40px);
+  padding-block: 0;
+  opacity: 0;
+  transform: perspective(1400px) translate3d(0, 70px, 0) rotateX(-10deg)
+    scale(0.92);
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.9s var(--ease);
+  pointer-events: none;
+}
+.stories.tour-on .story.before .story-media {
+  transform: perspective(1400px) translate3d(0, -70px, 0) rotateX(10deg)
+    scale(0.92);
+}
+.stories.tour-on .story.on .story-media {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.stories.tour-on .story-media.media-card {
+  align-content: center;
+}
+.stories.tour-on .media-phone.n1 .frame {
+  width: min(100%, 300px, 36vh);
+}
+.stories.tour-on .media-phone.n2 .frame {
+  width: min(47%, 270px, 31vh);
+}
+.stories.tour-on .media-watch .frame {
+  width: min(44%, 230px, 30vh);
+}
+.stories.tour-on .media-card.n4,
+.stories.tour-on .media-card.n2 {
+  width: min(100%, 66vh);
+  justify-self: center;
+}
+.stories.tour-on .story .story-copy {
+  display: flex;
+  flex-direction: column;
+  grid-column: 2;
+  justify-content: center;
+  min-height: 82vh;
+  opacity: 0.22;
+  transform: none;
+  transition: opacity 0.6s var(--ease);
+}
+.stories.tour-on .story.on .story-copy {
+  opacity: 1;
+}
+.stories.tour-on .story:not(.on) .figure-tags li {
+  opacity: 0;
+  translate: 0 14px;
+}
+.stories.tour-on .story-copy .ticks li {
+  transition:
+    opacity 0.6s var(--ease),
+    translate 0.7s var(--ease);
+}
+.stories.tour-on .story:not(.on) .ticks li {
+  opacity: 0.6;
+  translate: 14px 0;
+}
+.stories.tour-on .story.on .ticks li:nth-child(2) {
+  transition-delay: 80ms;
+}
+.stories.tour-on .story.on .ticks li:nth-child(3) {
+  transition-delay: 160ms;
+}
+.stories.tour-on .story.on .ticks li:nth-child(4) {
+  transition-delay: 240ms;
+}
+@media (max-width: 560px) {
+  .figures dl {
+    gap: 10px;
+  }
+  .story-media.media-card.n3 {
+    gap: 10px;
+  }
+  .ring-on .track {
+    --card-h: 440px;
+  }
+  .ring-on .app-card {
+    height: 440px;
+  }
+  .ring-on.more .track {
+    --card-h: 348px;
+  }
+  .ring-on.more .app-card {
+    height: 348px;
+  }
+  .car-hint {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  /* phones show the front card and its neighbours only: no back row to clear */
+  .ring-on .track {
+    height: calc(var(--card-h) + 76px);
+    perspective-origin: 50% 30%;
+  }
+  .ring-on .app-slide {
+    top: 28px;
+  }
+}
+/* reveals that start off to one side must never widen the page */
+main {
+  overflow-x: clip;
+}
+@media (max-width: 980px) {
+  .js [data-reveal="left"] {
+    transform: perspective(1400px) translate3d(-24px, 40px, 0) rotateY(10deg);
+  }
+  .js [data-reveal="right"] {
+    transform: perspective(1400px) translate3d(24px, 40px, 0) rotateY(-10deg);
+  }
+  .js [data-reveal].in {
+    transform: none;
   }
 }

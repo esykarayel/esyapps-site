@@ -1,16 +1,19 @@
 "use client";
 import { useEffect } from "react";
+import { mountRing } from "@/components/ring";
 
 // One progressive-enhancement pass for the whole page. Markup is complete and
-// visible without it; this only adds reveal, spotlight, count-up and carousel
-// controls, keyed by data attributes.
+// visible without it; this only adds reveal, scroll-linked motion, the sticky
+// tour, spotlight, count-up and carousel controls, keyed by data attributes.
 export default function Effects() {
   useEffect(() => {
     const root = document.documentElement;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const undo: (() => void)[] = [];
 
-    // Scroll reveal
+    // Scroll reveal. Elements come in as they enter the viewport and go out
+    // again when they leave it, in the direction they left: `past` marks the
+    // ones above the viewport so they never jump back into it while hidden.
     const targets = [
       ...document.querySelectorAll<HTMLElement>("[data-reveal]"),
     ];
@@ -18,17 +21,19 @@ export default function Effects() {
       for (const el of targets) {
         const b = el.getBoundingClientRect();
         if (b.top < innerHeight && b.bottom > 0) el.classList.add("in");
+        else if (b.bottom <= 0) el.classList.add("past");
       }
       root.classList.add("js");
       const io = new IntersectionObserver(
         (entries) => {
-          for (const e of entries)
-            if (e.isIntersecting) {
-              e.target.classList.add("in");
-              io.unobserve(e.target);
-            }
+          for (const e of entries) {
+            const el = e.target as HTMLElement;
+            const above = e.boundingClientRect.top < 0;
+            el.classList.toggle("in", e.isIntersecting);
+            el.classList.toggle("past", !e.isIntersecting && above);
+          }
         },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        { rootMargin: "0px 0px -7% 0px", threshold: 0.06 },
       );
       targets.forEach((el) => io.observe(el));
       undo.push(() => io.disconnect());
@@ -63,6 +68,131 @@ export default function Effects() {
       undo.push(() => io.disconnect());
     }
 
+    // Scroll-linked motion. `--p` runs from -1 (element just below the
+    // viewport) through 0 (centred) to 1 (just above); CSS turns it into
+    // parallax and tilt. Only elements near the viewport are updated, once
+    // per frame. `--scroll` on the root is the page's own progress, 0..1.
+    const scrubbed = [
+      ...document.querySelectorAll<HTMLElement>("[data-scrub]"),
+    ];
+    if (!reduce && "IntersectionObserver" in window) {
+      const live = new Set<HTMLElement>();
+      let queued = 0;
+      const update = () => {
+        queued = 0;
+        const vh = innerHeight;
+        const max = root.scrollHeight - vh;
+        root.style.setProperty(
+          "--scroll",
+          (max > 0 ? Math.min(scrollY / max, 1) : 0).toFixed(4),
+        );
+        for (const el of live) {
+          const b = el.getBoundingClientRect();
+          const p = (vh / 2 - (b.top + b.height / 2)) / (vh / 2 + b.height / 2);
+          el.style.setProperty("--p", Math.max(-1, Math.min(1, p)).toFixed(3));
+        }
+      };
+      const queue = () => {
+        if (!queued) queued = requestAnimationFrame(update);
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries)
+            if (e.isIntersecting) live.add(e.target as HTMLElement);
+            else live.delete(e.target as HTMLElement);
+          queue();
+        },
+        { rootMargin: "10% 0px" },
+      );
+      scrubbed.forEach((el) => io.observe(el));
+      addEventListener("scroll", queue, { passive: true });
+      addEventListener("resize", queue);
+      root.classList.add("scrub");
+      queue();
+      undo.push(() => {
+        io.disconnect();
+        cancelAnimationFrame(queued);
+        removeEventListener("scroll", queue);
+        removeEventListener("resize", queue);
+      });
+    }
+
+    // Sticky tour: on wide screens the screenshots of every story share one
+    // pinned stage and cross-fade while the copy scrolls past. The story whose
+    // copy is nearest the middle of the viewport is the one on stage.
+    for (const tour of document.querySelectorAll<HTMLElement>("[data-tour]")) {
+      const stories = [...tour.querySelectorAll<HTMLElement>(".story")];
+      if (reduce || stories.length < 2) continue;
+      const wide = matchMedia("(min-width: 981px) and (min-height: 600px)");
+      let active = -1;
+      let queued = 0;
+      const pick = () => {
+        queued = 0;
+        if (!wide.matches) return;
+        const mid = innerHeight * 0.52;
+        let best = 0;
+        let bestD = Infinity;
+        stories.forEach((st, i) => {
+          const copy = st.querySelector<HTMLElement>(".story-copy");
+          if (!copy) return;
+          const b = copy.getBoundingClientRect();
+          const d = Math.abs(b.top + b.height / 2 - mid);
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
+        });
+        if (best === active) return;
+        active = best;
+        stories.forEach((st, i) => {
+          st.classList.toggle("on", i === best);
+          st.classList.toggle("before", i < best);
+        });
+        tour.style.setProperty("--step", String(best));
+      };
+      const queue = () => {
+        if (!queued) queued = requestAnimationFrame(pick);
+      };
+      const mode = () => {
+        tour.classList.toggle("tour-on", wide.matches);
+        active = -1;
+        queue();
+      };
+      mode();
+      wide.addEventListener("change", mode);
+      addEventListener("scroll", queue, { passive: true });
+      addEventListener("resize", queue);
+      undo.push(() => {
+        wide.removeEventListener("change", mode);
+        removeEventListener("scroll", queue);
+        removeEventListener("resize", queue);
+        cancelAnimationFrame(queued);
+        tour.classList.remove("tour-on");
+      });
+    }
+
+    // Short looping clips play only while they are on screen
+    const clips = [
+      ...document.querySelectorAll<HTMLVideoElement>("video[data-clip]"),
+    ];
+    if (!reduce && clips.length && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) v.play().catch(() => {});
+            else v.pause();
+          }
+        },
+        { threshold: 0.35 },
+      );
+      for (const v of clips) {
+        v.hidden = false;
+        io.observe(v);
+      }
+      undo.push(() => io.disconnect());
+    }
+
     // Cursor spotlight on cards
     const onMove = (e: PointerEvent) => {
       const card = (e.target as Element).closest?.<HTMLElement>("[data-spot]");
@@ -70,6 +200,15 @@ export default function Effects() {
       const b = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - b.left}px`);
       card.style.setProperty("--my", `${e.clientY - b.top}px`);
+      // -1..1 across the card, for the tilt of the icon inside it
+      card.style.setProperty(
+        "--px",
+        (((e.clientX - b.left) / b.width) * 2 - 1).toFixed(3),
+      );
+      card.style.setProperty(
+        "--py",
+        (((e.clientY - b.top) / b.height) * 2 - 1).toFixed(3),
+      );
     };
     document.addEventListener("pointermove", onMove, { passive: true });
     undo.push(() => document.removeEventListener("pointermove", onMove));
@@ -80,9 +219,13 @@ export default function Effects() {
     addEventListener("scroll", onScroll, { passive: true });
     undo.push(() => removeEventListener("scroll", onScroll));
 
-    // Carousels: arrows, drag-to-scroll, disabled state at the ends
+    // The portfolio is a rotating ring
+    for (const car of document.querySelectorAll<HTMLElement>("[data-ring]"))
+      undo.push(mountRing(car, reduce));
+
+    // Other carousels: arrows, drag-to-scroll, disabled state at the ends
     for (const car of document.querySelectorAll<HTMLElement>(
-      "[data-carousel]",
+      "[data-carousel]:not([data-ring])",
     )) {
       const track = car.querySelector<HTMLElement>("[data-track]");
       if (!track) continue;

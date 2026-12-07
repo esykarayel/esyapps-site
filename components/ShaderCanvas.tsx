@@ -32,7 +32,7 @@ const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 // Shared by every variant. Everything is analytic: hairlines are antialiased
 // from their distance in pixels, so nothing stair-steps at any resolution.
 const HEAD = `precision highp float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float f;uniform float k;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float f;uniform float k;uniform float sy;
 uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
 /* sine-free hashes: stable on every GPU */
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -157,34 +157,45 @@ col+=mix(c1,c2,step(.62,h.x))*(a*.028+rim*.02)*(.4+.6*h.y);}
 gl_FragColor=vec4(finish(col),1.);}`;
 
 // 3 — Prism: large straight-edged panes of light stacked at a few angles.
-// Each fades away from one crisp edge, so overlaps read as glass in depth,
-// and a soft light travels along the edges.
+// Each fades away from one crisp edge, so overlaps read as glass in depth.
+// The panes keep their shape: nothing swings or slides on its own. Motion
+// comes from one slow camera instead — the whole composition turns a few
+// degrees as a single piece, panes shift against each other by depth with the
+// pointer and the scroll, the light breathes, and a glint crosses the edges
+// one after another before resting.
 const PRISM = `
 void main(){
 float px=1./r.y,asp=r.x/r.y;
 vec2 p=(gl_FragCoord.xy-.5*r)*px;
 vec2 o=vec2(asp*.24,.1);
+float ga=.05*sin(t*.045);
+float cg=cos(ga),sg=sin(ga);
+vec2 pr=mat2(cg,-sg,sg,cg)*(p-o);
+float br=.93+.07*sin(t*.42);
+vec2 cam=m*.034+vec2(0.,-sy*.15)+vec2(sin(t*.06),.6*sin(t*.12+1.))*.02;
 vec3 col=c0;
-col+=c2*.1*exp(-length((p-o)*vec2(.8,1.1))*2.4);
+col+=c2*.1*br*exp(-length((p-o)*vec2(.8,1.1))*2.4);
+float cyc=fract(t/15.);
 for(int i=0;i<9;i++){
 float fi=float(i);vec3 h=h3(vec2(fi*1.7+.3,4.2));
 float fam=step(1.5,mod(fi,3.));
-float ang=mix(-.62,.98,fam)+(h.x-.5)*.34+.045*sin(t*.07+fi*1.3);
+float ang=mix(-.62,.98,fam)+(h.x-.5)*.34;
 vec2 n=vec2(cos(ang),sin(ang)),tg=vec2(-n.y,n.x);
 float depth=.4+.6*h.z;
-vec2 c=p-o+m*.02*depth;
-float s=dot(c,n)-(fi-4.)*.13-(h.y-.5)*.1-.07*sin(t*.09+h.z*30.);
+vec2 c=pr+cam*depth*1.3;
+float s=dot(c,n)-(fi-4.)*.13-(h.y-.5)*.1;
 float al=dot(c,tg);
 float mask=smoothstep(-px,px,s);
 float fill=mask*(.6*exp(-s*2.6)+.4*exp(-s*11.));
 vec3 tint=mix(c1*.5,c2,step(.45,h.x));
 float reach=exp(-al*al*.9);
-col+=tint*fill*(.035+.075*depth)*(.35+.65*reach);
-float q=fract(t*(.03+.03*h.y)+h.x*7.);
-float lit=exp(-pow((al-mix(-1.4,1.4,q))*2.2,2.))*sin(q*3.1416);
+col+=tint*fill*(.035+.075*depth)*(.35+.65*reach)*br;
+float q=clamp((cyc-fi*.072)/.36,0.,1.);
+float qe=q*q*(3.-2.*q);
+float lit=exp(-pow((al-mix(-1.5,1.5,qe))*1.8,2.))*sin(q*3.1416);
 float e=abs(s)/px;
-col+=mix(c1*.7,c3,step(.45,h.x))*hair(e)*(.07+.3*reach*depth*.5+.75*lit);
-col+=c3*exp(-e*.12)*lit*.1*mask;}
+col+=mix(c1*.7,c3,step(.45,h.x))*hair(e)*(.07+.3*reach*depth*.5*br+.62*lit);
+col+=c3*exp(-e*.1)*lit*.085*mask;}
 gl_FragColor=vec4(finish(col),1.);}`;
 
 const FRAG: Record<BackgroundVariant, string> = {
@@ -258,6 +269,7 @@ export default function ShaderCanvas({
     const uT = u("t");
     const uM = u("m");
     const uF = u("f");
+    const uS = u("sy");
 
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
@@ -270,6 +282,7 @@ export default function ShaderCanvas({
     const eased = [0, 0];
     let pointer = 0; // 0 until the pointer moves, then eases to 1
     let presence = 0;
+    let scroll = 0; // how far the page has scrolled, in viewport heights
 
     // Render at the device pixel ratio (up to 2). `quality` only drops when
     // measured frames are slow; lines are antialiased in pixels, so a lower
@@ -298,6 +311,7 @@ export default function ShaderCanvas({
       gl.uniform1f(uT, clock);
       gl.uniform2f(uM, eased[0], eased[1]);
       gl.uniform1f(uF, presence);
+      gl.uniform1f(uS, scroll);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       canvas.dataset.ready = "1";
     };
@@ -310,7 +324,7 @@ export default function ShaderCanvas({
       if (drew) {
         // the callback after a draw arrives late when the GPU cannot keep up
         drew = false;
-        if (gap > 40) slow++;
+        if (gap > 34) slow++;
         else fast++;
         if (slow + fast >= 24) {
           if (slow > 8 && quality > 0.45) {
@@ -320,12 +334,18 @@ export default function ShaderCanvas({
           slow = fast = 0;
         }
       }
-      if (now - last < 32) return; // ~30fps is plenty for a slow drift
-      clock += Math.min(now - last, 100) / 1000;
+      if (now - last < 15) return; // every frame at 60Hz, every other at 120Hz
+      const dt = Math.min(now - last, 100) / 1000;
+      clock += dt;
       last = now;
-      eased[0] += (mouse[0] - eased[0]) * 0.04;
-      eased[1] += (mouse[1] - eased[1]) * 0.04;
-      presence += (pointer - presence) * 0.03;
+      // frame-rate independent easing: the scene follows the pointer and the
+      // scroll with a soft lag instead of tracking them exactly
+      const follow = 1 - Math.exp(-dt * 1.8);
+      eased[0] += (mouse[0] - eased[0]) * follow;
+      eased[1] += (mouse[1] - eased[1]) * follow;
+      presence += (pointer - presence) * (1 - Math.exp(-dt));
+      const want = Math.min(scrollY / Math.max(innerHeight, 1), 1.5);
+      scroll += (want - scroll) * (1 - Math.exp(-dt * 5));
       draw();
       drew = true;
     };

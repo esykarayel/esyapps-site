@@ -10,6 +10,8 @@ export type Shot = {
   /** phone bezel (default), watch bezel, or a plain rounded card */
   frame?: "phone" | "watch" | "card";
   caption?: string;
+  /** a short muted loop of the same picture, played while it is on screen */
+  clip?: string;
 };
 export type Story = {
   kicker: string;
@@ -18,6 +20,9 @@ export type Story = {
   bullets?: string[];
   note?: string;
   shots: Shot[];
+  /** Facts set large beside the copy, for a feature with no screenshot yet. */
+  figures?: [string, string][];
+  tags?: string[];
 };
 export type Detail = {
   /** Screenshot shown in the hero phone. Apps without one keep the concept mockup. */
@@ -58,6 +63,14 @@ const sg = (name: string, alt: string, caption?: string) =>
   s("signalseed", name, 780, 1760, alt, { caption });
 const mv = (name: string, alt: string) =>
   s("marpesia", name, 720, 720, alt, { frame: "card", caption: alt });
+
+/** A frame of the app's own movement video, with the clip that plays over it. */
+const hyMove = (name: string, alt: string, caption: string) =>
+  s("hyathlete", name, 540, 960, alt, {
+    frame: "card",
+    caption,
+    clip: `/apps/hyathlete/${name}.mp4`,
+  });
 
 const hyShots = {
   today: hy(
@@ -269,6 +282,66 @@ export const details: Record<string, Detail> = {
         ],
         note: "The coach is an AI and can make mistakes. Training guidance, not medical advice.",
         shots: [hyShots.coach],
+      },
+      {
+        kicker: "Movement library",
+        title: "Every movement, shown properly.",
+        text: "One library of 114 movements, from sled push and wall balls to lifts, drills and stretches. Tap “How to do it” in a plan step, the strength log, a workout or a guided session and the same movement opens: its video, the form cue, the muscles it works and the mistakes to avoid.",
+        bullets: [
+          "A looping video for each movement, with the working muscles lit",
+          "A voice guide in five languages, played when you tap it",
+          "Muscles worked, front and back, primary and secondary",
+          "Common mistakes, each with what to do instead",
+        ],
+        note: "These are the app's own movement videos. Videos and voice guides are being added movement by movement; until one is there the app shows a figure instead.",
+        shots: [
+          hyMove(
+            "move-sled-push",
+            "Movement video: sled push, with glutes, quads and calves lit",
+            "Sled push",
+          ),
+          hyMove(
+            "move-wall-ball",
+            "Movement video: wall ball, with quads, glutes and shoulders lit",
+            "Wall ball",
+          ),
+          hyMove(
+            "move-row-erg",
+            "Movement video: rowing machine, with legs, glutes and shoulders lit",
+            "Row",
+          ),
+        ],
+      },
+      {
+        kicker: "Recipe library",
+        title: "A week of meals from our own recipes.",
+        text: "The meal plan draws on a library of 331 recipes from eleven regions of the world, each with ingredients, steps and nutrition values. Answer a few questions and it plans one or two weeks to your daily target, different on training days, rest days and in race week.",
+        bullets: [
+          "Choose meals, diet, cuisines and foods you don't eat; nine common allergens are never suggested once you mark them",
+          "Swap any meal for another recipe that keeps the day on target",
+          "Skip a meal, write your own or add one, and log it with “Eaten”",
+          "A shopping list by aisle that you can share as text",
+        ],
+        note: "Nutrition data: USDA FoodData Central. Recipe pictures in the app show the suggested table and are made with AI. Free includes one meal plan; paid plans include more every month.",
+        shots: [],
+        figures: [
+          ["331", "recipes"],
+          ["11", "regions"],
+          ["5", "languages"],
+        ],
+        tags: [
+          "Turkish",
+          "Mediterranean",
+          "Middle East and North Africa",
+          "Europe",
+          "East Asia",
+          "India and South Asia",
+          "Southeast Asia",
+          "Latin America",
+          "North America",
+          "Africa",
+          "International",
+        ],
       },
       {
         kicker: "Watch",

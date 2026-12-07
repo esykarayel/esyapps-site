@@ -45,6 +45,13 @@ Inter and Fraunces are bundled by `next/font`. `next/font/google` fetches fonts 
 
 `npm run build` regenerates a static 1200×630 PNG wordmark OG card and three proposed wordmarks. Their SVG lettering is converted to paths; they need no installed fonts to display. Alternatives are in [docs/brand](docs/brand/). The site keeps a plain text wordmark until Elif chooses. No stock artwork, invented symbol, third-party logo, animation or social icon is included.
 
+## App icons, portfolio ring and motion
+
+- **Icons.** Every card and app page shows the app's own icon from `public/apps/<slug>/icon.webp` (`components/AppIcon.tsx`). They are copied from the app repositories by `node scripts/app-icons.mjs <dir with the app repos>`, run by hand when an icon changes. Annura and Hilalia have no icon yet: theirs are placeholders drawn for this site (`docs/brand/placeholder-icons/`), to be replaced when the apps have one. The first two colours of each app's `theme` in `lib/apps.ts` are its dark background, the last two come from its icon.
+- **Portfolio ring.** The markup is a plain scrolling row of links, which is what shows without JavaScript. `components/ring.ts` turns it into a rotating ring (`data-ring`): arrows, drag or swipe, Arrow/Home/End keys and Tab turn it; a card at the side comes to the front on click and the front card opens its page; it drifts slowly on its own and stops on hover or keyboard focus. With reduced motion there is no drift and a turn is a short fade.
+- **Hero background.** `components/ShaderCanvas.tsx`, variant `prism` (the default). The panes keep their shape; the motion is one slow camera (a few degrees of rotation, depth parallax from pointer and scroll, a breathing light and a glint that crosses the edges in sequence). `?bg=horizon` or `?bg=constellation` previews the other two.
+- **Scroll motion.** `components/Effects.tsx` reads data attributes: `data-reveal` (`rise`, `left`, `right`, `zoom`; in when entering, out when leaving), `data-scrub` (sets `--p`, -1..1 through the viewport, for parallax in CSS), `data-tour` (wide screens: one pinned stage where the screenshots cross-fade while the copy scrolls) and `video[data-clip]` (plays only while on screen). All of it is off with reduced motion, and the page is complete without scripts.
+
 ## Deployment — GM owns this step
 
 1. Import `esykarayel/esyapps-site` into a **new** Vercel project, root directory repository root. Do not attach it to AutoNarrate's project.

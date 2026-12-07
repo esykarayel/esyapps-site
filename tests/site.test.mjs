@@ -151,7 +151,12 @@ test("app pages show real, local, sized screenshots and explain features", () =>
     const imgs = $("main img").get();
     for (const el of imgs) {
       const src = $(el).attr("src");
-      assert.ok(src.startsWith(`/apps/${app.slug}/`) && src.endsWith(".webp"));
+      // its own screenshots, plus the icons of the apps in "More from the studio"
+      assert.ok(
+        (src.startsWith(`/apps/${app.slug}/`) && src.endsWith(".webp")) ||
+          /^\/apps\/[a-z]+\/icon\.webp$/.test(src),
+        src,
+      );
       assert.ok(fs.existsSync("out" + src), src);
       assert.ok(Number($(el).attr("width")) > 0, src);
       assert.ok(Number($(el).attr("height")) > 0, src);
@@ -169,7 +174,20 @@ test("app pages show real, local, sized screenshots and explain features", () =>
     assert.ok($("#features .feature h3").length >= 4, app.slug);
   }
   const hy = load(fs.readFileSync("out/hyathlete.html", "utf8"));
-  assert.ok(hy(".story").length >= 6);
+  assert.ok(hy(".story").length >= 8);
+  // the movement and recipe libraries each have a story and a feature
+  for (const name of ["Movement library", "Recipe library"]) {
+    assert.ok(hy(".story .eyebrow").text().includes(name), name);
+    assert.ok(hy("#features .feature h3").text().includes(name), name);
+  }
+  // movement clips are local, silent and never load before they are played
+  const clips = hy("main video").get();
+  assert.equal(clips.length, 3);
+  for (const el of clips) {
+    assert.match(hy(el).attr("src"), /^\/apps\/hyathlete\/move-[a-z-]+\.mp4$/);
+    assert.equal(hy(el).attr("preload"), "none");
+    assert.ok(hy(el).attr("muted") !== undefined);
+  }
   assert.ok(hy(".track.shots img").length >= 9);
   const an = load(fs.readFileSync("out/autonarrate.html", "utf8"));
   assert.ok(an(".pipeline li").length >= 5);
@@ -182,6 +200,31 @@ test("app pages show real, local, sized screenshots and explain features", () =>
           .includes(`/apps/${slug}/${f}`),
         `unused ${slug}/${f}`,
       );
+});
+test("every app is shown with its own icon, and the portfolio works without scripts", () => {
+  const home = load(fs.readFileSync("out/index.html", "utf8"));
+  const cards = home("#apps .track .app-card").get();
+  assert.equal(cards.length, apps.length);
+  for (const [i, app] of apps.entries()) {
+    assert.ok(fs.existsSync(`public/apps/${app.slug}/icon.webp`), app.slug);
+    const card = home(cards[i]);
+    // a plain link to the app page: the ring is added by script on top of it
+    assert.equal(card.attr("href"), `/${app.slug}`);
+    assert.equal(
+      card.find("img").attr("src"),
+      `/apps/${app.slug}/icon.webp`,
+      app.slug,
+    );
+    assert.equal(card.find("img").attr("loading"), "lazy");
+    const page = load(fs.readFileSync(`out/${app.slug}.html`, "utf8"));
+    assert.equal(
+      page(".app-hero .hero-icon img").attr("src"),
+      `/apps/${app.slug}/icon.webp`,
+    );
+  }
+  assert.ok(home("#apps [data-prev]").attr("aria-label"));
+  assert.ok(home("#apps [data-next]").attr("aria-label"));
+  assert.equal(home("#apps[data-ring]").length, 1);
 });
 test("QILTO store-facing pages and app-ads.txt survive the redesign", () => {
   const privacy = fs.readFileSync("public/qilto/privacy/index.html", "utf8");

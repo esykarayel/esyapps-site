@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { apps } from "@/lib/apps";
 import { messages, pathFor, type Language } from "@/lib/content";
 import AppCard from "@/components/AppCard";
@@ -86,7 +87,9 @@ export default function Home({ lang }: { lang: Language }) {
         id="apps"
         className="section apps"
         aria-labelledby="apps-title"
+        aria-roledescription="carousel"
         data-carousel
+        data-ring
       >
         <div className="shell section-head" data-reveal>
           <div>
@@ -95,6 +98,7 @@ export default function Home({ lang }: { lang: Language }) {
           </div>
           <div className="car-controls">
             <span className="car-hint">{m.apps.hint}</span>
+            <span className="car-count" data-ring-count aria-hidden="true" />
             <button
               type="button"
               className="car-btn"
@@ -132,8 +136,8 @@ export default function Home({ lang }: { lang: Language }) {
           {m.stats.map(([value, label], i) => (
             <div
               key={label}
-              data-reveal
-              style={{ transitionDelay: `${i * 80}ms` }}
+              data-reveal="rise"
+              style={{ "--d": `${i * 110}ms` } as CSSProperties}
             >
               <dt>{label}</dt>
               <dd data-count={value}>{value}</dd>

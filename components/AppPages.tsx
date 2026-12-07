@@ -1,9 +1,10 @@
+import type { CSSProperties } from "react";
 import { apps, privacyHref, type App } from "@/lib/apps";
 import { detailFor, type Shot, type Story } from "@/lib/app-details";
 import { messages } from "@/lib/content";
 import AppCard from "@/components/AppCard";
+import AppIcon from "@/components/AppIcon";
 import Icon from "@/components/Icon";
-import Motif from "@/components/Motif";
 import ShaderCanvas from "@/components/ShaderCanvas";
 
 const m = messages.en;
@@ -98,6 +99,22 @@ function Frame({
           decoding="async"
           draggable={false}
         />
+        {shot.clip ? (
+          // the still above is what shows without scripts or with reduced
+          // motion; the clip is revealed and played only while on screen
+          <video
+            data-clip
+            hidden
+            src={shot.clip}
+            poster={shot.src}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+            tabIndex={-1}
+          />
+        ) : null}
       </div>
       {caption && shot.caption ? <figcaption>{shot.caption}</figcaption> : null}
     </figure>
@@ -123,7 +140,7 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
   );
   if (shot)
     return (
-      <div className="device real">
+      <div className="device real" data-scrub>
         <div className="device-halo" aria-hidden="true" />
         <div className="phone">
           <img
@@ -141,7 +158,7 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
     );
   if (app.status === "web")
     return (
-      <div className="device web" aria-hidden="true">
+      <div className="device web" aria-hidden="true" data-scrub>
         <div className="device-halo" />
         <div className="window">
           <div className="win-bar">
@@ -151,14 +168,14 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
             <span>{app.web?.replace("https://", "")}</span>
           </div>
           <div className="win-art">
-            <Motif visual={app.visual} />
+            <AppIcon app={app} decorative />
           </div>
         </div>
         {chips}
       </div>
     );
   return (
-    <div className="device" aria-hidden="true">
+    <div className="device" aria-hidden="true" data-scrub>
       <div className="device-halo" />
       <div className="phone">
         <div className="screen">
@@ -168,7 +185,7 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
             <span className="scr-pill" />
           </div>
           <div className="scr-art">
-            <Motif visual={app.visual} />
+            <AppIcon app={app} decorative />
           </div>
           <div className="scr-rows">
             <i style={{ width: "72%" }} />
@@ -201,18 +218,44 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
 }
 
 function StoryRow({ story, flip }: { story: Story; flip: boolean }) {
-  const kind = story.shots[0]?.frame ?? "phone";
+  const kind = story.shots[0]?.frame ?? (story.shots.length ? "phone" : "art");
   return (
-    <article className={`story${flip ? " flip" : ""}`} data-reveal>
+    <article className={`story${flip ? " flip" : ""}`}>
       <div
         className={`story-media media-${kind} n${Math.min(story.shots.length, 4)}`}
+        data-reveal={flip ? "right" : "left"}
+        data-scrub
       >
         <div className="story-glow" aria-hidden="true" />
         {story.shots.map((shot) => (
           <Frame key={shot.src} shot={shot} caption={kind === "card"} />
         ))}
+        {story.figures ? (
+          // facts about the feature, set large: an illustration, not a screen
+          <div className="figures">
+            <dl>
+              {story.figures.map(([value, label]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd data-count={/^\d{1,3}$/.test(value) ? value : undefined}>
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {story.tags ? (
+              <ul className="figure-tags">
+                {story.tags.map((tag, i) => (
+                  <li key={tag} style={{ "--i": i } as CSSProperties}>
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        ) : null}
       </div>
-      <div className="story-copy">
+      <div className="story-copy" data-reveal="rise">
         <p className="eyebrow">
           <span className="marker" aria-hidden="true" />
           {story.kicker}
@@ -257,11 +300,13 @@ export function AppPage({ app }: { app: App }) {
   const art = n % 3 === 1 ? "tall" : n % 3 === 2 ? "single" : null;
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <section className="hero app-hero" aria-labelledby="hero-title">
         <ShaderCanvas palette={palette(app)} intensity={0.62} />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="shell app-hero-inner">
           <div className="app-hero-copy">
+            <AppIcon app={app} className="hero-icon" decorative />
             <p className="app-kicker">
               <span className={`status status-${app.status}`}>
                 {m.apps.status[app.status]}
@@ -317,7 +362,7 @@ export function AppPage({ app }: { app: App }) {
       {detail?.banner ? (
         <section className="section banner" aria-label={`${app.name} overview`}>
           <div className="shell">
-            <div className="banner-card" data-reveal>
+            <div className="banner-card" data-reveal="zoom" data-scrub>
               <Frame shot={detail.banner} />
             </div>
           </div>
@@ -337,7 +382,11 @@ export function AppPage({ app }: { app: App }) {
                 <h2 id="tour-title">{app.tagline.en}</h2>
               </div>
             </div>
-            <div className="stories">
+            <div
+              className="stories"
+              data-tour
+              style={{ "--n": stories.length } as CSSProperties}
+            >
               {stories.map((story, i) => (
                 <StoryRow key={story.title} story={story} flip={i % 2 === 1} />
               ))}
@@ -365,9 +414,9 @@ export function AppPage({ app }: { app: App }) {
                 <li
                   key={step.title}
                   className="glass"
-                  data-reveal
+                  data-reveal="rise"
                   data-spot
-                  style={{ transitionDelay: `${(i % 3) * 70}ms` }}
+                  style={{ "--d": `${(i % 3) * 90}ms` } as CSSProperties}
                 >
                   <span className="pipe-num" aria-hidden="true">
                     0{i + 1}
@@ -378,7 +427,7 @@ export function AppPage({ app }: { app: App }) {
               ))}
             </ol>
             {detail.options ? (
-              <div className="options glass" data-reveal>
+              <div className="options glass" data-reveal="zoom">
                 <div className="options-head">
                   <p className="eyebrow">Video settings</p>
                   <h3>Every choice you make before the render.</h3>
@@ -441,8 +490,12 @@ export function AppPage({ app }: { app: App }) {
             tabIndex={0}
             aria-label={`${app.name} screenshots`}
           >
-            {detail.gallery.map((shot) => (
-              <li key={shot.src}>
+            {detail.gallery.map((shot, i) => (
+              <li
+                key={shot.src}
+                data-reveal="rise"
+                style={{ "--d": `${Math.min(i, 6) * 70}ms` } as CSSProperties}
+              >
                 <Frame shot={shot} caption />
               </li>
             ))}
@@ -475,8 +528,9 @@ export function AppPage({ app }: { app: App }) {
               <article
                 key={f.title}
                 className="feature glass"
-                data-reveal
+                data-reveal="rise"
                 data-spot
+                style={{ "--d": `${(i % 3) * 90}ms` } as CSSProperties}
               >
                 <span className="feature-num" aria-hidden="true">
                   0{i + 1}
@@ -491,11 +545,11 @@ export function AppPage({ app }: { app: App }) {
             {art ? (
               <div
                 className={`feature feature-art ${art} glass`}
-                data-reveal
+                data-reveal="zoom"
                 data-spot
                 aria-hidden="true"
               >
-                <Motif visual={app.visual} />
+                <AppIcon app={app} decorative />
               </div>
             ) : null}
           </div>
@@ -513,8 +567,8 @@ export function AppPage({ app }: { app: App }) {
           {app.stats.map(([value, label], i) => (
             <div
               key={value + label}
-              data-reveal
-              style={{ transitionDelay: `${i * 80}ms` }}
+              data-reveal="rise"
+              style={{ "--d": `${i * 110}ms` } as CSSProperties}
             >
               <dt>{label}</dt>
               <dd data-count={/^\d{1,3}$/.test(value) ? value : undefined}>
@@ -538,8 +592,14 @@ export function AppPage({ app }: { app: App }) {
               </div>
             </div>
             <ul className="platform-grid">
-              {detail.platforms.map(([name, text]) => (
-                <li key={name} className="glass" data-reveal data-spot>
+              {detail.platforms.map(([name, text], i) => (
+                <li
+                  key={name}
+                  className="glass"
+                  data-reveal="rise"
+                  data-spot
+                  style={{ "--d": `${(i % 3) * 90}ms` } as CSSProperties}
+                >
                   <h3>{name}</h3>
                   <p>{text}</p>
                 </li>
@@ -558,7 +618,13 @@ export function AppPage({ app }: { app: App }) {
             </div>
             <div className="faq-list">
               {detail.faq.map(([q, a], i) => (
-                <details key={q} className="glass" open={i === 0}>
+                <details
+                  key={q}
+                  className="glass"
+                  open={i === 0}
+                  data-reveal="right"
+                  style={{ "--d": `${Math.min(i, 5) * 60}ms` } as CSSProperties}
+                >
                   <summary>
                     {q}
                     <span aria-hidden="true">+</span>
@@ -573,7 +639,7 @@ export function AppPage({ app }: { app: App }) {
 
       <section className="section help" aria-labelledby="help-title">
         <div className="shell">
-          <div className="help-card glass" data-reveal data-spot>
+          <div className="help-card glass" data-reveal="zoom" data-spot>
             <div>
               <p className="eyebrow">Support</p>
               <h2 id="help-title">Questions about {app.name}?</h2>
@@ -599,7 +665,9 @@ export function AppPage({ app }: { app: App }) {
       <section
         className="section apps more"
         aria-labelledby="more-title"
+        aria-roledescription="carousel"
         data-carousel
+        data-ring
       >
         <div className="shell section-head" data-reveal>
           <div>
@@ -698,7 +766,7 @@ export function SupportPage({ app }: { app: App }) {
         <div className="shell support-grid">
           <div className="mail-card glass" data-spot>
             <div className="mail-art" aria-hidden="true">
-              <Motif visual={app.visual} />
+              <AppIcon app={app} decorative />
             </div>
             <p className="eyebrow">Email</p>
             <a className="mail-link" href={supportMail(app)}>
