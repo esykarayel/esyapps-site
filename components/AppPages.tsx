@@ -1,4 +1,5 @@
 import { apps, privacyHref, type App } from "@/lib/apps";
+import { detailFor, type Shot, type Story } from "@/lib/app-details";
 import { messages } from "@/lib/content";
 import AppCard from "@/components/AppCard";
 import Icon from "@/components/Icon";
@@ -74,7 +75,88 @@ export function AppFooter({ app }: { app: App }) {
   );
 }
 
-function Device({ app }: { app: App }) {
+/** A real screenshot inside a device bezel (phone, watch) or a plain card. */
+function Frame({
+  shot,
+  eager = false,
+  caption = false,
+}: {
+  shot: Shot;
+  eager?: boolean;
+  caption?: boolean;
+}) {
+  const kind = shot.frame ?? "phone";
+  return (
+    <figure className={`frame frame-${kind}`}>
+      <div className="frame-body">
+        <img
+          src={shot.src}
+          width={shot.w}
+          height={shot.h}
+          alt={shot.alt}
+          loading={eager ? undefined : "lazy"}
+          decoding="async"
+          draggable={false}
+        />
+      </div>
+      {caption && shot.caption ? <figcaption>{shot.caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+function Device({ app, shot }: { app: App; shot?: Shot }) {
+  const chips = (
+    <>
+      <div className="chip chip-a glass">
+        <span className="icon-tile small">
+          <Icon name={app.features[0].icon} />
+        </span>
+        {app.features[0].title}
+      </div>
+      <div className="chip chip-b glass">
+        <span className="icon-tile small">
+          <Icon name={app.features[3].icon} />
+        </span>
+        {app.features[3].title}
+      </div>
+    </>
+  );
+  if (shot)
+    return (
+      <div className="device real">
+        <div className="device-halo" aria-hidden="true" />
+        <div className="phone">
+          <img
+            className="shot"
+            src={shot.src}
+            width={shot.w}
+            height={shot.h}
+            alt={shot.alt}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+        <div aria-hidden="true">{chips}</div>
+      </div>
+    );
+  if (app.status === "web")
+    return (
+      <div className="device web" aria-hidden="true">
+        <div className="device-halo" />
+        <div className="window">
+          <div className="win-bar">
+            <i />
+            <i />
+            <i />
+            <span>{app.web?.replace("https://", "")}</span>
+          </div>
+          <div className="win-art">
+            <Motif visual={app.visual} />
+          </div>
+        </div>
+        {chips}
+      </div>
+    );
   return (
     <div className="device" aria-hidden="true">
       <div className="device-halo" />
@@ -109,20 +191,47 @@ function Device({ app }: { app: App }) {
             <i />
           </div>
         </div>
+        {app.status === "soon" || app.status === "review" ? (
+          <span className="scr-badge">{m.apps.status[app.status]}</span>
+        ) : null}
       </div>
-      <div className="chip chip-a glass">
-        <span className="icon-tile small">
-          <Icon name={app.features[0].icon} />
-        </span>
-        {app.features[0].title}
-      </div>
-      <div className="chip chip-b glass">
-        <span className="icon-tile small">
-          <Icon name={app.features[3].icon} />
-        </span>
-        {app.features[3].title}
-      </div>
+      {chips}
     </div>
+  );
+}
+
+function StoryRow({ story, flip }: { story: Story; flip: boolean }) {
+  const kind = story.shots[0]?.frame ?? "phone";
+  return (
+    <article className={`story${flip ? " flip" : ""}`} data-reveal>
+      <div
+        className={`story-media media-${kind} n${Math.min(story.shots.length, 4)}`}
+      >
+        <div className="story-glow" aria-hidden="true" />
+        {story.shots.map((shot) => (
+          <Frame key={shot.src} shot={shot} caption={kind === "card"} />
+        ))}
+      </div>
+      <div className="story-copy">
+        <p className="eyebrow">
+          <span className="marker" aria-hidden="true" />
+          {story.kicker}
+        </p>
+        <h3>{story.title}</h3>
+        <p className="story-text">{story.text}</p>
+        {story.bullets ? (
+          <ul className="ticks">
+            {story.bullets.map((b) => (
+              <li key={b}>
+                <Icon name="check" />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {story.note ? <p className="story-note">{story.note}</p> : null}
+      </div>
+    </article>
   );
 }
 
@@ -141,6 +250,11 @@ export function AppPage({ app }: { app: App }) {
     .map((s) => s.replace(/\.$/, ""))
     .filter(Boolean);
   const others = apps.filter((a) => a.slug !== app.slug);
+  const detail = detailFor(app.slug);
+  const stories = detail?.stories ?? [];
+  const n = app.features.length;
+  // the emblem tile fills whatever the feature grid leaves open (3 columns)
+  const art = n % 3 === 1 ? "tall" : n % 3 === 2 ? "single" : null;
   return (
     <>
       <section className="hero app-hero" aria-labelledby="hero-title">
@@ -182,7 +296,7 @@ export function AppPage({ app }: { app: App }) {
               )}
             </div>
           </div>
-          <Device app={app} />
+          <Device app={app} shot={detail?.hero} />
         </div>
       </section>
 
@@ -200,6 +314,142 @@ export function AppPage({ app }: { app: App }) {
         ))}
       </div>
 
+      {detail?.banner ? (
+        <section className="section banner" aria-label={`${app.name} overview`}>
+          <div className="shell">
+            <div className="banner-card" data-reveal>
+              <Frame shot={detail.banner} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {stories.length ? (
+        <section
+          id="tour"
+          className="section tour"
+          aria-labelledby="tour-title"
+        >
+          <div className="shell">
+            <div className="section-head" data-reveal>
+              <div>
+                <p className="eyebrow">Inside {app.name}</p>
+                <h2 id="tour-title">{app.tagline.en}</h2>
+              </div>
+            </div>
+            <div className="stories">
+              {stories.map((story, i) => (
+                <StoryRow key={story.title} story={story} flip={i % 2 === 1} />
+              ))}
+            </div>
+            {detail?.credit ? <p className="credit">{detail.credit}</p> : null}
+          </div>
+        </section>
+      ) : null}
+
+      {detail?.pipeline ? (
+        <section
+          id="tour"
+          className="section tour"
+          aria-labelledby="pipeline-title"
+        >
+          <div className="shell">
+            <div className="section-head" data-reveal>
+              <div>
+                <p className="eyebrow">How it works</p>
+                <h2 id="pipeline-title">{app.tagline.en}</h2>
+              </div>
+            </div>
+            <ol className="pipeline">
+              {detail.pipeline.map((step, i) => (
+                <li
+                  key={step.title}
+                  className="glass"
+                  data-reveal
+                  data-spot
+                  style={{ transitionDelay: `${(i % 3) * 70}ms` }}
+                >
+                  <span className="pipe-num" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+            {detail.options ? (
+              <div className="options glass" data-reveal>
+                <div className="options-head">
+                  <p className="eyebrow">Video settings</p>
+                  <h3>Every choice you make before the render.</h3>
+                </div>
+                <dl>
+                  {detail.options.map((o) => (
+                    <div key={o.label}>
+                      <dt>
+                        {o.label} <span>{o.items.length}</span>
+                      </dt>
+                      <dd>
+                        {o.items.map((item) => (
+                          <span key={item} className="opt">
+                            {item}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {detail?.gallery ? (
+        <section
+          className="section gallery"
+          aria-labelledby="gallery-title"
+          data-carousel
+        >
+          <div className="shell section-head" data-reveal>
+            <div>
+              <p className="eyebrow">Screens</p>
+              <h2 id="gallery-title">A closer look.</h2>
+            </div>
+            <div className="car-controls">
+              <button
+                type="button"
+                className="car-btn"
+                data-prev
+                aria-label={m.apps.prev}
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                className="car-btn"
+                data-next
+                aria-label={m.apps.next}
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+          <ul
+            className="track shots"
+            data-track
+            tabIndex={0}
+            aria-label={`${app.name} screenshots`}
+          >
+            {detail.gallery.map((shot) => (
+              <li key={shot.src}>
+                <Frame shot={shot} caption />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <section
         id="features"
         className="section"
@@ -208,8 +458,16 @@ export function AppPage({ app }: { app: App }) {
         <div className="shell">
           <div className="section-head" data-reveal>
             <div>
-              <p className="eyebrow">Inside {app.name}</p>
-              <h2 id="features-title">{app.tagline.en}</h2>
+              <p className="eyebrow">
+                {stories.length ? "And more" : `Inside ${app.name}`}
+              </p>
+              <h2 id="features-title">
+                {stories.length
+                  ? "The details that make it work."
+                  : detail?.pipeline
+                    ? "What you get."
+                    : app.tagline.en}
+              </h2>
             </div>
           </div>
           <div className="bento">
@@ -230,15 +488,23 @@ export function AppPage({ app }: { app: App }) {
                 <p>{f.text}</p>
               </article>
             ))}
-            <div
-              className="feature feature-art glass"
-              data-reveal
-              data-spot
-              aria-hidden="true"
-            >
-              <Motif visual={app.visual} />
-            </div>
+            {art ? (
+              <div
+                className={`feature feature-art ${art} glass`}
+                data-reveal
+                data-spot
+                aria-hidden="true"
+              >
+                <Motif visual={app.visual} />
+              </div>
+            ) : null}
           </div>
+          {app.status === "soon" && !detail?.hero ? (
+            <p className="credit">
+              {app.name} is in development. The phone above is a concept, not a
+              final screen; features may change before launch.
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -258,6 +524,52 @@ export function AppPage({ app }: { app: App }) {
           ))}
         </dl>
       </section>
+
+      {detail?.platforms ? (
+        <section
+          className="section platforms"
+          aria-labelledby="platforms-title"
+        >
+          <div className="shell">
+            <div className="section-head" data-reveal>
+              <div>
+                <p className="eyebrow">Where it runs</p>
+                <h2 id="platforms-title">On your phone and your wrist.</h2>
+              </div>
+            </div>
+            <ul className="platform-grid">
+              {detail.platforms.map(([name, text]) => (
+                <li key={name} className="glass" data-reveal data-spot>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {detail?.faq ? (
+        <section className="section faq" aria-labelledby="faq-title">
+          <div className="shell faq-grid">
+            <div data-reveal>
+              <p className="eyebrow">Questions</p>
+              <h2 id="faq-title">Good to know.</h2>
+            </div>
+            <div className="faq-list">
+              {detail.faq.map(([q, a], i) => (
+                <details key={q} className="glass" open={i === 0}>
+                  <summary>
+                    {q}
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section help" aria-labelledby="help-title">
         <div className="shell">
