@@ -91,7 +91,7 @@ test("all 15 exported routes have exact language, SEO, links, and no external re
     }
 });
 test("every app has a themed English page and a support page that export cleanly", () => {
-  assert.equal(apps.length, 9);
+  assert.equal(apps.length, 13);
   for (const app of apps)
     for (const sub of ["", "/support"]) {
       const route = `/${app.slug}${sub}`;
