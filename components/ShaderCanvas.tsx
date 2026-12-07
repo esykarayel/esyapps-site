@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 export type BackgroundVariant = "horizon" | "constellation" | "prism";
 
 /** The background every page ships with. Change this one line to switch. */
-export const DEFAULT_BACKGROUND: BackgroundVariant = "horizon";
+export const DEFAULT_BACKGROUND: BackgroundVariant = "prism";
 
 type Props = {
   /** base, cool neutral, accent, highlight — hex colours */
@@ -169,18 +169,18 @@ col+=c2*.1*exp(-length((p-o)*vec2(.8,1.1))*2.4);
 for(int i=0;i<9;i++){
 float fi=float(i);vec3 h=h3(vec2(fi*1.7+.3,4.2));
 float fam=step(1.5,mod(fi,3.));
-float ang=mix(-.62,.98,fam)+(h.x-.5)*.34+.02*sin(t*.03+fi);
+float ang=mix(-.62,.98,fam)+(h.x-.5)*.34+.045*sin(t*.07+fi*1.3);
 vec2 n=vec2(cos(ang),sin(ang)),tg=vec2(-n.y,n.x);
 float depth=.4+.6*h.z;
 vec2 c=p-o+m*.02*depth;
-float s=dot(c,n)-(fi-4.)*.13-(h.y-.5)*.1-.03*sin(t*.04+h.z*30.);
+float s=dot(c,n)-(fi-4.)*.13-(h.y-.5)*.1-.07*sin(t*.09+h.z*30.);
 float al=dot(c,tg);
 float mask=smoothstep(-px,px,s);
 float fill=mask*(.6*exp(-s*2.6)+.4*exp(-s*11.));
 vec3 tint=mix(c1*.5,c2,step(.45,h.x));
 float reach=exp(-al*al*.9);
 col+=tint*fill*(.035+.075*depth)*(.35+.65*reach);
-float q=fract(t*(.012+.012*h.y)+h.x*7.);
+float q=fract(t*(.03+.03*h.y)+h.x*7.);
 float lit=exp(-pow((al-mix(-1.4,1.4,q))*2.2,2.))*sin(q*3.1416);
 float e=abs(s)/px;
 col+=mix(c1*.7,c3,step(.45,h.x))*hair(e)*(.07+.3*reach*depth*.5+.75*lit);
