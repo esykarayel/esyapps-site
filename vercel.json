@@ -17,13 +17,28 @@
       "statusCode": 301
     },
     {
-      "source": "/autonarrate",
-      "destination": "https://autonarrate.esyapps.com",
+      "source": "/autonarrate/privacy",
+      "destination": "https://autonarrate.esyapps.com/privacy",
       "statusCode": 301
     },
     {
-      "source": "/hyathlete",
-      "destination": "/#hyathlete",
+      "source": "/hyathlete/privacy",
+      "destination": "https://hyathlete.esyapps.com/app-privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/marpesia/privacy",
+      "destination": "https://marpesia.esyapps.com/app-privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/yumika/privacy",
+      "destination": "https://yumika.esyapps.com/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/winkway/privacy",
+      "destination": "https://winkway.vercel.app/privacy-en",
       "statusCode": 301
     }
   ],

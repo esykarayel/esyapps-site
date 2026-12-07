@@ -15,7 +15,7 @@
   "copyright": "© 2026 ESYAPPS",
   "meta": {
     "title": "ESYAPPS — Aplicaciones y contenido creados con IA",
-    "description": "Un pequeño estudio de aplicaciones y contenido con IA en Ankara, Türkiye. Descubre AutoNarrate, HyAthlete, ESYTravels y Baby Bear Bobo."
+    "description": "Un pequeño estudio en Ankara, Türkiye, que crea aplicaciones, juegos y contenido con IA. Descubre AutoNarrate, HyAthlete, Marpesia, Yumika, Winkway, QILTO y más, además de las series ESYTravels y Baby Bear Bobo."
   },
   "hero": {
     "kicker": "Estudio independiente de aplicaciones y contenido",
@@ -92,5 +92,74 @@
       "Este sitio presenta los productos y contenidos de ESYAPPS. No vende productos, acepta pagos ni ofrece un servicio de cuentas. HyAthlete está en beta; el enlace para solicitar acceso abre un correo, no constituye una compra ni una plaza confirmada en la beta.",
       "La disponibilidad y las funciones de los productos se describen en sus respectivos sitios. Esos productos y las plataformas enlazadas tienen sus propias condiciones. Para preguntas sobre este sitio, escribe a info@esyapps.com."
     ]
+  },
+  "nav": {
+    "apps": "Apps",
+    "studio": "Estudio",
+    "channels": "Canales",
+    "contact": "Contacto"
+  },
+  "rotate": [
+    "apps",
+    "juegos",
+    "entrenadores",
+    "historias"
+  ],
+  "heroLine": "Creamos",
+  "heroCta2": "Escríbenos",
+  "scroll": "Desliza",
+  "apps": {
+    "kicker": "Portafolio",
+    "title": "Nueve productos. Un estudio.",
+    "hint": "Arrastra o usa las flechas",
+    "open": "Explorar",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "status": {
+      "live": "Disponible",
+      "web": "App web",
+      "review": "En revisión",
+      "soon": "Próximamente"
+    }
+  },
+  "stats": [
+    [
+      "9",
+      "productos"
+    ],
+    [
+      "5",
+      "idiomas"
+    ],
+    [
+      "3",
+      "plataformas"
+    ],
+    [
+      "1",
+      "pequeño estudio"
+    ]
+  ],
+  "process": {
+    "kicker": "Cómo trabajamos",
+    "title": "Equipo pequeño. Flujo nativo de IA.",
+    "steps": [
+      [
+        "Idea",
+        "Cada producto nace de una necesidad real que podemos probar rápido."
+      ],
+      [
+        "Creación",
+        "La IA nos ayuda a diseñar, programar, escribir y narrar; revisamos cada paso."
+      ],
+      [
+        "Lanzamiento",
+        "Las apps llegan a App Store, Google Play y la web, en cinco idiomas."
+      ]
+    ]
+  },
+  "channels": {
+    "kicker": "Series originales",
+    "title": "Historias en YouTube"
   }
 }

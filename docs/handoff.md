@@ -87,8 +87,7 @@ These are proposals, not an approved registered logo. Website remains a text wor
 `vercel.json` supplies exact **301**, not 308:
 
 - `www.esyapps.com/:path*` → `https://esyapps.com/:path*`
-- `/autonarrate` → `https://autonarrate.esyapps.com`
-- `/hyathlete` → `/#hyathlete`
+- `/<app>/privacy` → that app's external privacy policy (AutoNarrate, HyAthlete, Marpesia, Yumika, Winkway). `/autonarrate` and `/hyathlete` are real pages since the December 2026 redesign, no longer redirects. `/qilto/privacy/` is a static file and must not change.
 
 `next.config.ts` includes matching redirect definitions, but `redirects()` is not enabled: [Next static export explicitly does not support runtime redirects](https://nextjs.org/docs/app/guides/static-exports). Enabling server redirects to satisfy that part literally would conflict with the required static-only architecture. The executable rules live in Vercel host configuration; GM verifies them on Preview/production. [Vercel redirect documentation](https://vercel.com/docs/routing/redirects).
 

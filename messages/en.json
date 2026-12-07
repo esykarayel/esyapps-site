@@ -15,7 +15,7 @@
   "copyright": "© 2026 ESYAPPS",
   "meta": {
     "title": "ESYAPPS — Apps & content, made with AI",
-    "description": "A small studio creating AI-powered apps and content in Ankara, Türkiye. Explore AutoNarrate, HyAthlete, ESYTravels and Baby Bear Bobo."
+    "description": "A small studio in Ankara, Türkiye building AI-powered apps, games and content. Explore AutoNarrate, HyAthlete, Marpesia, Yumika, Winkway, QILTO and more, plus the ESYTravels and Baby Bear Bobo series."
   },
   "hero": {
     "kicker": "Independent app & content studio",
@@ -24,7 +24,10 @@
     "focus": "Software, training and stories.",
     "cta": "Explore our work"
   },
-  "work": { "kicker": "From the studio", "title": "Apps & original series" },
+  "work": {
+    "kicker": "From the studio",
+    "title": "Apps & original series"
+  },
   "autonarrate": {
     "name": "AutoNarrate",
     "category": "Video creation",
@@ -89,5 +92,74 @@
       "This site introduces ESYAPPS products and content. It does not sell products, take payments or provide an account service. HyAthlete is in beta; its beta request link opens an email, not a purchase or a confirmed place in the beta.",
       "Product availability and features are described on the relevant product sites. Those products and linked platforms have their own terms. For questions about this site, contact info@esyapps.com."
     ]
+  },
+  "nav": {
+    "apps": "Apps",
+    "studio": "Studio",
+    "channels": "Channels",
+    "contact": "Contact"
+  },
+  "rotate": [
+    "apps",
+    "games",
+    "coaches",
+    "stories"
+  ],
+  "heroLine": "We build",
+  "heroCta2": "Get in touch",
+  "scroll": "Scroll",
+  "apps": {
+    "kicker": "Portfolio",
+    "title": "Nine products. One studio.",
+    "hint": "Drag or use the arrows",
+    "open": "Explore",
+    "prev": "Previous",
+    "next": "Next",
+    "status": {
+      "live": "Live",
+      "web": "Web app",
+      "review": "In review",
+      "soon": "Coming soon"
+    }
+  },
+  "stats": [
+    [
+      "9",
+      "products"
+    ],
+    [
+      "5",
+      "languages"
+    ],
+    [
+      "3",
+      "platforms"
+    ],
+    [
+      "1",
+      "small studio"
+    ]
+  ],
+  "process": {
+    "kicker": "How we work",
+    "title": "Small team. AI-native workflow.",
+    "steps": [
+      [
+        "Idea",
+        "Every product starts from a real need we can test fast."
+      ],
+      [
+        "Build",
+        "AI helps us design, code, write and narrate, and we review every step."
+      ],
+      [
+        "Ship",
+        "Apps reach the App Store, Google Play and the web, in five languages."
+      ]
+    ]
+  },
+  "channels": {
+    "kicker": "Original series",
+    "title": "Stories on YouTube"
   }
 }

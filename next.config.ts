@@ -10,13 +10,28 @@ export const hostRedirects = [
     statusCode: 301 as const,
   },
   {
-    source: "/autonarrate",
-    destination: "https://autonarrate.esyapps.com",
+    source: "/autonarrate/privacy",
+    destination: "https://autonarrate.esyapps.com/privacy",
     statusCode: 301 as const,
   },
   {
-    source: "/hyathlete",
-    destination: "/#hyathlete",
+    source: "/hyathlete/privacy",
+    destination: "https://hyathlete.esyapps.com/app-privacy",
+    statusCode: 301 as const,
+  },
+  {
+    source: "/marpesia/privacy",
+    destination: "https://marpesia.esyapps.com/app-privacy",
+    statusCode: 301 as const,
+  },
+  {
+    source: "/yumika/privacy",
+    destination: "https://yumika.esyapps.com/privacy",
+    statusCode: 301 as const,
+  },
+  {
+    source: "/winkway/privacy",
+    destination: "https://winkway.vercel.app/privacy-en",
     statusCode: 301 as const,
   },
 ];

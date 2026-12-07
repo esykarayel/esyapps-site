@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import { Inter, Fraunces } from "next/font/google";
 import { notFound } from "next/navigation";
+import { appBySlug, themeVars } from "@/lib/apps";
 import { route } from "@/lib/content";
 import { preferredPath } from "@/lib/language-redirect.mjs";
 import "../globals.css";
@@ -10,6 +12,7 @@ const inter = Inter({
 });
 const fraunces = Fraunces({
   subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -23,10 +26,18 @@ export default async function Layout({
 }) {
   const r = route((await params).segments);
   if (!r) notFound();
+  const app = r.kind === "app" ? appBySlug(r.slug) : undefined;
   return (
-    <html lang={r.lang} className={`${inter.variable} ${fraunces.variable}`}>
+    <html
+      lang={r.lang}
+      className={`${inter.variable} ${fraunces.variable}${app ? " themed" : ""}`}
+      style={app ? (themeVars(app) as CSSProperties) : undefined}
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: negotiate }} />
+        {/* App pages are English-only and never negotiate a language. */}
+        {r.kind === "site" ? (
+          <script dangerouslySetInnerHTML={{ __html: negotiate }} />
+        ) : null}
       </head>
       <body>{children}</body>
     </html>

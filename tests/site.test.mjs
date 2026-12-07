@@ -4,6 +4,40 @@ import fs from "node:fs";
 import { load } from "cheerio";
 import { preferredPath } from "../lib/language-redirect.mjs";
 const languages = ["en", "tr", "de", "fr", "es"];
+// Slugs and privacy targets are read from the source of truth, lib/apps.ts.
+const appsSource = fs.readFileSync("lib/apps.ts", "utf8");
+const apps = appsSource
+  .split(/\n  \{\n/)
+  .slice(1)
+  .map((block) => ({
+    slug: block.match(/slug: "([^"]+)"/)[1],
+    name: block.match(/name: "([^"]+)"/)[1],
+    email: block.match(/email: "([^"]+)"/)[1],
+    privacy: block.match(/privacy: "([^"]+)"/)?.[1],
+  }));
+const vercel = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+const redirectFor = (p) =>
+  vercel.redirects.find((r) => !r.has && r.source === p)?.destination;
+// An internal href resolves to an exported page, a static directory index
+// (e.g. /qilto/privacy/) or a path redirect declared in vercel.json.
+const resolves = (href) => {
+  const p = href.split("#")[0].split("?")[0];
+  if (p === "/") return true;
+  const clean = p.replace(/\/$/, "");
+  return (
+    fs.existsSync(`out${clean}.html`) ||
+    fs.existsSync(`out${clean}/index.html`) ||
+    Boolean(redirectFor(clean))
+  );
+};
+const assertLocalResources = ($) => {
+  for (const el of $(
+    "script[src],link[rel=stylesheet],link[rel=preload],img[src]",
+  )) {
+    const src = $(el).attr("src") || $(el).attr("href");
+    assert.ok(src.startsWith("/") && !src.startsWith("//"), src);
+  }
+};
 test("language negotiation respects explicit pages, choices, bots and fragments", () => {
   const input = {
     pathname: "/",
@@ -47,24 +81,96 @@ test("all 15 exported routes have exact language, SEO, links, and no external re
       assert.match($("meta[name=robots]").attr("content"), /index, follow/);
       assert.ok($('meta[property="og:title"]').attr("content"));
       assert.equal($("form,iframe").length, 0);
-      for (const el of $(
-        "script[src],link[rel=stylesheet],link[rel=preload],img[src]",
-      )) {
-        const src = $(el).attr("src") || $(el).attr("href");
-        assert.ok(src.startsWith("/"), src);
-      }
+      assertLocalResources($);
       for (const el of $("a[href]")) {
         const href = $(el).attr("href");
-        if (href.startsWith("/") && !href.startsWith("/#")) {
-          const p = href.split("#")[0];
-          assert.ok(
-            fs.existsSync(p === "/" ? "out/index.html" : `out${p}.html`),
-            href,
-          );
-        }
+        if (href.startsWith("/") && !href.startsWith("/#"))
+          assert.ok(resolves(href), `${route || "/"} → ${href}`);
       }
       assert.equal($("nav[aria-label] a[lang]").length, 10);
     }
+});
+test("every app has a themed English page and a support page that export cleanly", () => {
+  assert.equal(apps.length, 9);
+  for (const app of apps)
+    for (const sub of ["", "/support"]) {
+      const route = `/${app.slug}${sub}`;
+      const file = `out${route}.html`;
+      assert.ok(fs.existsSync(file), file);
+      const html = fs.readFileSync(file, "utf8");
+      const $ = load(html);
+      assert.equal($("html").attr("lang"), "en", route);
+      assert.equal($("h1").length, 1, route);
+      assert.match($("h1").text(), new RegExp(app.name), route);
+      assert.equal(
+        $("link[rel=canonical]").attr("href"),
+        "https://esyapps.com" + route,
+      );
+      assert.equal($("link[rel=alternate][hreflang]").length, 0, route);
+      assert.match($("meta[name=robots]").attr("content"), /index, follow/);
+      assert.ok($('meta[property="og:title"]').attr("content"));
+      assert.equal($("form,iframe").length, 0);
+      // App pages are English-only: no language negotiation script.
+      assert.ok(!html.includes("esyapps-language"), route);
+      assert.match($("html").attr("style") || "", /--a:/, route);
+      assertLocalResources($);
+      const hrefs = $("a[href]")
+        .map((_, el) => $(el).attr("href"))
+        .get();
+      for (const href of hrefs)
+        if (href.startsWith("/") && !href.startsWith("/#"))
+          assert.ok(resolves(href), `${route} → ${href}`);
+      assert.ok(hrefs.includes(`/${app.slug}/support`), route);
+      assert.ok(
+        hrefs.some((h) => h.startsWith(`mailto:${app.email}?subject=`)),
+        route,
+      );
+      const privacy = !app.privacy
+        ? null
+        : app.privacy.startsWith("/")
+          ? app.privacy
+          : `/${app.slug}/privacy`;
+      if (privacy) assert.ok(hrefs.includes(privacy), `${route} privacy`);
+      else assert.ok(!hrefs.some((h) => /privacy/.test(h)), route);
+      if (app.privacy && !app.privacy.startsWith("/"))
+        assert.equal(redirectFor(`/${app.slug}/privacy`), app.privacy);
+    }
+});
+test("QILTO store-facing pages and app-ads.txt survive the redesign", () => {
+  const privacy = fs.readFileSync("public/qilto/privacy/index.html", "utf8");
+  assert.match(privacy, /QILTO\. Privacy/);
+  assert.equal(
+    fs.readFileSync("out/qilto/privacy/index.html", "utf8"),
+    privacy,
+  );
+  for (const id of languages) assert.match(privacy, new RegExp(`id="${id}"`));
+  assert.ok(!fs.existsSync("public/qilto/index.html"));
+  const $ = load(fs.readFileSync("out/qilto.html", "utf8"));
+  const hrefs = $("a[href]")
+    .map((_, el) => $(el).attr("href"))
+    .get();
+  assert.ok(hrefs.includes("/qilto/privacy/"));
+  assert.ok(hrefs.includes("/qilto/support"));
+  assert.ok(fs.existsSync("out/app-ads.txt"));
+  assert.ok(vercel.headers.some((h) => h.source === "/app-ads.txt"));
+  // /autonarrate and /hyathlete are real pages now, not redirects.
+  for (const p of ["/autonarrate", "/hyathlete"])
+    assert.equal(redirectFor(p), undefined);
+  assert.ok(
+    vercel.redirects.some((r) => r.has?.[0]?.value === "www.esyapps.com"),
+  );
+});
+test("app pages are never language-negotiated", () => {
+  for (const app of apps)
+    for (const pathname of [`/${app.slug}`, `/${app.slug}/support`])
+      assert.equal(
+        preferredPath({
+          pathname,
+          browserLanguages: ["tr-TR"],
+          userAgent: "Mozilla/5.0",
+        }),
+        null,
+      );
 });
 test("translations preserve structure and product links; legal text stays at two paragraphs", () => {
   const en = JSON.parse(fs.readFileSync("messages/en.json"));
@@ -89,6 +195,6 @@ test("translations preserve structure and product links; legal text stays at two
   assert.equal(
     (fs.readFileSync("public/sitemap.xml", "utf8").match(/<loc>/g) || [])
       .length,
-    15,
+    15 + apps.length * 2,
   );
 });
