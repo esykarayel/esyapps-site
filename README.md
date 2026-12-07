@@ -51,7 +51,7 @@ Inter and Fraunces are bundled by `next/font`. `next/font/google` fetches fonts 
 2. Framework: Next.js. Install: `npm ci`; build: `npm run build`; output: `out`. No environment variables or secrets are needed.
 3. Keep Vercel Analytics, Speed Insights and other injected integrations off. Do not enable a production Toolbar. Review Preview-only Toolbar injection separately when measuring third-party requests.
 4. `vercel.json` supplies clean URLs and exact HTTP 301 redirects. `next.config.ts` keeps the corresponding redirect definitions, but deliberately does not enable `redirects()` with `output:'export'`: Next static export cannot execute redirects. Do not remove static output merely to enable them.
-5. Check Preview's `/`, `/tr`, `/de`, `/fr`, `/es`, their privacy/terms routes, `/robots.txt`, `/sitemap.xml`, `/og.png`, and `/autonarrate` / `/hyathlete` redirects. Vercel Preview can set an `X-Robots-Tag: noindex`; verify the **production** domain is indexable after release.
+5. Check Preview's `/`, `/tr`, `/de`, `/fr`, `/es`, their privacy/terms routes, `/robots.txt`, `/sitemap.xml`, `/og.png`, the nine app pages (e.g. `/qilto`, `/hyathlete`) with their `/support` pages, `/qilto/privacy/`, and the `/<app>/privacy` redirects. Vercel Preview can set an `X-Robots-Tag: noindex`; verify the **production** domain is indexable after release.
 6. Add both domains; primary `esyapps.com`, `www.esyapps.com` → primary with 301. Elif applies DNS only after GM supplies the domain configuration. See [handoff](docs/handoff.md) for email-safe DNS boundaries and the final checklist.
 
 Codex has not created a Vercel project, deployed this site, changed DNS or used Search Console.

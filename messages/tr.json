@@ -15,7 +15,7 @@
   "copyright": "© 2026 ESYAPPS",
   "meta": {
     "title": "ESYAPPS — AI ile üretilen uygulamalar ve içerikler",
-    "description": "Ankara, Türkiye'de AI destekli uygulamalar ve içerikler üreten küçük bir stüdyo. AutoNarrate, HyAthlete, ESYTravels ve Baby Bear Bobo'yu keşfet."
+    "description": "Ankara, Türkiye'de AI destekli uygulamalar, oyunlar ve içerikler üreten küçük bir stüdyo. AutoNarrate, HyAthlete, Marpesia, Yumika, Winkway, QILTO ve diğerlerini, ESYTravels ile Baby Bear Bobo serilerini keşfet."
   },
   "hero": {
     "kicker": "Bağımsız uygulama ve içerik stüdyosu",
@@ -24,7 +24,10 @@
     "focus": "Yazılım, antrenman ve hikâyeler.",
     "cta": "Çalışmalarımızı keşfet"
   },
-  "work": { "kicker": "Stüdyodan", "title": "Uygulamalar ve özgün seriler" },
+  "work": {
+    "kicker": "Stüdyodan",
+    "title": "Uygulamalar ve özgün seriler"
+  },
   "autonarrate": {
     "name": "AutoNarrate",
     "category": "Video üretimi",
@@ -89,5 +92,74 @@
       "Bu site ESYAPPS ürünlerini ve içeriklerini tanıtır. Ürün satmaz, ödeme almaz ve hesap hizmeti sunmaz. HyAthlete beta aşamasındadır; beta talep bağlantısı e-posta açar, satın alma veya kesinleşmiş beta katılımı anlamına gelmez.",
       "Ürünlerin kullanılabilirliği ve özellikleri ilgili ürün sitelerinde açıklanır. Bu ürünlerin ve bağlantı verilen platformların kendi koşulları vardır. Bu siteyle ilgili soruların için info@esyapps.com adresine yazabilirsin."
     ]
+  },
+  "nav": {
+    "apps": "Uygulamalar",
+    "studio": "Stüdyo",
+    "channels": "Kanallar",
+    "contact": "İletişim"
+  },
+  "rotate": [
+    "uygulamalar",
+    "oyunlar",
+    "koçlar",
+    "hikâyeler"
+  ],
+  "heroLine": "Üretiyoruz:",
+  "heroCta2": "Bize yaz",
+  "scroll": "Kaydır",
+  "apps": {
+    "kicker": "Portföy",
+    "title": "Dokuz ürün. Tek stüdyo.",
+    "hint": "Sürükle ya da okları kullan",
+    "open": "Keşfet",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "status": {
+      "live": "Yayında",
+      "web": "Web uygulaması",
+      "review": "İncelemede",
+      "soon": "Yakında"
+    }
+  },
+  "stats": [
+    [
+      "9",
+      "ürün"
+    ],
+    [
+      "5",
+      "dil"
+    ],
+    [
+      "3",
+      "platform"
+    ],
+    [
+      "1",
+      "küçük stüdyo"
+    ]
+  ],
+  "process": {
+    "kicker": "Nasıl çalışıyoruz",
+    "title": "Küçük ekip. AI ile çalışan bir akış.",
+    "steps": [
+      [
+        "Fikir",
+        "Her ürün, hızlıca test edebileceğimiz gerçek bir ihtiyaçtan doğar."
+      ],
+      [
+        "Üretim",
+        "AI tasarlamaya, kodlamaya, yazmaya ve seslendirmeye yardım eder; her adımı biz kontrol ederiz."
+      ],
+      [
+        "Yayın",
+        "Uygulamalar App Store, Google Play ve web'de beş dilde yayınlanır."
+      ]
+    ]
+  },
+  "channels": {
+    "kicker": "Özgün seriler",
+    "title": "YouTube'daki hikâyeler"
   }
 }

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 const root = path.resolve("out");
+const { redirects } = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
 http
   .createServer((req, res) => {
     let name;
@@ -13,10 +14,10 @@ http
       res.writeHead(400).end();
       return;
     }
-    const aliases = {
-      "/autonarrate": "https://autonarrate.esyapps.com",
-      "/hyathlete": "/#hyathlete",
-    };
+    // Same path redirects Vercel serves from vercel.json (host rules skipped).
+    const aliases = Object.fromEntries(
+      redirects.filter((r) => !r.has).map((r) => [r.source, r.destination]),
+    );
     if (aliases[name]) {
       res.writeHead(301, { Location: aliases[name] }).end();
       return;

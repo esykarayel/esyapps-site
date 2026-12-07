@@ -1,21 +1,56 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
+  "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": true,
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.esyapps.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.esyapps.com"
+        }
+      ],
       "destination": "https://esyapps.com/:path*",
       "statusCode": 301
     },
     {
-      "source": "/autonarrate",
-      "destination": "https://autonarrate.esyapps.com",
+      "source": "/autonarrate/privacy",
+      "destination": "https://autonarrate.esyapps.com/privacy",
       "statusCode": 301
     },
-    { "source": "/hyathlete", "destination": "/#hyathlete", "statusCode": 301 }
+    {
+      "source": "/hyathlete/privacy",
+      "destination": "https://hyathlete.esyapps.com/app-privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/marpesia/privacy",
+      "destination": "https://marpesia.esyapps.com/app-privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/yumika/privacy",
+      "destination": "https://yumika.esyapps.com/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/winkway/privacy",
+      "destination": "https://winkway.vercel.app/privacy-en",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/app-ads.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   ]
 }
