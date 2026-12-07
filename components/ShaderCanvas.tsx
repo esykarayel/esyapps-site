@@ -1,73 +1,197 @@
 "use client";
 import { useEffect, useRef } from "react";
 
+export type BackgroundVariant = "horizon" | "constellation" | "prism";
+
+/** The background every page ships with. Change this one line to switch. */
+export const DEFAULT_BACKGROUND: BackgroundVariant = "horizon";
+
 type Props = {
-  /** base, cool flow, warm terrain, highlight — hex colours */
+  /** base, cool neutral, accent, highlight — hex colours */
   palette: [string, string, string, string];
-  /** 0..1 — how strong the flow reads behind content */
+  /** 0..1 — how strong the background reads behind content */
   intensity?: number;
+  /** which background to draw; `?bg=` in the URL overrides it for previews */
+  variant?: BackgroundVariant;
   className?: string;
+};
+
+const ALIASES: Record<string, BackgroundVariant> = {
+  "1": "horizon",
+  horizon: "horizon",
+  grid: "horizon",
+  "2": "constellation",
+  constellation: "constellation",
+  network: "constellation",
+  "3": "prism",
+  prism: "prism",
 };
 
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 
-// Domain-warped gradient noise drawn as silk: every term is smooth (quintic
-// noise, raised-cosine strands, wide smoothsteps), so there are no creases or
-// stair-steps at any zoom. A cool braided flow on the left dissolves into the
-// warm side on the right; everything drifts slowly along the flow.
-const FRAG = `precision highp float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;
+// Shared by every variant. Everything is analytic: hairlines are antialiased
+// from their distance in pixels, so nothing stair-steps at any resolution.
+const HEAD = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float f;uniform float k;
 uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
-/* sine-free hashes: stable on every GPU, no banding from large arguments */
-vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy)*2.-1.;}
+/* sine-free hashes: stable on every GPU */
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-/* gradient noise with quintic fade: C2-continuous, so no lattice creases */
-float gn(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.-15.)+10.);
-float a=dot(h2(i),f),b=dot(h2(i+vec2(1.,0.)),f-vec2(1.,0.)),c=dot(h2(i+vec2(0.,1.)),f-vec2(0.,1.)),d=dot(h2(i+1.),f-1.);
-return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}
-const mat2 R=mat2(.8,.6,-.6,.8);
-float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*gn(p);p=R*p*1.97+11.3;a*=.5;}return s;}
-float fb2(vec2 p){return .5*gn(p)+.25*gn(R*p*1.97+11.3);}
-/* a smooth silk strand: raised cosine, sharpened without any kink */
-float strand(float x,float e){float s=.5+.5*cos(x);return pow(s,e);}
-void main(){
-vec2 p=(gl_FragCoord.xy-.5*r)/min(r.y,r.x*1.25);
-p+=m*.03;
-float T=t*.02;
-/* two-stage domain warp gives the liquid folds */
-vec2 q=vec2(fb2(p*1.15+vec2(0.,T)),fb2(p*1.15+vec2(5.2,1.3)-T*.7));
-vec2 w=p+1.25*q;
-vec2 q2=vec2(fb2(w*1.7+vec2(1.7,9.2)+T*1.2),fb2(w*1.7+vec2(8.3,2.8)-T));
-vec2 s=w+.55*q2;
-float n=fbm(s*1.05+vec2(T*1.6,0.));
-float n2=fbm(s*.8+vec2(4.1,-T*1.3)+7.7);
-/* two strand families crossing at a shallow angle: the braid */
-float a=s.y*1.55-s.x*.62+n*.95;
-float b=s.y*1.3+s.x*.5+n2*.95;
-float s1=strand(a*30.+T*9.,2.6);
-float s2=strand(b*36.-T*7.,3.2);
-float f1=strand(a*62.+n2*4.+T*5.,3.);
-float body=.5+.5*sin(n*6.5+a*5.);
-float gloss=s1*(.55+.45*body)+s2*.5*(1.-.6*s1);
-gloss+=f1*.2*(.25+s1)*(1.-.5*s2);
-float cross=s1*s2;
-float side=smoothstep(-.42,.42,p.x*.95-p.y*.22+q.x*1.5+n*.7);
-float depth=smoothstep(-.35,.45,n);
-vec3 water=mix(c0+c1*.05,c1*.82,clamp(gloss*(.3+.75*depth),0.,1.));
-water+=c1*cross*.22;
-vec3 earth=mix(c0+c2*.14,c2,clamp(.18+.6*depth+.38*gloss,0.,1.));
-earth=mix(earth,c3,clamp(s1*(.2+.55*depth)+cross*.35,0.,1.));
-earth*=.72+.28*body;
-vec3 col=mix(water,earth,side);
-float seam=exp(-pow((side-.5)*3.6,2.));
-col+=mix(c1,c3,.6)*seam*gloss*.2;
+vec3 h3(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yzz)*q.zyx);}
+/* a ~1.2px hairline from a distance measured in pixels */
+float hair(float e){return 1.-smoothstep(.3,1.3,e);}
+vec3 finish(vec3 col){
 vec2 v=gl_FragCoord.xy/r-.5;
-col*=1.-dot(v,v)*.85;
+col*=1.-dot(v,v)*.7;
 col=mix(c0,col,k);
-/* triangular dither, about one 8-bit step: removes banding without visible grain */
+/* triangular dither, about one 8-bit step: removes banding in the glows */
 float g=h1(gl_FragCoord.xy+fract(t*.37)*61.)+h1(gl_FragCoord.xy+17.+fract(t*.37)*61.)-1.;
-col+=g*(1.6/255.);
-gl_FragColor=vec4(max(col,0.),1.);}`;
+return max(col+g*(1.6/255.),0.);}
+`;
+
+// 1 — Horizon: a fine perspective grid receding to a lit horizon. Lines are
+// drawn at a constant pixel width and dissolve before they could alias; a slow
+// scan band and a few travelling pulses bring it to life.
+const HORIZON = `
+float gridline(float x,float w){float e=abs(fract(x+.5)-.5)/w;return (hair(e)+.22*exp(-e*.4))*(1.-smoothstep(.07,.3,w));}
+void main(){
+float px=1./r.y,asp=r.x/r.y;
+vec2 p=(gl_FragCoord.xy-.5*r)*px;
+float T=t;
+float hy=.19+m.y*.006;
+float x0=asp*.2;
+float vx=asp*.07-m.x*.012;
+float gy=p.y-hy;
+float gx=p.x-x0;
+vec3 col=c0;
+/* light behind the horizon */
+float sg=asp*.42;
+float side=exp(-gx*gx/(sg*sg));
+col+=c2*.34*exp(-length(vec2(gx*.55,gy*1.5))*4.6);
+col+=c2*.22*exp(-abs(gy)*34.)*side;
+col+=mix(c2,c3,.6)*.8*exp(-abs(gy)*420.)*side*side;
+/* the floor */
+float d=max(-gy,1e-4);
+float A=2.;
+float X=(p.x-vx)/d;
+float wx=X*A,wz=A/d+T*.11;
+float fx=px*A*sqrt(1.+X*X)/d,fz=px*A/(d*d);
+float lx=gridline(wx,fx),lz=gridline(wz,fz);
+float near=exp(-d*5.);
+float lines=max(lx,lz)+.35*min(lx,lz);
+vec3 lc=mix(c1*.4,mix(c2,c3,.3),near*.85);
+float amp=(.14+.5*near)*smoothstep(0.,.05,d)*(.35+.65*side);
+float zl=log(A/d);
+/* slow scan band travelling towards the viewer */
+float ph=fract(T*.04);
+float band=exp(-pow((zl-mix(4.4,1.2,ph))*2.6,2.))*sin(ph*3.1416);
+/* pulses running along a few of the depth lines */
+float ix=floor(wx+.5);
+vec3 hh=h3(vec2(ix,7.));
+float q=fract(hh.x*9.+T*(.018+.02*hh.y));
+float u=zl-mix(5.,1.,q);
+float pulse=step(.7,hh.z)*exp(-X*X*.12)*(u>0.?exp(-u*7.):exp(u*55.))*sin(q*3.1416);
+vec3 fl=lc*lines*amp;
+fl+=c3*lines*band*.4*(.3+.7*side);
+fl+=c3*lx*pulse*.9;
+fl+=c2*band*.022;
+fl+=c2*.2*exp(-d*7.5)*side;
+col+=fl*step(gy,0.);
+gl_FragColor=vec4(finish(col),1.);}`;
+
+// 2 — Constellation: thousands of fine points on three depths (sharp dust,
+// a linked mid layer, soft out-of-focus discs up close). Links light up around
+// the pointer; without one a focus point wanders slowly on its own.
+const CONSTELLATION = `
+vec2 node(vec2 id){vec3 h=h3(id+3.1);return .5+.36*vec2(sin(t*(.05+.06*h.x)+h.y*40.),cos(t*(.05+.06*h.y)+h.z*40.));}
+float seg(vec2 p,vec2 a,vec2 b,out float len){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);len=length(ba);return length(pa-ba*h);}
+vec3 dust(vec2 p,float sc,float rad,float seed,float px){
+vec2 q=p*sc+seed,id=floor(q);vec3 h=h3(id);
+float dd=length(fract(q)-(.2+.6*h.xy))/sc;
+float R=rad*px*(.55+.9*h.z);
+float a=1.-smoothstep(R-.7*px,R+.7*px,dd);
+float tw=.55+.45*sin(t*(.25+h.x)+h.y*50.);
+vec3 c=mix(c1,c3,step(.9,h.z+h.x*.2));
+return c*a*tw*(.35+.65*h.y);}
+void main(){
+float px=1./r.y,asp=r.x/r.y;
+vec2 p=(gl_FragCoord.xy-.5*r)*px;
+vec2 mp=vec2(m.x*.5*asp,m.y*.5);
+vec2 fp=mix(vec2(asp*.22+.2*asp*sin(t*.045),.1+.16*cos(t*.06)),mp,f);
+vec3 col=c0;
+col+=c2*.13*exp(-length((p-vec2(asp*.3,.14))*vec2(.8,1.15))*2.3);
+col+=c1*.035*exp(-length(p-vec2(-asp*.32,-.22))*2.4);
+/* far and mid dust */
+col+=dust(p+m*.004+vec2(t*.0016,0.),52.,.9,0.,px)*.8;
+col+=dust(p+m*.008+vec2(t*.003,t*.0006),27.,1.3,19.,px);
+/* linked layer */
+float sc=6.2;
+vec2 q=(p+m*.016+vec2(t*.006,t*.0015))*sc;
+vec2 id=floor(q),fr=fract(q);
+vec2 P[9];
+for(int y=0;y<3;y++)for(int x=0;x<3;x++){vec2 o=vec2(float(x)-1.,float(y)-1.);P[y*3+x]=o+node(id+o);}
+float F=exp(-dot(p-fp,p-fp)/.11);
+float e=sc*px,len,ln=0.,dl;
+for(int i=0;i<9;i++){dl=seg(fr,P[4],P[i],len);ln+=hair(dl/e)*smoothstep(1.25,.6,len)*step(.01,len);}
+dl=seg(fr,P[1],P[3],len);ln+=hair(dl/e)*smoothstep(1.25,.6,len);
+dl=seg(fr,P[1],P[5],len);ln+=hair(dl/e)*smoothstep(1.25,.6,len);
+dl=seg(fr,P[7],P[3],len);ln+=hair(dl/e)*smoothstep(1.25,.6,len);
+dl=seg(fr,P[7],P[5],len);ln+=hair(dl/e)*smoothstep(1.25,.6,len);
+ln=min(ln,1.5);
+col+=mix(c1*.55,c3,F)*ln*(.1+.55*F);
+for(int i=0;i<9;i++){
+vec3 h=h3(id+P[i]-fract(P[i])+7.7);
+float dd=length(fr-P[i])/e;
+float R=1.3+1.4*h.x;
+float a=1.-smoothstep(R-.7,R+.7,dd);
+vec3 c=mix(c1,c3,max(step(.8,h.y),F*.8));
+col+=c*(a*(.5+.5*h.z)+.2*exp(-dd*.22)*(.3+F));}
+/* near, out of focus */
+sc=2.3;q=(p+m*.04+vec2(t*.011,-t*.003))*sc+41.;id=floor(q);fr=fract(q);
+for(int y=0;y<3;y++)for(int x=0;x<3;x++){
+vec2 o=vec2(float(x)-1.,float(y)-1.);vec3 h=h3(id+o);
+float R=.07+.13*h.z;
+float dd=length(fr-o-(.25+.5*h.xy));
+float a=1.-smoothstep(R*.72,R,dd);
+float rim=smoothstep(R*.6,R*.9,dd)*a;
+col+=mix(c1,c2,step(.62,h.x))*(a*.028+rim*.02)*(.4+.6*h.y);}
+gl_FragColor=vec4(finish(col),1.);}`;
+
+// 3 — Prism: large straight-edged panes of light stacked at a few angles.
+// Each fades away from one crisp edge, so overlaps read as glass in depth,
+// and a soft light travels along the edges.
+const PRISM = `
+void main(){
+float px=1./r.y,asp=r.x/r.y;
+vec2 p=(gl_FragCoord.xy-.5*r)*px;
+vec2 o=vec2(asp*.24,.1);
+vec3 col=c0;
+col+=c2*.1*exp(-length((p-o)*vec2(.8,1.1))*2.4);
+for(int i=0;i<9;i++){
+float fi=float(i);vec3 h=h3(vec2(fi*1.7+.3,4.2));
+float fam=step(1.5,mod(fi,3.));
+float ang=mix(-.62,.98,fam)+(h.x-.5)*.34+.02*sin(t*.03+fi);
+vec2 n=vec2(cos(ang),sin(ang)),tg=vec2(-n.y,n.x);
+float depth=.4+.6*h.z;
+vec2 c=p-o+m*.02*depth;
+float s=dot(c,n)-(fi-4.)*.13-(h.y-.5)*.1-.03*sin(t*.04+h.z*30.);
+float al=dot(c,tg);
+float mask=smoothstep(-px,px,s);
+float fill=mask*(.6*exp(-s*2.6)+.4*exp(-s*11.));
+vec3 tint=mix(c1*.5,c2,step(.45,h.x));
+float reach=exp(-al*al*.9);
+col+=tint*fill*(.035+.075*depth)*(.35+.65*reach);
+float q=fract(t*(.012+.012*h.y)+h.x*7.);
+float lit=exp(-pow((al-mix(-1.4,1.4,q))*2.2,2.))*sin(q*3.1416);
+float e=abs(s)/px;
+col+=mix(c1*.7,c3,step(.45,h.x))*hair(e)*(.07+.3*reach*depth*.5+.75*lit);
+col+=c3*exp(-e*.12)*lit*.1*mask;}
+gl_FragColor=vec4(finish(col),1.);}`;
+
+const FRAG: Record<BackgroundVariant, string> = {
+  horizon: HEAD + HORIZON,
+  constellation: HEAD + CONSTELLATION,
+  prism: HEAD + PRISM,
+};
 
 function rgb(hex: string): [number, number, number] {
   const h = hex.replace("#", "");
@@ -86,6 +210,7 @@ function rgb(hex: string): [number, number, number] {
 export default function ShaderCanvas({
   palette,
   intensity = 1,
+  variant = DEFAULT_BACKGROUND,
   className = "",
 }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -93,6 +218,9 @@ export default function ShaderCanvas({
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
+    // `?bg=horizon|constellation|prism` (or 1|2|3) previews another variant
+    const asked = new URLSearchParams(location.search).get("bg");
+    const which = (asked && ALIASES[asked.toLowerCase()]) || variant;
     const gl = canvas.getContext("webgl", {
       antialias: false,
       alpha: false,
@@ -106,7 +234,7 @@ export default function ShaderCanvas({
       return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
     };
     const vs = compile(gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG[which]);
     if (!vs || !fs) return;
     const prog = gl.createProgram()!;
     gl.attachShader(prog, vs);
@@ -129,6 +257,7 @@ export default function ShaderCanvas({
     const uR = u("r");
     const uT = u("t");
     const uM = u("m");
+    const uF = u("f");
 
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
@@ -136,13 +265,15 @@ export default function ShaderCanvas({
     let last = 0;
     let prev = 0;
     let drew = false;
-    let clock = 40; // start mid-flow so the first frame is already rich
+    let clock = 40; // start mid-cycle so the first frame is already lit
     const mouse = [0, 0];
     const eased = [0, 0];
+    let pointer = 0; // 0 until the pointer moves, then eases to 1
+    let presence = 0;
 
     // Render at the device pixel ratio (up to 2). `quality` only drops when
-    // measured frames are slow; the field is smooth, so a lower resolution
-    // upscales cleanly instead of showing steps.
+    // measured frames are slow; lines are antialiased in pixels, so a lower
+    // resolution only softens them instead of showing steps.
     let quality = 1;
     let slow = 0;
     let fast = 0;
@@ -166,6 +297,7 @@ export default function ShaderCanvas({
     const draw = () => {
       gl.uniform1f(uT, clock);
       gl.uniform2f(uM, eased[0], eased[1]);
+      gl.uniform1f(uF, presence);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       canvas.dataset.ready = "1";
     };
@@ -193,6 +325,7 @@ export default function ShaderCanvas({
       last = now;
       eased[0] += (mouse[0] - eased[0]) * 0.04;
       eased[1] += (mouse[1] - eased[1]) * 0.04;
+      presence += (pointer - presence) * 0.03;
       draw();
       drew = true;
     };
@@ -210,6 +343,7 @@ export default function ShaderCanvas({
     const onMove = (e: PointerEvent) => {
       mouse[0] = (e.clientX / innerWidth - 0.5) * 2;
       mouse[1] = -(e.clientY / innerHeight - 0.5) * 2;
+      if (e.pointerType === "mouse") pointer = 1;
     };
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -230,9 +364,9 @@ export default function ShaderCanvas({
       document.removeEventListener("visibilitychange", play);
       removeEventListener("pointermove", onMove);
     };
-  }, [key, intensity]);
+  }, [key, intensity, variant]);
   return (
-    <div className={`shader ${className}`} aria-hidden="true">
+    <div className={`shader ${className}`} data-bg={variant} aria-hidden="true">
       <canvas ref={ref} />
     </div>
   );
