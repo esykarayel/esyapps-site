@@ -20,7 +20,6 @@ const sources = {
   qilto:
     "qilto-ios-source/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
   signalseed: arcade("06-signal-seed"),
-  foldbloom: arcade("03-fold-bloom"),
   hushloop: arcade("09-hush-loop"),
   inkrelay: arcade("10-ink-relay"),
   nestledger: arcade("05-nest-ledger"),
@@ -57,6 +56,9 @@ const write = async (slug, input) => {
 for (const [slug, rel] of Object.entries(sources))
   await write(slug, path.join(repos, rel));
 await write("hilalia", "docs/brand/icons/hilalia.png");
+// Fold Bloom: new icon chosen by Elif on 2026-12-08; the game build still
+// carries the old one until App Manager ships it.
+await write("foldbloom", "docs/brand/icons/foldbloom.png");
 for (const slug of placeholders)
   await write(
     slug,

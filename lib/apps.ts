@@ -519,7 +519,7 @@ export const apps: App[] = [
     },
     headline: "Fold. Cancel. Bloom.",
     lead: "Fold the paper in four directions until it matches the sample. Petals that land on each other cancel, so every fold changes the pattern.",
-    theme: ["#1c0f18", "#2c1826", "#ffb3d6", "#ffd9ea"],
+    theme: ["#1c0f18", "#2c1826", "#f6a15f", "#ffb3d6"],
     features: [
       {
         icon: "grid",
