@@ -4,8 +4,10 @@
 // only runs when scripts do, and adds `ring-on` to the section.
 
 const TAU = Math.PI * 2;
-/** gap between neighbouring cards on the ring, as a share of a card width */
-const GAP = 0.14;
+/** how much bigger the front card is than one at the side of the ring */
+const GROW = 0.1;
+/** how far (px) the front card steps out of the ring towards the viewer */
+const LIFT = 90;
 /** seconds for the ring to drift from one card to the next on its own */
 const DRIFT = 6;
 
@@ -46,9 +48,8 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
     const W = track.clientWidth;
     const w = slides[0].offsetWidth || 300;
     phone = W < 720;
-    // a true circle: every card sits on it at the same radius, tangent to it,
-    // with the same gap to its neighbours all the way round
-    r = (w * (1 + GAP)) / (2 * Math.sin(step / 2));
+    // a true circle: every card stands on it at the same radius
+    r = phone ? Math.max(W * 0.78, w * 0.95) : Math.min(W * 0.56, w * 2.7);
   };
 
   const render = () => {
@@ -60,12 +61,14 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
       const cos = Math.cos(a);
       const sin = Math.sin(a);
       const el = slides[i];
-      // the ring turns as one body: the card faces straight out from the
-      // centre, so the back half shows the cards' backs, as on a real ring
-      el.style.transform = `translate3d(0,0,${(-r).toFixed(1)}px) rotateY(${((a * 180) / Math.PI).toFixed(3)}deg) translate3d(0,0,${r.toFixed(1)}px)`;
+      // every card keeps facing the viewer wherever it is on the circle; the
+      // one coming round to the front steps out of the ring and grows, like a
+      // card dealt towards you, and sinks back as the next one takes its place
+      const near = Math.pow(Math.max(cos, 0), 6);
+      el.style.transform = `translate3d(${(sin * r).toFixed(1)}px,0,${((cos - 1) * r + (phone ? 0 : near * LIFT)).toFixed(1)}px) scale(${(phone ? 0.92 + near * 0.08 : 1 + near * GROW).toFixed(4)})`;
       el.style.zIndex = String(Math.round(cos * 100) + 100);
       // cards dim as they recede; on phones the far ones leave the stage
-      el.style.setProperty("--dim", ((1 - cos) * 0.4).toFixed(3));
+      el.style.setProperty("--dim", ((1 - cos) * 0.36).toFixed(3));
       const far = Math.abs(d);
       el.style.opacity = phone
         ? String(Math.max(0, Math.min(1, 2.4 - far * 1.1)))

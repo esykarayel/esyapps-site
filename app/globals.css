@@ -2296,15 +2296,15 @@ p {
   padding: 0;
   overflow: visible;
   scroll-snap-type: none;
-  perspective: 2400px;
-  perspective-origin: 50% -8%;
+  perspective: 2000px;
+  perspective-origin: 50% -30%;
   touch-action: pan-y;
   user-select: none;
   --card-h: 468px;
 }
 .ring-on.more .track {
   --card-h: 348px;
-  perspective: 2000px;
+  perspective: 1500px;
 }
 .ring-on .track:focus-visible {
   outline-offset: -4px;
@@ -2336,30 +2336,8 @@ p {
   left: 50%;
   translate: -50% 0;
   scroll-snap-align: none;
-  transform-style: preserve-3d;
+  backface-visibility: hidden;
   will-change: transform;
-}
-.ring-on .app-slide > .app-card {
-  backface-visibility: hidden;
-}
-/* the back of each card, seen across the far side of the ring */
-.ring-on .app-slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid color-mix(in srgb, var(--back, #ff7a1a) 40%, transparent);
-  border-radius: 30px;
-  background:
-    radial-gradient(
-      120% 80% at 50% 0%,
-      color-mix(in srgb, var(--back, #ff7a1a) 26%, transparent),
-      transparent 70%
-    ),
-    #0b0b0f;
-  opacity: 0.85;
-  transform: rotateY(180deg);
-  backface-visibility: hidden;
-  pointer-events: none;
 }
 .ring-on .app-card::after {
   content: "";
