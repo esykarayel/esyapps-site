@@ -240,8 +240,8 @@ export const apps: App[] = [
       ["5", "languages"],
       ["iOS + Android", "soon"],
     ],
+    languages: ["tr", "de", "fr", "es"],
     email: "marpesia@esyapps.com",
-    web: "https://marpesia.esyapps.com",
     privacy: "https://marpesia.esyapps.com/app-privacy",
   },
   {

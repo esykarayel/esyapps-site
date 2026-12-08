@@ -226,6 +226,13 @@ export default function Effects() {
       }));
       const cache: Record<string, Record<string, string>> = { en: {} };
       let current = "en";
+      // React owns <title> and writes the English one back after hydration
+      let wantTitle = title;
+      const titleWatch = new MutationObserver(() => {
+        if (document.title !== wantTitle) document.title = wantTitle;
+      });
+      titleWatch.observe(document.head, { childList: true, subtree: true, characterData: true });
+      undo.push(() => titleWatch.disconnect());
       const apply = async (lang: string, remember: boolean) => {
         if (!known.includes(lang)) return;
         try {
@@ -242,7 +249,8 @@ export default function Effects() {
         };
         for (const [n, en] of texts) n.nodeValue = tr(en);
         for (const [el, a, en] of attrs) el.setAttribute(a, tr(en));
-        document.title = d[title] ?? title;
+        wantTitle = d[title] ?? title;
+        document.title = wantTitle;
         document.documentElement.lang = lang;
         for (const b of codes)
           b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
