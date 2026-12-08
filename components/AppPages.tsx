@@ -51,6 +51,26 @@ export function AppHeader({ app }: { app: App }) {
             All apps
           </a>
         </nav>
+        {app.languages ? (
+          <div
+            className="languages app-languages"
+            role="group"
+            aria-label="Language"
+            data-app-languages={`/apps/${app.slug}/l10n`}
+          >
+            {(["en", ...app.languages] as string[]).map((code) => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                data-lang={code}
+                aria-pressed={code === "en"}
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
     </header>
   );
@@ -69,7 +89,7 @@ export function AppFooter({ app }: { app: App }) {
             </span>
           </a>
           <p className="footer-note">
-            {app.name} is made by ESYAPPS. {m.copyright}
+            {`${app.name} is made by ESYAPPS. ${m.copyright}`}
           </p>
         </div>
         <nav className="footer-links" aria-label={`${app.name} links`}>
@@ -411,7 +431,7 @@ export function AppPage({ app }: { app: App }) {
           <div className="shell">
             <div className="section-head" data-reveal>
               <div>
-                <p className="eyebrow">Inside {app.name}</p>
+                <p className="eyebrow">{`Inside ${app.name}`}</p>
                 <h2 id="tour-title">{app.tagline.en}</h2>
               </div>
             </div>
@@ -679,7 +699,7 @@ export function AppPage({ app }: { app: App }) {
           <div className="help-card glass" data-reveal="zoom" data-spot>
             <div>
               <p className="eyebrow">Support</p>
-              <h2 id="help-title">Questions about {app.name}?</h2>
+              <h2 id="help-title">{`Questions about ${app.name}?`}</h2>
               <p>
                 Write to <a href={supportMail(app)}>{app.email}</a>, or see the
                 support page for what to include in a report.
@@ -791,11 +811,10 @@ export function SupportPage({ app }: { app: App }) {
             Support
           </p>
           <h1 id="hero-title" className="support-title">
-            {app.name} support
+            {`${app.name} support`}
           </h1>
           <p className="hero-intro">
-            Questions, bug reports or feedback about {app.name}: send us an
-            email and a person from the studio will read it.
+            {`Questions, bug reports or feedback about ${app.name}: send us an email and a person from the studio will read it.`}
           </p>
         </div>
       </section>

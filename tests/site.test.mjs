@@ -347,3 +347,28 @@ test("the home page counts the real number of apps and describes the studio by i
     assert.doesNotMatch(own, /\b(AI|KI|IA)\b|yapay|\d+ (products|ürün)/, lang);
   }
 });
+
+test("app pages with a language switcher have every text translated", async () => {
+  const { pageStrings } = await import("../scripts/page-strings.mjs");
+  const source = fs.readFileSync("lib/apps.ts", "utf8");
+  const localized = [...source.matchAll(/slug: "([a-z]+)"[\s\S]*?email:/g)]
+    .filter((m) => /languages: \[/.test(m[0]))
+    .map((m) => [m[1], [...m[0].match(/languages: \[([^\]]+)\]/)[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1])]);
+  assert.ok(localized.length >= 1);
+  for (const [slug, langs] of localized) {
+    const strings = [
+      ...pageStrings(`out/${slug}.html`),
+      ...pageStrings(`out/${slug}/support.html`),
+    ];
+    const page = fs.readFileSync(`out/${slug}.html`, "utf8");
+    for (const lang of ["en", ...langs])
+      assert.match(page, new RegExp(`data-lang="${lang}"`), `${slug} ${lang} button`);
+    for (const lang of langs) {
+      const d = JSON.parse(
+        fs.readFileSync(`public/apps/${slug}/l10n/${lang}.json`, "utf8"),
+      );
+      const missing = strings.filter((s) => !(s in d));
+      assert.deepEqual(missing, [], `${slug} ${lang}`);
+    }
+  }
+});

@@ -2947,3 +2947,35 @@ main {
     border-radius: 14px;
   }
 }
+
+/* language buttons on app pages */
+.app-languages button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.app-languages button:hover {
+  color: var(--ink);
+}
+.app-languages button[aria-pressed="true"] {
+  background: var(--a);
+  color: var(--on-accent);
+}
+.app-languages {
+  flex-wrap: nowrap;
+  flex: none;
+}
+@media (max-width: 560px) {
+  .site-header .bar:has(.app-languages) .main-nav {
+    display: none;
+  }
+  .app-languages button {
+    padding: 6px 7px;
+  }
+}
