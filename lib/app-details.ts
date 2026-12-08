@@ -19,6 +19,7 @@ export function deviceRender(key: string, pose: Pose) {
   const [slug, name] = key.split("/");
   return {
     src: `/apps/${slug}/device-${name}-${pose}.webp`,
+    src2x: `/apps/${slug}/device-${name}-${pose}@2x.webp`,
     w: size[0],
     h: size[1],
   };
@@ -28,6 +29,8 @@ export const hasDeviceRender = (key: string, pose: Pose) =>
 
 export type Shot = {
   src: string;
+  /** the same picture at twice the size, for dense screens */
+  src2x?: string;
   w: number;
   h: number;
   alt: string;

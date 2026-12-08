@@ -102,6 +102,7 @@ function Frame({
       <div className="frame-body">
         <img
           src={img.src}
+          srcSet={"src2x" in img && img.src2x ? `${img.src} 1x, ${img.src2x} 2x` : undefined}
           width={img.w}
           height={img.h}
           alt={shot.alt}
@@ -158,6 +159,7 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
         <div className="phone3d">
           <img
             src={img.src}
+            srcSet={`${img.src} 1x, ${img.src2x} 2x`}
             width={img.w}
             height={img.h}
             alt={

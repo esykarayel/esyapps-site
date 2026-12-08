@@ -34,8 +34,17 @@ const assertLocalResources = ($) => {
   for (const el of $(
     "script[src],link[rel=stylesheet],link[rel=preload],img[src]",
   )) {
-    const src = $(el).attr("src") || $(el).attr("href");
-    assert.ok(src.startsWith("/") && !src.startsWith("//"), src);
+    // an image preload for a srcset carries its URLs in imagesrcset, no href
+    const set = $(el).attr("imagesrcset") || $(el).attr("srcset") || "";
+    const urls = [
+      $(el).attr("src") || $(el).attr("href"),
+      ...set.split(",").map((c) => c.trim().split(/\s+/)[0]),
+    ].filter(Boolean);
+    assert.ok(urls.length > 0, $.html(el));
+    for (const src of urls) {
+      assert.ok(src.startsWith("/") && !src.startsWith("//"), src);
+      if (set) assert.ok(fs.existsSync("out" + src), src);
+    }
   }
 };
 test("language negotiation respects explicit pages, choices, bots and fragments", () => {

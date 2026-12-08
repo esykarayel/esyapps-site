@@ -253,6 +253,10 @@ for (const [slug, app] of Object.entries(APPS)) {
         .resize({ width: Math.round(im.w), kernel: "lanczos3" })
         .webp({ quality: 84, alphaQuality: 90, effort: 6 })
         .toFile(out);
+      // the same render at its native size, for dense screens (srcset 2x)
+      await sharp(im.png)
+        .webp({ quality: 82, alphaQuality: 90, effort: 6 })
+        .toFile(out.replace(/\.webp$/, "@2x.webp"));
       // one pose, one size: the frames of the tour must line up
       sizes[pose] ??= [info.width, info.height];
       if (sizes[pose][0] !== info.width || sizes[pose][1] !== info.height)

@@ -290,6 +290,8 @@ export default function ShaderCanvas({
     let quality = 1;
     let slow = 0;
     let fast = 0;
+    let calm = 0;
+    const born = performance.now();
     const resize = () => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
@@ -322,16 +324,27 @@ export default function ShaderCanvas({
       const gap = now - prev;
       prev = now;
       if (drew) {
-        // the callback after a draw arrives late when the GPU cannot keep up
+        // the callback after a draw arrives late when the GPU cannot keep up.
+        // Frames are always late while the page is still loading, so nothing
+        // is measured for the first seconds: judging then left the scene
+        // coarse and streaky for good. Quality drops only on sustained
+        // slowness, never below 0.7, and comes back when frames are on time.
         drew = false;
-        if (gap > 34) slow++;
-        else fast++;
-        if (slow + fast >= 24) {
-          if (slow > 8 && quality > 0.45) {
-            quality *= 0.8;
-            resize();
+        if (now - born > 3500) {
+          if (gap > 34) slow++;
+          else fast++;
+          if (slow + fast >= 30) {
+            if (slow > 18 && quality > 0.7) {
+              quality = Math.max(0.7, quality * 0.85);
+              calm = 0;
+              resize();
+            } else if (slow < 4 && quality < 1 && ++calm >= 4) {
+              quality = Math.min(1, quality * 1.12);
+              calm = 0;
+              resize();
+            }
+            slow = fast = 0;
           }
-          slow = fast = 0;
         }
       }
       if (now - last < 15) return; // every frame at 60Hz, every other at 120Hz
