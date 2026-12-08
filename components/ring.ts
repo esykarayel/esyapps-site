@@ -41,6 +41,7 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
   let focused = false;
   let dragging = false;
   let holdUntil = 0;
+  let steer = 0; // cards per second, from where the mouse is over the ring
 
   car.classList.add("ring-on");
   if (prev) prev.disabled = false;
@@ -104,12 +105,21 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
     last = now;
     const auto = drifting(now);
     if (auto) goal += dt / DRIFT;
+    // the mouse steers the ring: towards a card at the side and the ring
+    // turns to bring it round, faster the further out the pointer is
+    if (steer && hover && !dragging && !focused) goal += steer * dt;
     if (!dragging) pos += (goal - pos) * (1 - Math.exp(-dt * 7));
     if (Math.abs(goal - pos) < 0.0005) pos = goal;
     render();
     if (!visible || document.hidden) return;
     // keep the loop alive while something moves, or until the hold runs out
-    if (auto || dragging || pos !== goal || (!reduce && now <= holdUntil))
+    if (
+      auto ||
+      dragging ||
+      pos !== goal ||
+      (steer && hover) ||
+      (!reduce && now <= holdUntil)
+    )
       raf = requestAnimationFrame(tick);
   };
   const kick = () => {
@@ -171,16 +181,31 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
   car.addEventListener("focusin", onFocusIn);
   car.addEventListener("focusout", onFocusOut);
 
+  /** middle share of the ring where the mouse leaves it at rest */
+  const REST = 0.2;
+  const onSteer = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse" || reduce || phone) return;
+    const box = track.getBoundingClientRect();
+    const x = ((e.clientX - box.left) / box.width) * 2 - 1; // -1 … 1
+    const out = Math.max(0, (Math.abs(x) - REST) / (1 - REST));
+    const next = Math.sign(x) * Math.pow(Math.min(out, 1), 1.5) * 1.15;
+    if (steer && !next) settle(); // back over the middle: stop on a card
+    steer = next;
+    if (steer) kick();
+  };
   const onEnter = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     hover = true;
-    settle();
+    onSteer(e);
+    if (!steer) settle();
   };
   const onLeave = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     hover = false;
-    kick();
+    steer = 0;
+    settle();
   };
+  track.addEventListener("pointermove", onSteer);
   track.addEventListener("pointerenter", onEnter);
   track.addEventListener("pointerleave", onLeave);
 
@@ -291,6 +316,7 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
     track.removeEventListener("keydown", onKey);
     car.removeEventListener("focusin", onFocusIn);
     car.removeEventListener("focusout", onFocusOut);
+    track.removeEventListener("pointermove", onSteer);
     track.removeEventListener("pointerenter", onEnter);
     track.removeEventListener("pointerleave", onLeave);
     track.removeEventListener("pointerdown", onDown);

@@ -48,8 +48,8 @@ export default function AppIcon({
         <span className="app-icon-tile">
           <img
             src={iconFor(app)}
-            width={384}
-            height={384}
+            width={512}
+            height={512}
             alt={`${app.name} app icon`}
             aria-hidden={decorative || undefined}
             loading="lazy"
@@ -60,8 +60,8 @@ export default function AppIcon({
             <img
               className={`app-icon-fx fx-${fx.kind}`}
               src={iconFor(app)}
-              width={384}
-              height={384}
+              width={512}
+              height={512}
               alt=""
               aria-hidden="true"
               loading="lazy"

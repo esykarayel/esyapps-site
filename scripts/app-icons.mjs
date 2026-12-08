@@ -46,8 +46,8 @@ const write = async (slug, input) => {
     });
   }
   await img
-    .resize(384, 384)
-    .webp({ quality: 90 })
+    .resize(512, 512)
+    .webp({ quality: 92 })
     .toFile(`public/apps/${slug}/icon.webp`);
   console.log(slug, fs.statSync(`public/apps/${slug}/icon.webp`).size);
 };

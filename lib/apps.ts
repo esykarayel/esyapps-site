@@ -18,6 +18,8 @@ export type App = {
   appStore?: string;
   googlePlay?: string;
   web?: string;
+  /** Languages the app page can switch to besides English; texts in public/apps/<slug>/l10n/<lang>.json. */
+  languages?: ("tr" | "de" | "fr" | "es")[];
   /** Path on esyapps.com, or an absolute URL that /<slug>/privacy redirects to. */
   privacy?: string;
 };
@@ -163,11 +165,11 @@ export const apps: App[] = [
       ["Android", "Google Play"],
       ["5", "languages"],
     ],
+    languages: ["tr", "de", "fr", "es"],
     email: "hyathlete@esyapps.com",
     appStore: "https://apps.apple.com/app/id6818499433",
     googlePlay:
       "https://play.google.com/store/apps/details?id=com.esyapps.hyathlete",
-    web: "https://hyathlete.esyapps.com",
     privacy: "https://hyathlete.esyapps.com/app-privacy",
   },
   {
@@ -812,6 +814,7 @@ export const apps: App[] = [
       ["5", "languages"],
     ],
     email: "info@esyapps.com",
+    privacy: "/annura/privacy/",
   },
   {
     slug: "hilalia",
@@ -854,6 +857,7 @@ export const apps: App[] = [
       ["2027", "Ramadan"],
     ],
     email: "info@esyapps.com",
+    privacy: "/hilalia/privacy/",
   },
 ];
 

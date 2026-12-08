@@ -192,6 +192,135 @@ export default function Effects() {
       });
     }
 
+    // App pages that have translations: the header buttons swap every text on
+    // the page for the chosen language (texts in /apps/<slug>/l10n/<lang>.json)
+    const picker = document.querySelector<HTMLElement>("[data-app-languages]");
+    if (picker) {
+      const base = picker.dataset.appLanguages!;
+      const codes = [...picker.querySelectorAll<HTMLButtonElement>("button")];
+      const known = codes.map((b) => b.dataset.lang!);
+      const ATTRS = ["alt", "aria-label", "placeholder", "title"];
+      const texts: [Text, string][] = [];
+      const attrs: [Element, string, string][] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const p = n.parentElement;
+        if (!p || p.closest("script,style,[data-app-languages]")) continue;
+        if (n.nodeValue && /\p{L}{2}/u.test(n.nodeValue))
+          texts.push([n as Text, n.nodeValue]);
+      }
+      for (const el of document.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(",")))
+        for (const a of ATTRS) {
+          const v = el.getAttribute(a);
+          if (v) attrs.push([el, a, v]);
+        }
+      const title = document.title;
+      const films = [
+        ...document.querySelectorAll<HTMLVideoElement>("video[data-film]"),
+      ].map((v) => ({
+        v,
+        poster: v.poster,
+        sources: [...v.querySelectorAll("source")].map(
+          (s) => [s, s.getAttribute("src")!] as const,
+        ),
+      }));
+      const cache: Record<string, Record<string, string>> = { en: {} };
+      let current = "en";
+      const apply = async (lang: string, remember: boolean) => {
+        if (!known.includes(lang)) return;
+        try {
+          cache[lang] ??= await (await fetch(`${base}/${lang}.json`)).json();
+        } catch {
+          return;
+        }
+        const d = cache[lang];
+        const tr = (s: string) => {
+          const core = s.replace(/\s+/g, " ").trim();
+          const hit = d[core];
+          if (hit === undefined) return s;
+          return s.match(/^\s*/)![0] + hit + s.match(/\s*$/)![0];
+        };
+        for (const [n, en] of texts) n.nodeValue = tr(en);
+        for (const [el, a, en] of attrs) el.setAttribute(a, tr(en));
+        document.title = d[title] ?? title;
+        document.documentElement.lang = lang;
+        for (const b of codes)
+          b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+        for (const f of films) {
+          const swap = (u: string) => u.replace(`-${current}`, `-${lang}`);
+          const playing = !f.v.paused;
+          f.v.poster = swap(f.v.poster);
+          for (const [s] of f.sources) s.setAttribute("src", swap(s.getAttribute("src")!));
+          if (current !== lang) {
+            f.v.load();
+            if (playing) f.v.play().catch(() => {});
+          }
+        }
+        current = lang;
+        if (remember)
+          try {
+            localStorage.setItem("esyapps-language", lang);
+          } catch {}
+      };
+      const onPick = (e: Event) => {
+        const b = (e.target as Element).closest<HTMLButtonElement>("button[data-lang]");
+        if (b) apply(b.dataset.lang!, true);
+      };
+      picker.addEventListener("click", onPick);
+      undo.push(() => picker.removeEventListener("click", onPick));
+      // ?lang= (links from the old app sites), then the visitor's saved choice, then the browser
+      let want: string | null = new URLSearchParams(location.search).get("lang");
+      try {
+        want ??= localStorage.getItem("esyapps-language");
+      } catch {}
+      want ??=
+        (navigator.languages || [navigator.language])
+          .map((l) => l.slice(0, 2).toLowerCase())
+          .find((l) => known.includes(l)) ?? null;
+      if (want && want !== "en") apply(want, false);
+    }
+
+    // The intro film plays muted while it is on screen; the button turns its sound on
+    for (const film of document.querySelectorAll<HTMLVideoElement>(
+      "video[data-film]",
+    )) {
+      const btn = film.parentElement?.querySelector<HTMLButtonElement>(
+        "[data-film-sound]",
+      );
+      if (reduce) {
+        film.controls = true;
+        film.loop = false;
+        continue;
+      }
+      let used = false;
+      const toggle = () => {
+        film.muted = !film.muted;
+        if (!film.muted) {
+          film.volume = 0.85;
+          if (!used) film.currentTime = 0;
+          used = true;
+          film.play().catch(() => {});
+        }
+        btn?.setAttribute("aria-pressed", String(!film.muted));
+      };
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener("click", toggle);
+      }
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) film.play().catch(() => {});
+          else film.pause();
+        },
+        { threshold: 0.3 },
+      );
+      io.observe(film);
+      undo.push(() => {
+        io.disconnect();
+        btn?.removeEventListener("click", toggle);
+      });
+    }
+
     // Short looping clips play only while they are on screen
     const clips = [
       ...document.querySelectorAll<HTMLVideoElement>("video[data-clip]"),

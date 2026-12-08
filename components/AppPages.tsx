@@ -51,6 +51,26 @@ export function AppHeader({ app }: { app: App }) {
             All apps
           </a>
         </nav>
+        {app.languages ? (
+          <div
+            className="languages app-languages"
+            role="group"
+            aria-label="Language"
+            data-app-languages={`/apps/${app.slug}/l10n`}
+          >
+            {(["en", ...app.languages] as string[]).map((code) => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                data-lang={code}
+                aria-pressed={code === "en"}
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
     </header>
   );
@@ -69,7 +89,7 @@ export function AppFooter({ app }: { app: App }) {
             </span>
           </a>
           <p className="footer-note">
-            {app.name} is made by ESYAPPS. {m.copyright}
+            {`${app.name} is made by ESYAPPS. ${m.copyright}`}
           </p>
         </div>
         <nav className="footer-links" aria-label={`${app.name} links`}>
@@ -102,6 +122,7 @@ function Frame({
       <div className="frame-body">
         <img
           src={img.src}
+          srcSet={"src2x" in img && img.src2x ? `${img.src} 1x, ${img.src2x} 2x` : undefined}
           width={img.w}
           height={img.h}
           alt={shot.alt}
@@ -158,6 +179,7 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
         <div className="phone3d">
           <img
             src={img.src}
+            srcSet={`${img.src} 1x, ${img.src2x} 2x`}
             width={img.w}
             height={img.h}
             alt={
@@ -356,7 +378,41 @@ export function AppPage({ app }: { app: App }) {
         ))}
       </div>
 
-      {detail?.banner ? (
+      {detail?.film ? (
+        <section className="section banner" aria-label={detail.film.label}>
+          <div className="shell">
+            <div className="film" data-reveal="zoom">
+              <video
+                data-film
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster={`${detail.film.dir}/poster-en.jpg`}
+                width={1920}
+                height={1080}
+              >
+                <source
+                  src={`${detail.film.dir}/hero-en-m.mp4`}
+                  type="video/mp4"
+                  media="(max-width: 760px)"
+                />
+                <source src={`${detail.film.dir}/hero-en.mp4`} type="video/mp4" />
+              </video>
+              <button
+                type="button"
+                className="film-sound"
+                data-film-sound
+                aria-pressed="false"
+                hidden
+              >
+                <span className="when-off">Sound on</span>
+                <span className="when-on">Sound off</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      ) : detail?.banner ? (
         <section className="section banner" aria-label={`${app.name} overview`}>
           <div className="shell">
             <div className="banner-card" data-reveal="zoom" data-scrub>
@@ -375,7 +431,7 @@ export function AppPage({ app }: { app: App }) {
           <div className="shell">
             <div className="section-head" data-reveal>
               <div>
-                <p className="eyebrow">Inside {app.name}</p>
+                <p className="eyebrow">{`Inside ${app.name}`}</p>
                 <h2 id="tour-title">{app.tagline.en}</h2>
               </div>
             </div>
@@ -643,7 +699,7 @@ export function AppPage({ app }: { app: App }) {
           <div className="help-card glass" data-reveal="zoom" data-spot>
             <div>
               <p className="eyebrow">Support</p>
-              <h2 id="help-title">Questions about {app.name}?</h2>
+              <h2 id="help-title">{`Questions about ${app.name}?`}</h2>
               <p>
                 Write to <a href={supportMail(app)}>{app.email}</a>, or see the
                 support page for what to include in a report.
@@ -755,11 +811,10 @@ export function SupportPage({ app }: { app: App }) {
             Support
           </p>
           <h1 id="hero-title" className="support-title">
-            {app.name} support
+            {`${app.name} support`}
           </h1>
           <p className="hero-intro">
-            Questions, bug reports or feedback about {app.name}: send us an
-            email and a person from the studio will read it.
+            {`Questions, bug reports or feedback about ${app.name}: send us an email and a person from the studio will read it.`}
           </p>
         </div>
       </section>

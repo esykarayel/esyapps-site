@@ -19,6 +19,7 @@ export function deviceRender(key: string, pose: Pose) {
   const [slug, name] = key.split("/");
   return {
     src: `/apps/${slug}/device-${name}-${pose}.webp`,
+    src2x: `/apps/${slug}/device-${name}-${pose}@2x.webp`,
     w: size[0],
     h: size[1],
   };
@@ -28,6 +29,8 @@ export const hasDeviceRender = (key: string, pose: Pose) =>
 
 export type Shot = {
   src: string;
+  /** the same picture at twice the size, for dense screens */
+  src2x?: string;
   w: number;
   h: number;
   alt: string;
@@ -54,6 +57,8 @@ export type Detail = {
   /** Screenshot shown in the hero phone. Apps without one keep the concept mockup. */
   hero?: Shot;
   banner?: Shot;
+  /** The app's intro film, one cut per language, shown in place of the banner still. */
+  film?: { dir: string; label: string };
   /** Where the screenshots come from, shown under the tour. */
   credit?: string;
   stories: Story[];
@@ -283,17 +288,29 @@ const game = (slug: string, shots: [string, string, string][]): Detail => {
   };
 };
 
+/** The movement clips, shown in the movement story and in the gallery. */
+const hyMoves = [
+  hyMove(
+    "move-sled-push",
+    "Movement video: sled push, with glutes, quads and calves lit",
+    "Sled push",
+  ),
+  hyMove(
+    "move-wall-ball",
+    "Movement video: wall ball, with quads, glutes and shoulders lit",
+    "Wall ball",
+  ),
+  hyMove(
+    "move-row-erg",
+    "Movement video: rowing machine, with legs, glutes and shoulders lit",
+    "Row",
+  ),
+];
+
 export const details: Record<string, Detail> = {
   hyathlete: {
     hero: hyShots.today,
-    banner: s(
-      "hyathlete",
-      "film",
-      1280,
-      720,
-      "HyAthlete: Start a session screen with today's planned session and the free session types",
-      { frame: "card" },
-    ),
+    film: { dir: "/apps/hyathlete/film", label: "HyAthlete intro film" },
     credit: "Screens from the app, with example data.",
     stories: [
       {
@@ -330,23 +347,7 @@ export const details: Record<string, Detail> = {
           "Common mistakes, each with what to do instead",
         ],
         note: "These are the app's own movement videos. Videos and voice guides are being added movement by movement; until one is there the app shows a figure instead.",
-        shots: [
-          hyMove(
-            "move-sled-push",
-            "Movement video: sled push, with glutes, quads and calves lit",
-            "Sled push",
-          ),
-          hyMove(
-            "move-wall-ball",
-            "Movement video: wall ball, with quads, glutes and shoulders lit",
-            "Wall ball",
-          ),
-          hyMove(
-            "move-row-erg",
-            "Movement video: rowing machine, with legs, glutes and shoulders lit",
-            "Row",
-          ),
-        ],
+        shots: hyMoves,
       },
       {
         kicker: "Recipe library",
@@ -423,6 +424,7 @@ export const details: Record<string, Detail> = {
       hyShots.week,
       hyShots.calendar,
       hyShots.coach,
+      ...hyMoves,
       hyShots.run,
       hyShots.share,
       hyShots.nutrition,

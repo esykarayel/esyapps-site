@@ -34,8 +34,17 @@ const assertLocalResources = ($) => {
   for (const el of $(
     "script[src],link[rel=stylesheet],link[rel=preload],img[src]",
   )) {
-    const src = $(el).attr("src") || $(el).attr("href");
-    assert.ok(src.startsWith("/") && !src.startsWith("//"), src);
+    // an image preload for a srcset carries its URLs in imagesrcset, no href
+    const set = $(el).attr("imagesrcset") || $(el).attr("srcset") || "";
+    const urls = [
+      $(el).attr("src") || $(el).attr("href"),
+      ...set.split(",").map((c) => c.trim().split(/\s+/)[0]),
+    ].filter(Boolean);
+    assert.ok(urls.length > 0, $.html(el));
+    for (const src of urls) {
+      assert.ok(src.startsWith("/") && !src.startsWith("//"), src);
+      if (set) assert.ok(fs.existsSync("out" + src), src);
+    }
   }
 };
 test("language negotiation respects explicit pages, choices, bots and fragments", () => {
@@ -185,8 +194,8 @@ test("app pages show real, local, sized screenshots and explain features", () =>
     assert.ok(hy("#features .feature h3").text().includes(name), name);
   }
   // movement clips are local, silent and never load before they are played
-  const clips = hy("main video").get();
-  assert.equal(clips.length, 3);
+  const clips = hy("main video[data-clip]").get();
+  assert.equal(clips.length, 6); // three in the movement story, the same three in the gallery
   for (const el of clips) {
     assert.match(hy(el).attr("src"), /^\/apps\/hyathlete\/move-[a-z-]+\.mp4$/);
     assert.equal(hy(el).attr("preload"), "none");
@@ -336,5 +345,30 @@ test("the home page counts the real number of apps and describes the studio by i
       $("#apps h2").text(),
     ].join(" ");
     assert.doesNotMatch(own, /\b(AI|KI|IA)\b|yapay|\d+ (products|ürün)/, lang);
+  }
+});
+
+test("app pages with a language switcher have every text translated", async () => {
+  const { pageStrings } = await import("../scripts/page-strings.mjs");
+  const source = fs.readFileSync("lib/apps.ts", "utf8");
+  const localized = [...source.matchAll(/slug: "([a-z]+)"[\s\S]*?email:/g)]
+    .filter((m) => /languages: \[/.test(m[0]))
+    .map((m) => [m[1], [...m[0].match(/languages: \[([^\]]+)\]/)[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1])]);
+  assert.ok(localized.length >= 1);
+  for (const [slug, langs] of localized) {
+    const strings = [
+      ...pageStrings(`out/${slug}.html`),
+      ...pageStrings(`out/${slug}/support.html`),
+    ];
+    const page = fs.readFileSync(`out/${slug}.html`, "utf8");
+    for (const lang of ["en", ...langs])
+      assert.match(page, new RegExp(`data-lang="${lang}"`), `${slug} ${lang} button`);
+    for (const lang of langs) {
+      const d = JSON.parse(
+        fs.readFileSync(`public/apps/${slug}/l10n/${lang}.json`, "utf8"),
+      );
+      const missing = strings.filter((s) => !(s in d));
+      assert.deepEqual(missing, [], `${slug} ${lang}`);
+    }
   }
 });

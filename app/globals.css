@@ -1267,15 +1267,31 @@ p {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 44px 46px rgba(0, 0, 0, 0.6));
   user-select: none;
+}
+/* The phone's shadow is its own soft shape under the picture. A filter on the
+   picture, or any rotation of it, makes the browser redraw the screenshot
+   through a resampled copy and the text on the screen goes soft; the picture
+   itself only ever moves by whole translations. */
+.phone3d::before {
+  content: "";
+  position: absolute;
+  inset: 16% 10% -4% 14%;
+  border-radius: 46% 46% 50% 50%;
+  background: rgba(0, 0, 0, 0.62);
+  filter: blur(38px);
+  transform: translateY(34px);
+  pointer-events: none;
+}
+.phone3d img {
+  position: relative;
 }
 @keyframes phone-float {
   from {
-    transform: translateY(-7px) rotate(0.6deg);
+    transform: translateY(-7px);
   }
   to {
-    transform: translateY(8px) rotate(-0.5deg);
+    transform: translateY(8px);
   }
 }
 .chip {
@@ -1682,8 +1698,21 @@ p {
   height: auto;
   user-select: none;
 }
+.frame-phone .frame-body {
+  position: relative;
+}
+.frame-phone .frame-body::before {
+  content: "";
+  position: absolute;
+  inset: 16% 12% -3% 14%;
+  border-radius: 46% 46% 50% 50%;
+  background: rgba(0, 0, 0, 0.58);
+  filter: blur(30px);
+  transform: translateY(26px);
+  pointer-events: none;
+}
 .frame-phone img {
-  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.55));
+  position: relative;
 }
 .frame-watch .frame-body {
   padding: 13px;
@@ -2446,9 +2475,7 @@ html:not(.scrub) .scroll-progress {
 }
 /* scroll-linked: --p is -1 below the viewport, 0 centred, 1 above it */
 .scrub .device[data-scrub] {
-  transform: perspective(1300px) translate3d(0, calc(var(--p, 0) * -60px), 0)
-    rotateX(calc(var(--p, 0) * 7deg)) rotateZ(calc(var(--p, 0) * -2.5deg));
-  will-change: transform;
+  transform: translate3d(0, calc(var(--p, 0) * -60px), 0);
 }
 .scrub .device[data-scrub] .device-halo {
   translate: 0 calc(var(--p, 0) * 90px);
@@ -2872,5 +2899,83 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .app-icon-fx {
     display: none;
+  }
+}
+
+/* intro film */
+.film {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, calc((100vh - 150px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #07080a;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+.film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.film-sound {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 11, 14, 0.72);
+  color: #fff;
+  font: 600 14px/1 inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.film-sound[hidden] {
+  display: none;
+}
+.film-sound[aria-pressed="false"] .when-on,
+.film-sound[aria-pressed="true"] .when-off {
+  display: none;
+}
+@media (max-width: 760px) {
+  .film {
+    border-radius: 14px;
+  }
+}
+
+/* language buttons on app pages */
+.app-languages button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.app-languages button:hover {
+  color: var(--ink);
+}
+.app-languages button[aria-pressed="true"] {
+  background: var(--a);
+  color: var(--on-accent);
+}
+.app-languages {
+  flex-wrap: nowrap;
+  flex: none;
+}
+@media (max-width: 560px) {
+  .site-header .bar:has(.app-languages) .main-nav {
+    display: none;
+  }
+  .app-languages button {
+    padding: 6px 7px;
   }
 }
