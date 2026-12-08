@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { themeVars, type App } from "@/lib/apps";
 import type { Language } from "@/lib/content";
-import Motif from "@/components/Motif";
+import AppIcon from "@/components/AppIcon";
 
 type Props = {
   app: App;
@@ -20,7 +20,10 @@ export default function AppCard({
   compact,
 }: Props) {
   return (
-    <li className={compact ? "app-slide compact" : "app-slide"}>
+    <li
+      className={compact ? "app-slide compact" : "app-slide"}
+      style={{ "--i": index } as CSSProperties}
+    >
       <a
         className="app-card"
         href={`/${app.slug}`}
@@ -35,7 +38,7 @@ export default function AppCard({
           </span>
         </span>
         <span className="card-art">
-          <Motif visual={app.visual} />
+          <AppIcon app={app} decorative />
         </span>
         <span className="card-body">
           <span className="card-cat">{app.category[lang]}</span>

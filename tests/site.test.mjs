@@ -151,11 +151,20 @@ test("app pages show real, local, sized screenshots and explain features", () =>
     const imgs = $("main img").get();
     for (const el of imgs) {
       const src = $(el).attr("src");
-      assert.ok(src.startsWith(`/apps/${app.slug}/`) && src.endsWith(".webp"));
+      // its own screenshots, plus the icons of the apps in "More from the studio"
+      assert.ok(
+        (src.startsWith(`/apps/${app.slug}/`) && src.endsWith(".webp")) ||
+          /^\/apps\/[a-z]+\/icon\.webp$/.test(src),
+        src,
+      );
       assert.ok(fs.existsSync("out" + src), src);
       assert.ok(Number($(el).attr("width")) > 0, src);
       assert.ok(Number($(el).attr("height")) > 0, src);
-      assert.ok($(el).attr("alt"), src);
+      // the animated copy of an icon is decoration: hidden, with an empty alt
+      if ($(el).hasClass("app-icon-fx")) {
+        assert.equal($(el).attr("alt"), "", src);
+        assert.equal($(el).attr("aria-hidden"), "true", src);
+      } else assert.ok($(el).attr("alt"), src);
     }
     // only the hero screenshot loads eagerly
     assert.ok(
@@ -169,7 +178,20 @@ test("app pages show real, local, sized screenshots and explain features", () =>
     assert.ok($("#features .feature h3").length >= 4, app.slug);
   }
   const hy = load(fs.readFileSync("out/hyathlete.html", "utf8"));
-  assert.ok(hy(".story").length >= 6);
+  assert.ok(hy(".story").length >= 8);
+  // the movement and recipe libraries each have a story and a feature
+  for (const name of ["Movement library", "Recipe library"]) {
+    assert.ok(hy(".story .eyebrow").text().includes(name), name);
+    assert.ok(hy("#features .feature h3").text().includes(name), name);
+  }
+  // movement clips are local, silent and never load before they are played
+  const clips = hy("main video").get();
+  assert.equal(clips.length, 3);
+  for (const el of clips) {
+    assert.match(hy(el).attr("src"), /^\/apps\/hyathlete\/move-[a-z-]+\.mp4$/);
+    assert.equal(hy(el).attr("preload"), "none");
+    assert.ok(hy(el).attr("muted") !== undefined);
+  }
   assert.ok(hy(".track.shots img").length >= 9);
   const an = load(fs.readFileSync("out/autonarrate.html", "utf8"));
   assert.ok(an(".pipeline li").length >= 5);
@@ -182,6 +204,31 @@ test("app pages show real, local, sized screenshots and explain features", () =>
           .includes(`/apps/${slug}/${f}`),
         `unused ${slug}/${f}`,
       );
+});
+test("every app is shown with its own icon, and the portfolio works without scripts", () => {
+  const home = load(fs.readFileSync("out/index.html", "utf8"));
+  const cards = home("#apps .track .app-card").get();
+  assert.equal(cards.length, apps.length);
+  for (const [i, app] of apps.entries()) {
+    assert.ok(fs.existsSync(`public/apps/${app.slug}/icon.webp`), app.slug);
+    const card = home(cards[i]);
+    // a plain link to the app page: the ring is added by script on top of it
+    assert.equal(card.attr("href"), `/${app.slug}`);
+    assert.equal(
+      card.find("img").attr("src"),
+      `/apps/${app.slug}/icon.webp`,
+      app.slug,
+    );
+    assert.equal(card.find("img").attr("loading"), "lazy");
+    const page = load(fs.readFileSync(`out/${app.slug}.html`, "utf8"));
+    assert.equal(
+      page(".app-hero .hero-icon img").attr("src"),
+      `/apps/${app.slug}/icon.webp`,
+    );
+  }
+  assert.ok(home("#apps [data-prev]").attr("aria-label"));
+  assert.ok(home("#apps [data-next]").attr("aria-label"));
+  assert.equal(home("#apps[data-ring]").length, 1);
 });
 test("QILTO store-facing pages and app-ads.txt survive the redesign", () => {
   const privacy = fs.readFileSync("public/qilto/privacy/index.html", "utf8");
@@ -244,4 +291,50 @@ test("translations preserve structure and product links; legal text stays at two
       .length,
     15 + apps.length * 2,
   );
+});
+test("phones are rendered 3D devices and moves play as loops", () => {
+  for (const app of apps) {
+    const $ = load(fs.readFileSync(`out/${app.slug}.html`, "utf8"));
+    // every phone on the page is a render, in the hero and in the stories
+    const hero = $(".app-hero .device img").attr("src") ?? "";
+    if (!$(".app-hero .device.web").length)
+      assert.match(hero, /\/device-[a-z0-9]+-hero\.webp$/, app.slug);
+    for (const el of $(".frame-phone img").get())
+      assert.match($(el).attr("src"), /\/device-[a-z0-9]+-[ab]\.webp$/);
+    for (const el of $("main img[src*='/device-']").get())
+      assert.ok(
+        fs.statSync("out" + $(el).attr("src")).size < 250 * 1024,
+        $(el).attr("src"),
+      );
+  }
+  const mp = load(fs.readFileSync("out/marpesia.html", "utf8"));
+  const loops = mp("main video[data-clip]").get();
+  assert.equal(loops.length, 7);
+  for (const el of loops) {
+    assert.ok(fs.existsSync("out" + mp(el).attr("src")));
+    assert.ok(mp(el).attr("muted") !== undefined);
+    assert.ok(mp(el).attr("loop") !== undefined);
+    assert.equal(mp(el).attr("preload"), "none");
+  }
+});
+test("the home page counts the real number of apps and describes the studio by its work", () => {
+  for (const [lang, file] of [
+    ["en", "index"],
+    ["tr", "tr"],
+    ["de", "de"],
+    ["fr", "fr"],
+    ["es", "es"],
+  ]) {
+    const $ = load(fs.readFileSync(`out/${file}.html`, "utf8"));
+    assert.equal($(".stats dd").first().text(), String(apps.length), lang);
+    assert.equal($("#studio .step").length, 4, lang);
+    const own = [
+      $("title").text(),
+      $('meta[name="description"]').attr("content"),
+      $(".hero").text(),
+      $("#studio").text(),
+      $("#apps h2").text(),
+    ].join(" ");
+    assert.doesNotMatch(own, /\b(AI|KI|IA)\b|yapay|\d+ (products|ürün)/, lang);
+  }
 });

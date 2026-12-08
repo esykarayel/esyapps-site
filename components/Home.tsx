@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { apps } from "@/lib/apps";
 import { messages, pathFor, type Language } from "@/lib/content";
 import AppCard from "@/components/AppCard";
@@ -86,7 +87,9 @@ export default function Home({ lang }: { lang: Language }) {
         id="apps"
         className="section apps"
         aria-labelledby="apps-title"
+        aria-roledescription="carousel"
         data-carousel
+        data-ring
       >
         <div className="shell section-head" data-reveal>
           <div>
@@ -95,6 +98,7 @@ export default function Home({ lang }: { lang: Language }) {
           </div>
           <div className="car-controls">
             <span className="car-hint">{m.apps.hint}</span>
+            <span className="car-count" data-ring-count aria-hidden="true" />
             <button
               type="button"
               className="car-btn"
@@ -129,16 +133,18 @@ export default function Home({ lang }: { lang: Language }) {
 
       <section className="stats-band" aria-label={m.apps.kicker}>
         <dl className="shell stats">
-          {m.stats.map(([value, label], i) => (
-            <div
-              key={label}
-              data-reveal
-              style={{ transitionDelay: `${i * 80}ms` }}
-            >
-              <dt>{label}</dt>
-              <dd data-count={value}>{value}</dd>
-            </div>
-          ))}
+          {[[String(apps.length), m.statProducts], ...m.stats].map(
+            ([value, label], i) => (
+              <div
+                key={label}
+                data-reveal="rise"
+                style={{ "--d": `${i * 110}ms` } as CSSProperties}
+              >
+                <dt>{label}</dt>
+                <dd data-count={value}>{value}</dd>
+              </div>
+            ),
+          )}
         </dl>
       </section>
 
@@ -151,15 +157,7 @@ export default function Home({ lang }: { lang: Language }) {
           <div className="studio-sticky" data-reveal>
             <p className="eyebrow">{m.process.kicker}</p>
             <h2 id="studio-title">{m.process.title}</h2>
-            <div className="ai-note glass" data-spot>
-              <span className="icon-tile">
-                <Icon name="spark" />
-              </span>
-              <div>
-                <h3>{m.technology.title}</h3>
-                <p>{m.technology.description}</p>
-              </div>
-            </div>
+            <p className="studio-intro">{m.process.intro}</p>
           </div>
           <ol className="steps">
             {m.process.steps.map(([title, text], i) => (
@@ -168,7 +166,7 @@ export default function Home({ lang }: { lang: Language }) {
                   0{i + 1}
                 </span>
                 <span className="icon-tile">
-                  <Icon name={["target", "grid", "globe"][i]} />
+                  <Icon name={["target", "grid", "check", "globe"][i]} />
                 </span>
                 <h3>{title}</h3>
                 <p>{text}</p>

@@ -2,14 +2,42 @@
 // explains them. Screenshots are captured from the apps themselves (store
 // builds or their web builds); nothing in them is drawn for this site.
 
+import renders from "./device-renders.json";
+
+export type Pose = "hero" | "a" | "b";
+const sizes = renders as unknown as Record<
+  string,
+  Partial<Record<Pose, [number, number]>>
+>;
+/** A 3D render of a phone made by scripts/device-renders.mjs: file and size. */
+export function deviceRender(key: string, pose: Pose) {
+  const size = sizes[key]?.[pose];
+  if (!size)
+    throw new Error(
+      `No "${pose}" render of ${key}: add it to scripts/device-renders.mjs and run it`,
+    );
+  const [slug, name] = key.split("/");
+  return {
+    src: `/apps/${slug}/device-${name}-${pose}.webp`,
+    w: size[0],
+    h: size[1],
+  };
+}
+export const hasDeviceRender = (key: string, pose: Pose) =>
+  Boolean(sizes[key]?.[pose]);
+
 export type Shot = {
   src: string;
   w: number;
   h: number;
   alt: string;
-  /** phone bezel (default), watch bezel, or a plain rounded card */
+  /** a rendered 3D phone (default), a watch bezel, or a plain rounded card */
   frame?: "phone" | "watch" | "card";
+  /** phones: "<slug>/<name>", the key of the renders of this screen in every pose */
+  device?: string;
   caption?: string;
+  /** a short muted loop of the same picture, played while it is on screen */
+  clip?: string;
 };
 export type Story = {
   kicker: string;
@@ -18,6 +46,9 @@ export type Story = {
   bullets?: string[];
   note?: string;
   shots: Shot[];
+  /** Facts set large beside the copy, for a feature with no screenshot yet. */
+  figures?: [string, string][];
+  tags?: string[];
 };
 export type Detail = {
   /** Screenshot shown in the hero phone. Apps without one keep the concept mockup. */
@@ -44,20 +75,37 @@ const s = (
   extra: Partial<Shot> = {},
 ): Shot => ({ src: `/apps/${slug}/${name}.webp`, w, h, alt, ...extra });
 
-const hy = (name: string, alt: string, caption?: string) =>
-  s("hyathlete", name, 660, 1434, alt, { caption });
+/** A screenshot shown on a rendered phone (see scripts/device-renders.mjs). */
+const phone =
+  (slug: string) =>
+  (name: string, alt: string, caption?: string): Shot => ({
+    ...deviceRender(`${slug}/${name}`, "a"),
+    alt,
+    caption,
+    device: `${slug}/${name}`,
+  });
+const hy = phone("hyathlete");
 const hyWatch = (name: string, alt: string, caption?: string) =>
   s("hyathlete", name, 410, 502, alt, { frame: "watch", caption });
-const yu = (name: string, alt: string, caption?: string) =>
-  s("yumika", name, 400, 867, alt, { caption });
-const wk = (name: string, h: number, alt: string, caption?: string) =>
-  s("winkway", name, 780, h, alt, { caption });
-const qi = (name: string, alt: string, caption?: string) =>
-  s("qilto", name, 780, 1300, alt, { caption });
-const sg = (name: string, alt: string, caption?: string) =>
-  s("signalseed", name, 780, 1760, alt, { caption });
+const yu = phone("yumika");
+const wk = phone("winkway");
+const qi = phone("qilto");
+const sg = phone("signalseed");
+/** The start frame of a move in Marpesia's library, with the app's own loop over it. */
 const mv = (name: string, alt: string) =>
-  s("marpesia", name, 720, 720, alt, { frame: "card", caption: alt });
+  s("marpesia", name, 720, 720, alt, {
+    frame: "card",
+    caption: alt,
+    clip: `/apps/marpesia/${name}.mp4`,
+  });
+
+/** A frame of the app's own movement video, with the clip that plays over it. */
+const hyMove = (name: string, alt: string, caption: string) =>
+  s("hyathlete", name, 540, 960, alt, {
+    frame: "card",
+    caption,
+    clip: `/apps/hyathlete/${name}.mp4`,
+  });
 
 const hyShots = {
   today: hy(
@@ -151,51 +199,45 @@ const yuShots = {
 const wkShots = {
   home: wk(
     "home",
-    1280,
     "Winkway home screen: Bring your light home, with Levels, Leaderboard and My lights",
     "Home",
   ),
   swap: wk(
     "swap",
-    1462,
     "Level 21, Little Universe: a swap chosen between two lights' upcoming arrows",
     "Choose a swap",
   ),
   mid: wk(
     "mid",
-    1462,
     "Level 21 on turn 5 of 7, with two lights already in their homes",
     "Mid-level",
   ),
   l39: wk(
     "l39",
-    1392,
     "Level 39 with two lights, walls and a four-turn route",
     "Level 39",
   ),
   win: wk(
     "win",
-    1280,
     "Level complete: The lights are home, three stars and the next level",
     "Level complete",
   ),
   levels: wk(
     "levels",
-    1280,
     "Planet trail: ten planets from Moon Shore to Dawn",
     "Planet trail",
   ),
 };
 
 const qiShots = {
-  menu: qi(
-    "menu",
-    "QILTO level 37 ready to start: ring, target, two obstacles and an 18 second clock",
-    "Ready",
+  ready: qi(
+    "ready",
+    "QILTO level 1: the first point is pinned and a Tap now! prompt marks the moment for the second tap",
+    "Tap now",
   ),
   aim: qi(
-    "aim",
-    "QILTO in play: the first point is pinned and the line follows the moving dot",
+    "hero",
+    "QILTO level 13 in play: the line runs from the pinned point through the target, with one of two hits made",
     "Cast the line",
   ),
   won: qi(
@@ -203,35 +245,42 @@ const qiShots = {
     "Level complete with three stars, time and points",
     "Level complete",
   ),
-  map: qi(
-    "map",
-    "Choose a level: any unlocked level can be replayed",
-    "Level map",
+  stars: qi(
+    "stars",
+    "Stars: the total score, stars to spend and the Solid, Dashed and Dotted line styles",
+    "Line styles",
   ),
 };
 
 const sgShots = {
   start: sg(
-    "start",
-    "Signal Seed level 1: a light source, two flowers numbered 2 and 4, and one seed to place",
+    "guided",
+    "Signal Seed level 1: a light source, two flowers numbered 2 and 4, and the first tile to tap",
     "Level 1",
   ),
   route: sg(
     "route",
-    "A direction seed placed so the light turns down toward the second flower",
-    "Route ready",
+    "Level 24 with three of four seeds placed and the route nearly ready",
+    "Plant the route",
   ),
   bloom: sg("bloom", "Both flowers bloomed on their beats", "Bloomed in time"),
-  level2: sg(
-    "level2",
-    "Level 2 with two seeds, walls and flowers on beats 4 and 7",
-    "Level 2",
-  ),
   garden: sg(
     "garden",
     "Timing Garden: an advanced puzzle with three gates that hold the light",
     "Timing Garden",
   ),
+};
+
+const game = (slug: string, shots: [string, string, string][]): Detail => {
+  const all = shots.map(([name, alt, caption]) =>
+    phone(slug)(name, alt, caption),
+  );
+  return {
+    hero: all[0],
+    credit: "Captured from the game itself.",
+    stories: [],
+    gallery: all,
+  };
 };
 
 export const details: Record<string, Detail> = {
@@ -269,6 +318,66 @@ export const details: Record<string, Detail> = {
         ],
         note: "The coach is an AI and can make mistakes. Training guidance, not medical advice.",
         shots: [hyShots.coach],
+      },
+      {
+        kicker: "Movement library",
+        title: "Every movement, shown properly.",
+        text: "One library of 114 movements, from sled push and wall balls to lifts, drills and stretches. Tap “How to do it” in a plan step, the strength log, a workout or a guided session and the same movement opens: its video, the form cue, the muscles it works and the mistakes to avoid.",
+        bullets: [
+          "A looping video for each movement, with the working muscles lit",
+          "A voice guide in five languages, played when you tap it",
+          "Muscles worked, front and back, primary and secondary",
+          "Common mistakes, each with what to do instead",
+        ],
+        note: "These are the app's own movement videos. Videos and voice guides are being added movement by movement; until one is there the app shows a figure instead.",
+        shots: [
+          hyMove(
+            "move-sled-push",
+            "Movement video: sled push, with glutes, quads and calves lit",
+            "Sled push",
+          ),
+          hyMove(
+            "move-wall-ball",
+            "Movement video: wall ball, with quads, glutes and shoulders lit",
+            "Wall ball",
+          ),
+          hyMove(
+            "move-row-erg",
+            "Movement video: rowing machine, with legs, glutes and shoulders lit",
+            "Row",
+          ),
+        ],
+      },
+      {
+        kicker: "Recipe library",
+        title: "A week of meals from our own recipes.",
+        text: "The meal plan draws on a library of 331 recipes from eleven regions of the world, each with ingredients, steps and nutrition values. Answer a few questions and it plans one or two weeks to your daily target, different on training days, rest days and in race week.",
+        bullets: [
+          "Choose meals, diet, cuisines and foods you don't eat; nine common allergens are never suggested once you mark them",
+          "Swap any meal for another recipe that keeps the day on target",
+          "Skip a meal, write your own or add one, and log it with “Eaten”",
+          "A shopping list by aisle that you can share as text",
+        ],
+        note: "Nutrition data: USDA FoodData Central. Recipe pictures in the app show the suggested table and are made with AI. Free includes one meal plan; paid plans include more every month.",
+        shots: [],
+        figures: [
+          ["331", "recipes"],
+          ["11", "regions"],
+          ["5", "languages"],
+        ],
+        tags: [
+          "Turkish",
+          "Mediterranean",
+          "Middle East and North Africa",
+          "Europe",
+          "East Asia",
+          "India and South Asia",
+          "Southeast Asia",
+          "Latin America",
+          "North America",
+          "Africa",
+          "International",
+        ],
       },
       {
         kicker: "Watch",
@@ -505,7 +614,7 @@ export const details: Record<string, Detail> = {
 
   qilto: {
     hero: qiShots.aim,
-    credit: "Captured from the game itself, playing level 37.",
+    credit: "Captured from the game itself.",
     stories: [
       {
         kicker: "How it plays",
@@ -516,7 +625,7 @@ export const details: Record<string, Detail> = {
           "Not happy with your first point? Change it, up to three times",
           "From level 2 on there is a clock, and seconds left become points",
         ],
-        shots: [qiShots.aim, qiShots.menu],
+        shots: [qiShots.aim, qiShots.ready],
       },
       {
         kicker: "500 levels",
@@ -527,9 +636,10 @@ export const details: Record<string, Detail> = {
           "Replay any unlocked level from the level map",
           "Spend stars on line styles: Solid, Dashed, Dotted. No real-money purchases",
         ],
-        shots: [qiShots.won, qiShots.map],
+        shots: [qiShots.won, qiShots.stars],
       },
     ],
+    gallery: [qiShots.ready, qiShots.aim, qiShots.won, qiShots.stars],
   },
 
   signalseed: {
@@ -555,7 +665,7 @@ export const details: Record<string, Detail> = {
           "Your best level is kept on the device and the game resumes there",
           "Share a numbered puzzle with a friend",
         ],
-        shots: [sgShots.bloom, sgShots.level2],
+        shots: [sgShots.bloom],
       },
       {
         kicker: "Timing Garden",
@@ -565,18 +675,70 @@ export const details: Record<string, Detail> = {
         shots: [sgShots.garden],
       },
     ],
-    gallery: [
-      sgShots.start,
-      sgShots.route,
-      sgShots.bloom,
-      sgShots.level2,
-      sgShots.garden,
-    ],
+    gallery: [sgShots.start, sgShots.route, sgShots.bloom, sgShots.garden],
   },
+
+  foldbloom: game("foldbloom", [
+    [
+      "fold",
+      "Fold Bloom pattern 18 of 30: petals on the paper, the sample pattern and four fold directions, two folds left",
+      "Fold",
+    ],
+    ["first", "Pattern 1 of 30 before the first fold", "Pattern 1"],
+    ["bloom", "The paper matches the sample: In bloom!", "In bloom"],
+    [
+      "workshop",
+      "Crease workshop: choose one of three creases, then the fold direction",
+      "Crease workshop",
+    ],
+  ]),
+
+  hushloop: game("hushloop", [
+    [
+      "play",
+      "Hush Loop round 42 of 120: tapping the remembered beats, shifted one slot to the right",
+      "Your turn",
+    ],
+    ["lesson", "Round 1: a one-beat practice loop", "One-beat practice"],
+    ["listen", "Watch: one slot of the loop lights up", "Watch"],
+    [
+      "result",
+      "Loop report: four of four beats hit, no extra taps and the points earned",
+      "Loop report",
+    ],
+  ]),
+
+  inkrelay: game("inkrelay", [
+    [
+      "trail",
+      "Ink Relay letter 34 of 120: an ink trail across the desk with a stamp, a coral gate and the envelope",
+      "Ink trail",
+    ],
+    ["lesson", "Practice desk: an ink well changes the nib colour", "Practice"],
+    [
+      "sealed",
+      "Letter delivered: three of three stamps collected and the points earned",
+      "Delivered",
+    ],
+  ]),
+
+  nestledger: game("nestledger", [
+    [
+      "weigh",
+      "Nest Ledger level 31: the first branch is balanced at 11 g and the second is waiting for its birds",
+      "Weigh",
+    ],
+    [
+      "guided",
+      "Level 1: two branches, four birds and a hint to tap the outlined bird",
+      "Level 1",
+    ],
+    ["balanced", "Both branches balanced on 11 g: Flock home!", "Flock home"],
+  ]),
 
   marpesia: {
     credit:
-      "Illustrations from Marpesia's own move library. App screenshots will follow at launch.",
+      "Loops from Marpesia's own move library, as they play in the app. App screenshots will follow at launch.",
     stories: [
       {
         kicker: "Movement",

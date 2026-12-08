@@ -40,6 +40,8 @@ http
       ".css": "text/css",
       ".png": "image/png",
       ".svg": "image/svg+xml",
+      ".webp": "image/webp",
+      ".mp4": "video/mp4",
       ".woff2": "font/woff2",
       ".xml": "application/xml",
       ".txt": "text/plain",
