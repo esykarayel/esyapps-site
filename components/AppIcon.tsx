@@ -18,7 +18,7 @@ const FX: Record<string, Fx> = {
   hyathlete: { kind: "flash", at: [52, 52, 15, 25] },
   marpesia: { kind: "flame", at: [50, 23, 6, 8] },
   autonarrate: { kind: "pulse", at: [53, 57, 11, 13] },
-  hilalia: { kind: "twinkle", at: [65, 42, 8, 8] },
+  hilalia: { kind: "twinkle", at: [62.5, 37, 7, 7] },
   annura: { kind: "pulse", at: [50, 51, 12, 12] },
   foldbloom: { kind: "pulse", at: [50, 51, 12, 12] },
   hushloop: { kind: "pulse", at: [50, 51, 6, 22] },

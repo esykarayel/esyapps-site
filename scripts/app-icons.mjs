@@ -1,8 +1,9 @@
 // One-off: writes public/apps/<slug>/icon.webp from each app's own icon.
 // The sources live in the app repositories, not in this one, so this is run
 // by hand when an icon changes: node scripts/app-icons.mjs <path to repos>
-// Annura and Hilalia have no icon yet; theirs are placeholders drawn for this
-// site (docs/brand/placeholder-icons) until the apps ship a real one.
+// Hilalia's icon was chosen by Elif on 2026-12-08 (docs/brand/icons); the app
+// repo does not carry it yet. Annura has no icon yet; its placeholder is drawn
+// for this site (docs/brand/placeholder-icons) until one is chosen.
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -24,7 +25,7 @@ const sources = {
   inkrelay: arcade("10-ink-relay"),
   nestledger: arcade("05-nest-ledger"),
 };
-const placeholders = ["annura", "hilalia"];
+const placeholders = ["annura"];
 // Icons with transparent rounded corners are flattened onto their own
 // background so the site can round every icon the same way in CSS.
 const flatten = {};
@@ -55,6 +56,7 @@ const write = async (slug, input) => {
 };
 for (const [slug, rel] of Object.entries(sources))
   await write(slug, path.join(repos, rel));
+await write("hilalia", "docs/brand/icons/hilalia.png");
 for (const slug of placeholders)
   await write(
     slug,
