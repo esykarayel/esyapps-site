@@ -2,8 +2,7 @@
 // The sources live in the app repositories, not in this one, so this is run
 // by hand when an icon changes: node scripts/app-icons.mjs <path to repos>
 // Hilalia's icon was chosen by Elif on 2026-12-08 (docs/brand/icons); the app
-// repo does not carry it yet. Annura has no icon yet; its placeholder is drawn
-// for this site (docs/brand/placeholder-icons) until one is chosen.
+// repo does not carry it yet. The same goes for Annura.
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -24,7 +23,6 @@ const sources = {
   inkrelay: arcade("10-ink-relay"),
   nestledger: arcade("05-nest-ledger"),
 };
-const placeholders = ["annura"];
 // Icons with transparent rounded corners are flattened onto their own
 // background so the site can round every icon the same way in CSS.
 const flatten = {};
@@ -59,8 +57,5 @@ await write("hilalia", "docs/brand/icons/hilalia.png");
 // Fold Bloom: new icon chosen by Elif on 2026-12-08; the game build still
 // carries the old one until App Manager ships it.
 await write("foldbloom", "docs/brand/icons/foldbloom.png");
-for (const slug of placeholders)
-  await write(
-    slug,
-    fs.readFileSync(`docs/brand/placeholder-icons/${slug}.svg`),
-  );
+// Annura: the year ring, option B, chosen by Elif on 2026-12-08.
+await write("annura", "docs/brand/icons/annura.png");

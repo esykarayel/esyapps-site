@@ -19,7 +19,7 @@ const FX: Record<string, Fx> = {
   marpesia: { kind: "flame", at: [50, 23, 6, 8] },
   autonarrate: { kind: "pulse", at: [53, 57, 11, 13] },
   hilalia: { kind: "twinkle", at: [62.5, 37, 7, 7] },
-  annura: { kind: "pulse", at: [50, 51, 12, 12] },
+  annura: { kind: "pulse", at: [55, 46, 9, 11] },
   foldbloom: { kind: "pulse", at: [50, 50, 14, 14] },
   hushloop: { kind: "pulse", at: [50, 51, 6, 22] },
   inkrelay: { kind: "twinkle", at: [29, 60, 8, 8] },
