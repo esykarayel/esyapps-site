@@ -4,8 +4,8 @@
 // only runs when scripts do, and adds `ring-on` to the section.
 
 const TAU = Math.PI * 2;
-/** how far a card turns away from the viewer at the side of the ring */
-const TURN = 46;
+/** gap between neighbouring cards on the ring, as a share of a card width */
+const GAP = 0.14;
 /** seconds for the ring to drift from one card to the next on its own */
 const DRIFT = 6;
 
@@ -27,8 +27,7 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
 
   let pos = 0; // the (fractional) card index now at the front
   let goal = 0;
-  let rx = 600;
-  let rz = 560;
+  let r = 600;
   let phone = false;
   let front = -1;
   let raf = 0;
@@ -47,10 +46,9 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
     const W = track.clientWidth;
     const w = slides[0].offsetWidth || 300;
     phone = W < 720;
-    rx = phone
-      ? Math.max(W * 0.9, w * 1.15)
-      : Math.min(Math.max(W * 0.5, w * 1.5), w * 2.3);
-    rz = rx * (phone ? 0.8 : 0.9);
+    // a true circle: every card sits on it at the same radius, tangent to it,
+    // with the same gap to its neighbours all the way round
+    r = (w * (1 + GAP)) / (2 * Math.sin(step / 2));
   };
 
   const render = () => {
@@ -62,7 +60,9 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
       const cos = Math.cos(a);
       const sin = Math.sin(a);
       const el = slides[i];
-      el.style.transform = `translate3d(${(sin * rx).toFixed(1)}px,0,${((cos - 1) * rz).toFixed(1)}px) rotateY(${(sin * TURN).toFixed(2)}deg)`;
+      // the ring turns as one body: the card faces straight out from the
+      // centre, so the back half shows the cards' backs, as on a real ring
+      el.style.transform = `translate3d(0,0,${(-r).toFixed(1)}px) rotateY(${((a * 180) / Math.PI).toFixed(3)}deg) translate3d(0,0,${r.toFixed(1)}px)`;
       el.style.zIndex = String(Math.round(cos * 100) + 100);
       // cards dim as they recede; on phones the far ones leave the stage
       el.style.setProperty("--dim", ((1 - cos) * 0.4).toFixed(3));
@@ -188,7 +188,7 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
   let lastT = 0;
   let speed = 0; // cards per second
   let pointerId = -1;
-  const perCard = () => Math.max(120, rx * Math.sin(step));
+  const perCard = () => Math.max(120, r * Math.sin(step));
   const onDown = (e: PointerEvent) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     down = true;

@@ -22,7 +22,7 @@ export default function AppCard({
   return (
     <li
       className={compact ? "app-slide compact" : "app-slide"}
-      style={{ "--i": index } as CSSProperties}
+      style={{ "--i": index, "--back": app.theme[2] } as CSSProperties}
     >
       <a
         className="app-card"
