@@ -307,9 +307,9 @@ export const apps: App[] = [
       ["12", "hobby types"],
       ["5", "brain games"],
     ],
+    languages: ["tr", "de", "fr", "es"],
     email: "yumika@esyapps.com",
     appStore: "https://apps.apple.com/app/id6831029996",
-    web: "https://yumika.esyapps.com",
     privacy: "https://yumika.esyapps.com/privacy",
   },
   {
