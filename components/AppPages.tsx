@@ -197,10 +197,21 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
   throw new Error(`${app.slug}: no hero render (scripts/device-renders.mjs)`);
 }
 
-function StoryRow({ story, flip }: { story: Story; flip: boolean }) {
+function StoryRow({
+  story,
+  flip,
+  index,
+}: {
+  story: Story;
+  flip: boolean;
+  index: number;
+}) {
   const kind = story.shots[0]?.frame ?? (story.shots.length ? "phone" : "art");
   return (
-    <article className={`story${flip ? " flip" : ""}`}>
+    <article
+      className={`story${flip ? " flip" : ""}`}
+      style={{ "--i": index } as CSSProperties}
+    >
       <div
         className={`story-media media-${kind} n${Math.min(story.shots.length, 4)}`}
         data-reveal={flip ? "right" : "left"}
@@ -370,11 +381,15 @@ export function AppPage({ app }: { app: App }) {
             </div>
             <div
               className="stories"
-              data-tour
               style={{ "--n": stories.length } as CSSProperties}
             >
               {stories.map((story, i) => (
-                <StoryRow key={story.title} story={story} flip={i % 2 === 1} />
+                <StoryRow
+                  key={story.title}
+                  story={story}
+                  flip={i % 2 === 1}
+                  index={i}
+                />
               ))}
             </div>
             {detail?.credit ? <p className="credit">{detail.credit}</p> : null}

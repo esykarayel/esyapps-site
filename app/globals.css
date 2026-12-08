@@ -2165,7 +2165,6 @@ p {
     0 26px 44px -18px rgba(0, 0, 0, 0.9),
     0 10px 30px -12px color-mix(in srgb, var(--a) 55%, transparent),
     0 0 0 1px rgba(255, 255, 255, 0.16);
-  animation: icon-float 8s ease-in-out calc(var(--i, 0) * -1.3s) infinite;
 }
 .app-icon-tile img {
   display: block;
@@ -2701,5 +2700,177 @@ main {
   }
   .js [data-reveal].in {
     transform: none;
+  }
+}
+
+/* ───────── feature deck ───────── */
+/* The app's features as a deck of wide cards: each one sticks under the
+   header as you scroll and the next slides up over it, so the page reads
+   like cards being dealt. Each card is tinted from the app's own colours. */
+.stories {
+  gap: 22px;
+}
+.story {
+  position: relative;
+  padding: clamp(22px, 4vw, 56px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--a) 34%, transparent);
+  border-radius: clamp(24px, 3vw, 40px);
+  background:
+    radial-gradient(
+      90% 120% at 0% 0%,
+      color-mix(in srgb, var(--a) 30%, transparent),
+      transparent 62%
+    ),
+    color-mix(in srgb, var(--a) 13%, var(--surface));
+  box-shadow: 0 -26px 60px -30px rgb(0 0 0 / 0.75);
+}
+.story:nth-child(3n + 2) {
+  border-color: color-mix(in srgb, var(--a2) 34%, transparent);
+  background:
+    radial-gradient(
+      90% 120% at 100% 0%,
+      color-mix(in srgb, var(--a2) 26%, transparent),
+      transparent 62%
+    ),
+    color-mix(in srgb, var(--a2) 9%, var(--bg));
+}
+.story:nth-child(3n) {
+  background:
+    radial-gradient(
+      90% 120% at 50% 100%,
+      color-mix(in srgb, var(--a) 22%, transparent),
+      transparent 64%
+    ),
+    var(--surface);
+}
+@media (min-width: 981px) and (min-height: 700px) {
+  .story {
+    position: sticky;
+    top: min(
+      calc(var(--header) + 18px + var(--i, 0) * 12px),
+      var(--fit, 100vh)
+    );
+    min-height: min(620px, calc(100vh - var(--header) - 150px));
+  }
+  /* media never grows past the card, so the whole card fits the window */
+  .story .story-media .frame img,
+  .story .story-media .frame video {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - var(--header) - 190px - var(--i, 0) * 12px);
+    margin-inline: auto;
+  }
+}
+
+/* ───────── motion inside the logo ───────── */
+.app-icon-tile .app-icon-fx {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--fx-rx) var(--fx-ry) at var(--fx-x) var(--fx-y),
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse var(--fx-rx) var(--fx-ry) at var(--fx-x) var(--fx-y),
+    #000 55%,
+    transparent 100%
+  );
+  transform-origin: var(--fx-x) var(--fx-y);
+  pointer-events: none;
+  animation-delay: calc(var(--i, 0) * -0.7s);
+}
+/* the bolt strikes: two quick flashes, then dark again */
+.fx-flash {
+  opacity: 0;
+  animation: fx-flash 3.6s linear infinite;
+}
+@keyframes fx-flash {
+  0%,
+  70% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+  72% {
+    opacity: 1;
+    filter: brightness(2.6) saturate(1.5);
+  }
+  75% {
+    opacity: 0.25;
+    filter: brightness(1.3);
+  }
+  78% {
+    opacity: 1;
+    filter: brightness(3.2) saturate(1.6);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+}
+/* the flame burns: it leans, stretches and brightens from its base */
+.app-icon-tile .fx-flame {
+  transform-origin: var(--fx-x) var(--fx-base);
+  animation: fx-flame 1.7s ease-in-out infinite;
+}
+@keyframes fx-flame {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+    filter: brightness(1.15) saturate(1.3);
+  }
+  18% {
+    transform: scale(1.12, 1.5) skewX(-7deg);
+    filter: brightness(1.7) saturate(1.6);
+  }
+  37% {
+    transform: scale(0.95, 1.2) skewX(5deg);
+    filter: brightness(1.3) saturate(1.4);
+  }
+  58% {
+    transform: scale(1.16, 1.65) skewX(8deg);
+    filter: brightness(1.85) saturate(1.7);
+  }
+  79% {
+    transform: scale(1.02, 1.3) skewX(-4deg);
+    filter: brightness(1.4) saturate(1.4);
+  }
+}
+.fx-twinkle {
+  animation: fx-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes fx-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.28) rotate(14deg);
+    filter: brightness(1.9);
+  }
+}
+.fx-pulse {
+  animation: fx-pulse 2.6s ease-in-out infinite;
+}
+@keyframes fx-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.08);
+    filter: brightness(1.75);
+  }
+}
+.ring-on .app-slide:not(.near) .app-icon-fx {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-icon-fx {
+    display: none;
   }
 }

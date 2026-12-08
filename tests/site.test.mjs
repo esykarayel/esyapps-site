@@ -160,7 +160,11 @@ test("app pages show real, local, sized screenshots and explain features", () =>
       assert.ok(fs.existsSync("out" + src), src);
       assert.ok(Number($(el).attr("width")) > 0, src);
       assert.ok(Number($(el).attr("height")) > 0, src);
-      assert.ok($(el).attr("alt"), src);
+      // the animated copy of an icon is decoration: hidden, with an empty alt
+      if ($(el).hasClass("app-icon-fx")) {
+        assert.equal($(el).attr("alt"), "", src);
+        assert.equal($(el).attr("aria-hidden"), "true", src);
+      } else assert.ok($(el).attr("alt"), src);
     }
     // only the hero screenshot loads eagerly
     assert.ok(

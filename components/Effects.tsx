@@ -171,6 +171,27 @@ export default function Effects() {
       });
     }
 
+    // Feature deck: a card taller than the window sticks a little higher, so
+    // its bottom edge is always reachable before the next card covers it.
+    const deck = [...document.querySelectorAll<HTMLElement>(".stories .story")];
+    if (deck.length) {
+      const fit = () => {
+        for (const card of deck) {
+          const spare = innerHeight - card.offsetHeight - 16;
+          card.style.setProperty("--fit", `${Math.round(spare)}px`);
+        }
+      };
+      fit();
+      const ro = new ResizeObserver(fit);
+      for (const card of deck) ro.observe(card);
+      addEventListener("resize", fit);
+      undo.push(() => {
+        ro.disconnect();
+        removeEventListener("resize", fit);
+        for (const card of deck) card.style.removeProperty("--fit");
+      });
+    }
+
     // Short looping clips play only while they are on screen
     const clips = [
       ...document.querySelectorAll<HTMLVideoElement>("video[data-clip]"),
