@@ -286,6 +286,25 @@ const game = (slug: string, shots: [string, string, string][]): Detail => {
   };
 };
 
+/** The movement clips, shown in the movement story and in the gallery. */
+const hyMoves = [
+  hyMove(
+    "move-sled-push",
+    "Movement video: sled push, with glutes, quads and calves lit",
+    "Sled push",
+  ),
+  hyMove(
+    "move-wall-ball",
+    "Movement video: wall ball, with quads, glutes and shoulders lit",
+    "Wall ball",
+  ),
+  hyMove(
+    "move-row-erg",
+    "Movement video: rowing machine, with legs, glutes and shoulders lit",
+    "Row",
+  ),
+];
+
 export const details: Record<string, Detail> = {
   hyathlete: {
     hero: hyShots.today,
@@ -333,23 +352,7 @@ export const details: Record<string, Detail> = {
           "Common mistakes, each with what to do instead",
         ],
         note: "These are the app's own movement videos. Videos and voice guides are being added movement by movement; until one is there the app shows a figure instead.",
-        shots: [
-          hyMove(
-            "move-sled-push",
-            "Movement video: sled push, with glutes, quads and calves lit",
-            "Sled push",
-          ),
-          hyMove(
-            "move-wall-ball",
-            "Movement video: wall ball, with quads, glutes and shoulders lit",
-            "Wall ball",
-          ),
-          hyMove(
-            "move-row-erg",
-            "Movement video: rowing machine, with legs, glutes and shoulders lit",
-            "Row",
-          ),
-        ],
+        shots: hyMoves,
       },
       {
         kicker: "Recipe library",
@@ -426,6 +429,7 @@ export const details: Record<string, Detail> = {
       hyShots.week,
       hyShots.calendar,
       hyShots.coach,
+      ...hyMoves,
       hyShots.run,
       hyShots.share,
       hyShots.nutrition,
