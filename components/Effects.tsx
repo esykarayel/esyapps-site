@@ -192,6 +192,47 @@ export default function Effects() {
       });
     }
 
+    // The intro film plays muted while it is on screen; the button turns its sound on
+    for (const film of document.querySelectorAll<HTMLVideoElement>(
+      "video[data-film]",
+    )) {
+      const btn = film.parentElement?.querySelector<HTMLButtonElement>(
+        "[data-film-sound]",
+      );
+      if (reduce) {
+        film.controls = true;
+        film.loop = false;
+        continue;
+      }
+      let used = false;
+      const toggle = () => {
+        film.muted = !film.muted;
+        if (!film.muted) {
+          film.volume = 0.85;
+          if (!used) film.currentTime = 0;
+          used = true;
+          film.play().catch(() => {});
+        }
+        btn?.setAttribute("aria-pressed", String(!film.muted));
+      };
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener("click", toggle);
+      }
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) film.play().catch(() => {});
+          else film.pause();
+        },
+        { threshold: 0.3 },
+      );
+      io.observe(film);
+      undo.push(() => {
+        io.disconnect();
+        btn?.removeEventListener("click", toggle);
+      });
+    }
+
     // Short looping clips play only while they are on screen
     const clips = [
       ...document.querySelectorAll<HTMLVideoElement>("video[data-clip]"),

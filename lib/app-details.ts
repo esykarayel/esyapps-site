@@ -57,6 +57,8 @@ export type Detail = {
   /** Screenshot shown in the hero phone. Apps without one keep the concept mockup. */
   hero?: Shot;
   banner?: Shot;
+  /** The app's intro film, one cut per language, shown in place of the banner still. */
+  film?: { dir: string; label: string };
   /** Where the screenshots come from, shown under the tour. */
   credit?: string;
   stories: Story[];
@@ -308,14 +310,7 @@ const hyMoves = [
 export const details: Record<string, Detail> = {
   hyathlete: {
     hero: hyShots.today,
-    banner: s(
-      "hyathlete",
-      "film",
-      1280,
-      720,
-      "HyAthlete: Start a session screen with today's planned session and the free session types",
-      { frame: "card" },
-    ),
+    film: { dir: "/apps/hyathlete/film", label: "HyAthlete intro film" },
     credit: "Screens from the app, with example data.",
     stories: [
       {

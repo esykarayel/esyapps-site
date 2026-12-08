@@ -358,7 +358,41 @@ export function AppPage({ app }: { app: App }) {
         ))}
       </div>
 
-      {detail?.banner ? (
+      {detail?.film ? (
+        <section className="section banner" aria-label={detail.film.label}>
+          <div className="shell">
+            <div className="film" data-reveal="zoom">
+              <video
+                data-film
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster={`${detail.film.dir}/poster-en.jpg`}
+                width={1920}
+                height={1080}
+              >
+                <source
+                  src={`${detail.film.dir}/hero-en-m.mp4`}
+                  type="video/mp4"
+                  media="(max-width: 760px)"
+                />
+                <source src={`${detail.film.dir}/hero-en.mp4`} type="video/mp4" />
+              </video>
+              <button
+                type="button"
+                className="film-sound"
+                data-film-sound
+                aria-pressed="false"
+                hidden
+              >
+                <span className="when-off">Sound on</span>
+                <span className="when-on">Sound off</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      ) : detail?.banner ? (
         <section className="section banner" aria-label={`${app.name} overview`}>
           <div className="shell">
             <div className="banner-card" data-reveal="zoom" data-scrub>

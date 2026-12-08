@@ -2901,3 +2901,49 @@ main {
     display: none;
   }
 }
+
+/* intro film */
+.film {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, calc((100vh - 150px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #07080a;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+.film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.film-sound {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 11, 14, 0.72);
+  color: #fff;
+  font: 600 14px/1 inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.film-sound[hidden] {
+  display: none;
+}
+.film-sound[aria-pressed="false"] .when-on,
+.film-sound[aria-pressed="true"] .when-off {
+  display: none;
+}
+@media (max-width: 760px) {
+  .film {
+    border-radius: 14px;
+  }
+}
