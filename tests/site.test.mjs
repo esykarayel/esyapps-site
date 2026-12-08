@@ -195,7 +195,7 @@ test("app pages show real, local, sized screenshots and explain features", () =>
   }
   // movement clips are local, silent and never load before they are played
   const clips = hy("main video").get();
-  assert.equal(clips.length, 3);
+  assert.equal(clips.length, 6); // three in the movement story, the same three in the gallery
   for (const el of clips) {
     assert.match(hy(el).attr("src"), /^\/apps\/hyathlete\/move-[a-z-]+\.mp4$/);
     assert.equal(hy(el).attr("preload"), "none");
