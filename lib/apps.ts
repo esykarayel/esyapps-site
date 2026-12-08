@@ -43,7 +43,7 @@ export const apps: App[] = [
     },
     headline: "Script. Scenes. Voice. Captions.",
     lead: "AutoNarrate turns a character or topic prompt into a finished, narrated and captioned video. You approve the script and the scenes before anything is rendered.",
-    theme: ["#0b0e13", "#161a22", "#34d399", "#8af0c8"],
+    theme: ["#0b0c0f", "#17191e", "#c5ccd8", "#f2f5fa"],
     features: [
       {
         icon: "spark",

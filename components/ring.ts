@@ -4,10 +4,12 @@
 // only runs when scripts do, and adds `ring-on` to the section.
 
 const TAU = Math.PI * 2;
-/** how much bigger the front card is than one at the side of the ring */
+/** how much smaller a card at the side of the ring is than the front one */
 const GROW = 0.1;
 /** how far (px) the front card steps out of the ring towards the viewer */
 const LIFT = 90;
+// The front card sits exactly on the screen plane at scale 1, so its text and
+// icon are drawn at native resolution; every other card is only ever smaller.
 /** seconds for the ring to drift from one card to the next on its own */
 const DRIFT = 6;
 
@@ -65,7 +67,7 @@ export function mountRing(car: HTMLElement, reduce: boolean): () => void {
       // one coming round to the front steps out of the ring and grows, like a
       // card dealt towards you, and sinks back as the next one takes its place
       const near = Math.pow(Math.max(cos, 0), 6);
-      el.style.transform = `translate3d(${(sin * r).toFixed(1)}px,0,${((cos - 1) * r + (phone ? 0 : near * LIFT)).toFixed(1)}px) scale(${(phone ? 0.92 + near * 0.08 : 1 + near * GROW).toFixed(4)})`;
+      el.style.transform = `translate3d(${(sin * r).toFixed(1)}px,0,${((cos - 1) * r - (phone ? 0 : (1 - near) * LIFT)).toFixed(1)}px) scale(${(1 - (1 - near) * (phone ? 0.08 : GROW)).toFixed(4)})`;
       el.style.zIndex = String(Math.round(cos * 100) + 100);
       // cards dim as they recede; on phones the far ones leave the stage
       el.style.setProperty("--dim", ((1 - cos) * 0.36).toFixed(3));
