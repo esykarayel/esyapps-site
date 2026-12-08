@@ -812,6 +812,7 @@ export const apps: App[] = [
       ["5", "languages"],
     ],
     email: "info@esyapps.com",
+    privacy: "/annura/privacy/",
   },
   {
     slug: "hilalia",
@@ -854,6 +855,7 @@ export const apps: App[] = [
       ["2027", "Ramadan"],
     ],
     email: "info@esyapps.com",
+    privacy: "/hilalia/privacy/",
   },
 ];
 
