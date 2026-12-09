@@ -179,7 +179,8 @@ function Device({ app, shot }: { app: App; shot?: Shot }) {
         <div className="phone3d">
           <img
             src={img.src}
-            srcSet={`${img.src} 1x, ${img.src2x} 2x`}
+            srcSet={`${img.src.replace(/\.webp$/, "-600w.webp")} 600w, ${img.src} ${img.w}w, ${img.src.replace(/\.webp$/, "-1200w.webp")} 1200w, ${img.src2x} ${img.w * 2}w`}
+            sizes="(max-width: 980px) 340px, 462px"
             width={img.w}
             height={img.h}
             alt={
