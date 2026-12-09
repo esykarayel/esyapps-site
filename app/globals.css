@@ -2434,6 +2434,10 @@ html:not(.scrub) .scroll-progress {
   .app-hero-copy > :nth-child(6) {
     animation-delay: 0.58s;
   }
+  /* the heading is the largest text on the page: it slides in but is painted from the first frame */
+  .app-hero-copy > h1 {
+    animation-name: hero-slide;
+  }
   .app-hero .device {
     animation: device-in 1.4s var(--ease) 0.3s backwards;
   }
@@ -2452,6 +2456,11 @@ html:not(.scrub) .scroll-progress {
     translate: 0 36px;
   }
 }
+@keyframes hero-slide {
+  from {
+    translate: 0 36px;
+  }
+}
 @keyframes hero-pop {
   from {
     opacity: 0;
@@ -2461,7 +2470,6 @@ html:not(.scrub) .scroll-progress {
 }
 @keyframes device-in {
   from {
-    opacity: 0;
     translate: 90px 110px;
     rotate: 10deg;
     scale: 0.9;
