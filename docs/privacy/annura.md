@@ -79,7 +79,7 @@ Annura ist eine App für Ziele und Gewohnheiten von EsyApps. Sie funktioniert oh
 
 **Fotos.** Annura liest ein Foto nur, wenn du es für ein Vision Board auswählst, und speichert ein Bild nur dann in deiner Fotomediathek, wenn du auf Speichern tippst. Fotos werden nirgendwohin hochgeladen.
 
-**Kalender und Widgets.** Wenn du bei einer Erinnerung "Auch in meinen Kalender eintragen" einschaltest, fragt Annura nach Kalenderzugriff und trägt diese Erinnerung in seinen eigenen Kalender "Annura" auf deinem Handy ein. Andere Termine liest es nicht. Widgets auf dem Home- und Sperrbildschirm zeigen deine Ringe und heutigen Ziele aus Daten, die auf deinem Handy gespeichert sind.
+**Kalender und Widgets.** Wenn du bei einer Erinnerung „Auch in meinen Kalender eintragen“ einschaltest, fragt Annura nach Kalenderzugriff und trägt diese Erinnerung in seinen eigenen Kalender „Annura“ auf deinem Handy ein. Andere Termine liest es nicht. Widgets auf dem Home- und Sperrbildschirm zeigen deine Ringe und heutigen Ziele aus Daten, die auf deinem Handy gespeichert sind.
 
 **Erinnerungen.** Erinnerungen werden lokal auf deinem Gerät geplant. Wir betreiben keinen Push-Server.
 
