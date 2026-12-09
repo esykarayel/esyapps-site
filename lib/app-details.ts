@@ -443,7 +443,7 @@ export const details: Record<string, Detail> = {
     faq: [
       [
         "What does it cost?",
-        "The Free plan stays free. Plus, Pro and Ultra are subscriptions bought in the app through the App Store or Google Play. Plus starts with a 1-month free trial, Pro and Ultra with 7 days. Prices are shown in the app and on the stores, in your own country's currency.",
+        "The Free plan stays free. Plus, Pro and Ultra are subscriptions bought in the app through the App Store or Google Play. Before you confirm, the store shows the free trial you are eligible for and the date of the first charge. Prices are shown in the app and on the stores, in your own country's currency.",
       ],
       [
         "What is in the Free plan?",
