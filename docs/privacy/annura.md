@@ -9,7 +9,7 @@ Annura is a goal and habit tracker made by EsyApps. We built it to work without 
 
 **Photos.** Annura reads a photo only when you pick it for a vision board. It saves an image to your photo library only when you tap save. Photos are not uploaded anywhere.
 
-**Calendar and widgets.** If you turn on "Also add to my calendar" for a reminder, Annura asks for calendar access and writes that reminder to its own "Annura" calendar on your phone. It does not read your other events. Home and lock screen widgets show your rings and today's goals from data stored on your phone.
+**Calendar and widgets.** If you turn on "Also add to my calendar" for a reminder, Annura asks for calendar access and writes that reminder to its own "Annura" calendar on your phone. If your phone keeps its calendars in an account such as iCloud or Google, this separate calendar is stored and synced there like your other calendars; Annura never writes into any other calendar. It does not read your other events. Home and lock screen widgets show your rings and today's goals from data stored on your phone.
 
 **Reminders.** Reminders are scheduled locally on your device. We do not run a push notification server.
 
@@ -44,7 +44,7 @@ Annura, EsyApps tarafından yapılmış bir hedef ve alışkanlık takip uygulam
 
 **Fotoğraflar.** Annura bir fotoğrafı yalnız sen vision board için seçtiğinde okur. Galeriye yalnız sen kaydet dediğinde görsel kaydeder. Fotoğraflar hiçbir yere yüklenmez.
 
-**Takvim ve widget'lar.** Bir hatırlatıcı için "Takvimime de ekle"yi açarsan Annura takvim izni ister ve o hatırlatıcıyı telefonundaki kendi "Annura" takvimine yazar. Diğer etkinliklerini okumaz. Ana ekran ve kilit ekranı widget'ları halkalarını ve bugünkü hedeflerini telefonunda saklanan verilerden gösterir.
+**Takvim ve widget'lar.** Bir hatırlatıcı için "Takvimime de ekle"yi açarsan Annura takvim izni ister ve o hatırlatıcıyı telefonundaki kendi "Annura" takvimine yazar. Telefonun takvimlerini iCloud ya da Google gibi bir hesapta tutuyorsa bu ayrı takvim de diğer takvimlerin gibi o hesapta saklanır ve eşitlenir; Annura başka hiçbir takvime yazmaz. Diğer etkinliklerini okumaz. Ana ekran ve kilit ekranı widget'ları halkalarını ve bugünkü hedeflerini telefonunda saklanan verilerden gösterir.
 
 **Hatırlatıcılar.** Hatırlatıcılar cihazında yerel olarak zamanlanır. Bildirim sunucusu kullanmıyoruz.
 
@@ -79,7 +79,7 @@ Annura ist eine App für Ziele und Gewohnheiten von EsyApps. Sie funktioniert oh
 
 **Fotos.** Annura liest ein Foto nur, wenn du es für ein Vision Board auswählst, und speichert ein Bild nur dann in deiner Fotomediathek, wenn du auf Speichern tippst. Fotos werden nirgendwohin hochgeladen.
 
-**Kalender und Widgets.** Wenn du bei einer Erinnerung „Auch in meinen Kalender eintragen“ einschaltest, fragt Annura nach Kalenderzugriff und trägt diese Erinnerung in seinen eigenen Kalender „Annura“ auf deinem Handy ein. Andere Termine liest es nicht. Widgets auf dem Home- und Sperrbildschirm zeigen deine Ringe und heutigen Ziele aus Daten, die auf deinem Handy gespeichert sind.
+**Kalender und Widgets.** Wenn du bei einer Erinnerung „Auch in meinen Kalender eintragen“ einschaltest, fragt Annura nach Kalenderzugriff und trägt diese Erinnerung in seinen eigenen Kalender „Annura“ auf deinem Handy ein. Wenn dein Handy seine Kalender in einem Konto wie iCloud oder Google führt, wird dieser separate Kalender wie deine anderen Kalender dort gespeichert und synchronisiert; in andere Kalender schreibt Annura nie. Andere Termine liest es nicht. Widgets auf dem Home- und Sperrbildschirm zeigen deine Ringe und heutigen Ziele aus Daten, die auf deinem Handy gespeichert sind.
 
 **Erinnerungen.** Erinnerungen werden lokal auf deinem Gerät geplant. Wir betreiben keinen Push-Server.
 
@@ -114,7 +114,7 @@ Annura est une application de suivi d'objectifs et d'habitudes créée par EsyAp
 
 **Photos.** Annura lit une photo seulement quand tu la choisis pour un vision board, et enregistre une image dans ta photothèque seulement quand tu appuies sur Enregistrer. Les photos ne sont envoyées nulle part.
 
-**Calendrier et widgets.** Si tu actives « Ajouter aussi à mon calendrier » pour un rappel, Annura demande l'accès au calendrier et écrit ce rappel dans son propre calendrier « Annura » sur ton téléphone. Il ne lit pas tes autres événements. Les widgets de l'écran d'accueil et de l'écran verrouillé affichent tes anneaux et tes objectifs du jour à partir des données stockées sur ton téléphone.
+**Calendrier et widgets.** Si tu actives « Ajouter aussi à mon calendrier » pour un rappel, Annura demande l'accès au calendrier et écrit ce rappel dans son propre calendrier « Annura » sur ton téléphone. Si ton téléphone garde ses calendriers dans un compte comme iCloud ou Google, ce calendrier séparé y est enregistré et synchronisé comme tes autres calendriers ; Annura n'écrit jamais dans un autre calendrier. Il ne lit pas tes autres événements. Les widgets de l'écran d'accueil et de l'écran verrouillé affichent tes anneaux et tes objectifs du jour à partir des données stockées sur ton téléphone.
 
 **Rappels.** Les rappels sont programmés localement sur ton appareil. Nous n'utilisons pas de serveur de notifications push.
 
@@ -149,7 +149,7 @@ Annura es una aplicación de seguimiento de metas y hábitos creada por EsyApps.
 
 **Fotos.** Annura lee una foto solo cuando la eliges para un vision board, y guarda una imagen en tu fototeca solo cuando pulsas Guardar. Las fotos no se suben a ningún sitio.
 
-**Calendario y widgets.** Si activas «Añadir también a mi calendario» en un recordatorio, Annura pide acceso al calendario y escribe ese recordatorio en su propio calendario «Annura» en tu teléfono. No lee tus otros eventos. Los widgets de la pantalla de inicio y de bloqueo muestran tus anillos y tus metas de hoy a partir de datos guardados en tu teléfono.
+**Calendario y widgets.** Si activas «Añadir también a mi calendario» en un recordatorio, Annura pide acceso al calendario y escribe ese recordatorio en su propio calendario «Annura» en tu teléfono. Si tu teléfono guarda sus calendarios en una cuenta como iCloud o Google, este calendario aparte se guarda y sincroniza allí como tus otros calendarios; Annura nunca escribe en otro calendario. No lee tus otros eventos. Los widgets de la pantalla de inicio y de bloqueo muestran tus anillos y tus metas de hoy a partir de datos guardados en tu teléfono.
 
 **Recordatorios.** Los recordatorios se programan localmente en tu dispositivo. No usamos un servidor de notificaciones push.
 
