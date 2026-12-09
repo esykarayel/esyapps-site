@@ -14,6 +14,11 @@ const apps = appsSource
     name: block.match(/name: "([^"]+)"/)[1],
     email: block.match(/email: "([^"]+)"/)[1],
     privacy: block.match(/privacy: "([^"]+)"/)?.[1],
+    languages: [
+      ...(block.match(/^    languages: \[([^\]]+)\]/m)?.[1] ?? "").matchAll(
+        /"([a-z]+)"/g,
+      ),
+    ].map((m) => m[1]),
   }));
 const vercel = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
 const redirectFor = (p) =>
@@ -115,7 +120,14 @@ test("every app has a themed English page and a support page that export cleanly
         $("link[rel=canonical]").attr("href"),
         "https://esyapps.com" + route,
       );
-      assert.equal($("link[rel=alternate][hreflang]").length, 0, route);
+      // Translated app pages list their ?lang= variants (+ en, x-default).
+      const alt = !sub && app.languages?.length ? app.languages.length + 2 : 0;
+      assert.equal($("link[rel=alternate][hreflang]").length, alt, route);
+      if (alt)
+        assert.equal(
+          $('link[rel=alternate][hreflang="tr"]').attr("href"),
+          `https://esyapps.com${route}?lang=tr`,
+        );
       assert.match($("meta[name=robots]").attr("content"), /index, follow/);
       assert.ok($('meta[property="og:title"]').attr("content"));
       assert.equal($("form,iframe").length, 0);
@@ -295,11 +307,37 @@ test("translations preserve structure and product links; legal text stays at two
     assert.equal(m.privacy.paragraphs.length, 2);
     assert.equal(m.terms.paragraphs.length, 2);
   }
-  assert.equal(
-    (fs.readFileSync("public/sitemap.xml", "utf8").match(/<loc>/g) || [])
-      .length,
-    15 + apps.length * 2,
-  );
+  const locs = [
+    ...fs
+      .readFileSync("public/sitemap.xml", "utf8")
+      .matchAll(/<loc>([^<]+)<\/loc>/g),
+  ].map((m) => m[1]);
+  assert.equal(new Set(locs).size, locs.length);
+  for (const l of ["https://esyapps.com", "https://esyapps.com/tr/privacy"])
+    assert.ok(locs.includes(l), l);
+  for (const app of apps) {
+    assert.ok(locs.includes(`https://esyapps.com/${app.slug}`), app.slug);
+    assert.ok(
+      locs.includes(`https://esyapps.com/${app.slug}/support`),
+      app.slug,
+    );
+    if (fs.existsSync(`public/${app.slug}/privacy/index.html`))
+      assert.ok(
+        locs.includes(`https://esyapps.com/${app.slug}/privacy/`),
+        app.slug,
+      );
+  }
+  // translated app pages announce their ?lang= variants, and every app page has JSON-LD
+  for (const app of apps) {
+    const html = fs.readFileSync(`out/${app.slug}.html`, "utf8");
+    for (const l of app.languages ?? [])
+      assert.ok(
+        html.includes(`hrefLang="${l}"`) || html.includes(`hreflang="${l}"`),
+        `${app.slug} ${l}`,
+      );
+    const ld = load(html)('script[type="application/ld+json"]').html();
+    assert.equal(JSON.parse(ld).name, app.name);
+  }
 });
 test("phones are rendered 3D devices and moves play as loops", () => {
   for (const app of apps) {
@@ -353,7 +391,12 @@ test("app pages with a language switcher have every text translated", async () =
   const source = fs.readFileSync("lib/apps.ts", "utf8");
   const localized = [...source.matchAll(/slug: "([a-z]+)"[\s\S]*?email:/g)]
     .filter((m) => /languages: \[/.test(m[0]))
-    .map((m) => [m[1], [...m[0].match(/languages: \[([^\]]+)\]/)[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1])]);
+    .map((m) => [
+      m[1],
+      [...m[0].match(/languages: \[([^\]]+)\]/)[1].matchAll(/"([a-z]+)"/g)].map(
+        (x) => x[1],
+      ),
+    ]);
   assert.ok(localized.length >= 1);
   for (const [slug, langs] of localized) {
     const strings = [
@@ -362,7 +405,11 @@ test("app pages with a language switcher have every text translated", async () =
     ];
     const page = fs.readFileSync(`out/${slug}.html`, "utf8");
     for (const lang of ["en", ...langs])
-      assert.match(page, new RegExp(`data-lang="${lang}"`), `${slug} ${lang} button`);
+      assert.match(
+        page,
+        new RegExp(`data-lang="${lang}"`),
+        `${slug} ${lang} button`,
+      );
     for (const lang of langs) {
       const d = JSON.parse(
         fs.readFileSync(`public/apps/${slug}/l10n/${lang}.json`, "utf8"),

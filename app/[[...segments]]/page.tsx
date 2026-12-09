@@ -9,7 +9,7 @@ import {
   type Language,
   type Page,
 } from "@/lib/content";
-import { appBySlug, apps } from "@/lib/apps";
+import { appBySlug, apps, iconFor, type App } from "@/lib/apps";
 import LanguageLinks from "@/components/LanguageLinks";
 import Effects from "@/components/Effects";
 import Home, { Legal } from "@/components/Home";
@@ -76,7 +76,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       robots: { index: true, follow: true },
-      alternates: { canonical: url },
+      alternates: {
+        canonical: url,
+        // Translated app pages switch language on the client with ?lang=.
+        ...(!r.sub && app.languages?.length
+          ? {
+              languages: {
+                en: url,
+                ...Object.fromEntries(
+                  app.languages.map((l) => [l, `${url}?lang=${l}`]),
+                ),
+                "x-default": url,
+              },
+            }
+          : {}),
+      },
       ...og(title, description, url, "en"),
     };
   }
@@ -101,6 +115,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...og(title, description, url, r.lang),
   };
 }
+/** schema.org SoftwareApplication for an app page; "<" is escaped so the JSON cannot close the script tag. */
+function appJsonLd(app: App) {
+  const url = `${origin}/${app.slug}`;
+  const os = [app.appStore && "iOS", app.googlePlay && "Android"].filter(
+    Boolean,
+  );
+  const data = {
+    "@context": "https://schema.org",
+    "@type": app.status === "web" ? "WebApplication" : "SoftwareApplication",
+    "@id": `${url}#software`,
+    name: app.name,
+    description: `${app.tagline.en} ${app.lead}`,
+    url,
+    image: origin + iconFor(app),
+    applicationCategory:
+      app.status === "web" ? "MultimediaApplication" : "MobileApplication",
+    ...(os.length ? { operatingSystem: os.join(", ") } : {}),
+    ...(app.appStore || app.googlePlay || app.web
+      ? { installUrl: app.appStore ?? app.googlePlay ?? app.web }
+      : {}),
+    inLanguage: ["en", ...(app.languages ?? [])],
+    publisher: { "@type": "Organization", name: "ESYAPPS", url: origin },
+  };
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
 const codes = Object.fromEntries(
   languages.map((l) => [l, l.toUpperCase()]),
 ) as Record<Language, string>;
@@ -119,6 +158,12 @@ export default async function Site({ params }: Props) {
         <main id="main">
           {r.sub ? <SupportPage app={app} /> : <AppPage app={app} />}
         </main>
+        {!r.sub && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: appJsonLd(app) }}
+          />
+        )}
         <AppFooter app={app} />
         <Effects />
       </>
