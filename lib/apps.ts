@@ -546,7 +546,7 @@ export const apps: App[] = [
       {
         icon: "offline",
         title: "Offline",
-        text: "No account, no internet, no ads.",
+        text: "No account required. Playable offline. Ads and content updates use an internet connection.",
       },
       {
         icon: "globe",
@@ -668,7 +668,7 @@ export const apps: App[] = [
       {
         icon: "offline",
         title: "Offline",
-        text: "No account, no internet, no ads.",
+        text: "No account required. Playable offline. Ads and content updates use an internet connection.",
       },
       {
         icon: "globe",
@@ -729,7 +729,7 @@ export const apps: App[] = [
       {
         icon: "offline",
         title: "Offline",
-        text: "No account, no internet, no ads.",
+        text: "No account required. Playable offline. Ads and content updates use an internet connection.",
       },
       {
         icon: "globe",
