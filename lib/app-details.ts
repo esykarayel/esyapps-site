@@ -600,7 +600,7 @@ export const details: Record<string, Detail> = {
         kicker: "Yours alone",
         title: "No account. Progress stays on your device.",
         text: "Winkway requires no account. Your progress and settings stay on your device, and the game speaks English, Turkish, German, Spanish and French.",
-        note: "Optional ads are provided by Google AdMob.",
+        note: "When your privacy choices allow ads, the game requests a Google AdMob banner on launch. Rewarded videos for hints or extra tries are optional.",
         shots: [wkShots.home],
       },
     ],
