@@ -9,11 +9,13 @@ Annura is a goal and habit tracker made by EsyApps. We built it to work without 
 
 **Photos.** Annura reads a photo only when you pick it for a vision board. It saves an image to your photo library only when you tap save. Photos are not uploaded anywhere.
 
+**Calendar and widgets.** If you turn on "Also add to my calendar" for a reminder, Annura asks for calendar access and writes that reminder to its own "Annura" calendar on your phone. It does not read your other events. Home and lock screen widgets show your rings and today's goals from data stored on your phone.
+
 **Reminders.** Reminders are scheduled locally on your device. We do not run a push notification server.
 
 **App updates.** When the app starts, it may check Expo's update service (EAS Update, run by 650 Industries) for a newer version of the app's code. This request contains technical information such as your IP address, device platform and app version, but none of your goals, photos or other content.
 
-**Ads (free version).** The free version shows a banner ad provided by Google AdMob. To show and measure ads, Google may collect information such as your device's advertising identifier, IP address (from which an approximate location can be derived), device and app information, and how you interact with ads.
+**Ads (free version).** The free version shows a banner ad provided by Google AdMob, and before a free export (vision board or year sheet) a short rewarded video, also from Google AdMob. To show and measure ads, Google may collect information such as your device's advertising identifier, IP address (from which an approximate location can be derived), device and app information, and how you interact with ads.
 - On iOS, the advertising identifier is used only if you allow tracking in Apple's "App Tracking Transparency" prompt, shown just before the first ad. If you do not allow it, you still see ads, but they are not personalised using that identifier.
 - In the European Economic Area, the UK and Switzerland, a consent message from Google lets you accept or refuse personalised ads. You can change your choice later in the app's settings.
 - Google's use of data is described at https://policies.google.com/technologies/partner-sites
@@ -42,11 +44,13 @@ Annura, EsyApps tarafından yapılmış bir hedef ve alışkanlık takip uygulam
 
 **Fotoğraflar.** Annura bir fotoğrafı yalnız sen vision board için seçtiğinde okur. Galeriye yalnız sen kaydet dediğinde görsel kaydeder. Fotoğraflar hiçbir yere yüklenmez.
 
+**Takvim ve widget'lar.** Bir hatırlatıcı için "Takvimime de ekle"yi açarsan Annura takvim izni ister ve o hatırlatıcıyı telefonundaki kendi "Annura" takvimine yazar. Diğer etkinliklerini okumaz. Ana ekran ve kilit ekranı widget'ları halkalarını ve bugünkü hedeflerini telefonunda saklanan verilerden gösterir.
+
 **Hatırlatıcılar.** Hatırlatıcılar cihazında yerel olarak zamanlanır. Bildirim sunucusu kullanmıyoruz.
 
 **Uygulama güncellemeleri.** Uygulama açılırken, uygulama kodunun yeni bir sürümü var mı diye Expo'nun güncelleme hizmetine (EAS Update, 650 Industries) bakabilir. Bu istekte IP adresin, cihaz platformu ve uygulama sürümü gibi teknik bilgiler bulunur; hedeflerin, fotoğrafların ya da başka içeriğin bulunmaz.
 
-**Reklamlar (ücretsiz sürüm).** Ücretsiz sürüm Google AdMob'un sağladığı bir banner reklam gösterir. Reklamları göstermek ve ölçmek için Google; cihazının reklam kimliği, IP adresi (yaklaşık konum bundan çıkarılabilir), cihaz ve uygulama bilgileri ile reklamlarla etkileşimin gibi bilgileri toplayabilir.
+**Reklamlar (ücretsiz sürüm).** Ücretsiz sürüm Google AdMob'un sağladığı bir banner reklam, ücretsiz bir dışa aktarımdan (vision board ya da yıl çizelgesi) önce de yine Google AdMob'dan kısa bir ödüllü video gösterir. Reklamları göstermek ve ölçmek için Google; cihazının reklam kimliği, IP adresi (yaklaşık konum bundan çıkarılabilir), cihaz ve uygulama bilgileri ile reklamlarla etkileşimin gibi bilgileri toplayabilir.
 - iOS'ta reklam kimliği, yalnız ilk reklamdan hemen önce gösterilen Apple "Uygulama İzleme Şeffaflığı" penceresinde izin verirsen kullanılır. İzin vermezsen yine reklam görürsün ama bu kimlikle kişiselleştirilmez.
 - Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de Google'ın izin mesajı kişiselleştirilmiş reklamları kabul ya da reddetmeni sağlar. Seçimini sonra uygulama ayarlarından değiştirebilirsin.
 - Google'ın veri kullanımı: https://policies.google.com/technologies/partner-sites
@@ -75,11 +79,13 @@ Annura ist eine App für Ziele und Gewohnheiten von EsyApps. Sie funktioniert oh
 
 **Fotos.** Annura liest ein Foto nur, wenn du es für ein Vision Board auswählst, und speichert ein Bild nur dann in deiner Fotomediathek, wenn du auf Speichern tippst. Fotos werden nirgendwohin hochgeladen.
 
+**Kalender und Widgets.** Wenn du bei einer Erinnerung "Auch in meinen Kalender eintragen" einschaltest, fragt Annura nach Kalenderzugriff und trägt diese Erinnerung in seinen eigenen Kalender "Annura" auf deinem Handy ein. Andere Termine liest es nicht. Widgets auf dem Home- und Sperrbildschirm zeigen deine Ringe und heutigen Ziele aus Daten, die auf deinem Handy gespeichert sind.
+
 **Erinnerungen.** Erinnerungen werden lokal auf deinem Gerät geplant. Wir betreiben keinen Push-Server.
 
 **App-Updates.** Beim Start kann die App beim Update-Dienst von Expo (EAS Update, betrieben von 650 Industries) prüfen, ob es eine neuere Version des App-Codes gibt. Diese Anfrage enthält technische Angaben wie deine IP-Adresse, die Geräteplattform und die App-Version, aber keine Ziele, Fotos oder andere Inhalte.
 
-**Werbung (Gratisversion).** Die Gratisversion zeigt ein Werbebanner von Google AdMob. Um Werbung anzuzeigen und zu messen, kann Google Informationen erfassen, etwa die Werbe-ID deines Geräts, die IP-Adresse (daraus lässt sich ein ungefährer Standort ableiten), Geräte- und App-Informationen sowie deine Interaktion mit Anzeigen.
+**Werbung (Gratisversion).** Die Gratisversion zeigt ein Werbebanner von Google AdMob und vor einem kostenlosen Export (Visionboard oder Jahresbogen) ein kurzes Video mit Belohnung, ebenfalls von Google AdMob. Um Werbung anzuzeigen und zu messen, kann Google Informationen erfassen, etwa die Werbe-ID deines Geräts, die IP-Adresse (daraus lässt sich ein ungefährer Standort ableiten), Geräte- und App-Informationen sowie deine Interaktion mit Anzeigen.
 - Unter iOS wird die Werbe-ID nur verwendet, wenn du im Apple-Dialog „App-Tracking-Transparenz“ zustimmst, der direkt vor der ersten Anzeige erscheint. Ohne Zustimmung siehst du weiterhin Werbung, die aber nicht über diese ID personalisiert wird.
 - Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz kannst du personalisierte Werbung über eine Einwilligungsmeldung von Google annehmen oder ablehnen und deine Wahl später in den Einstellungen der App ändern.
 - Datennutzung durch Google: https://policies.google.com/technologies/partner-sites
@@ -108,11 +114,13 @@ Annura est une application de suivi d'objectifs et d'habitudes créée par EsyAp
 
 **Photos.** Annura lit une photo seulement quand tu la choisis pour un vision board, et enregistre une image dans ta photothèque seulement quand tu appuies sur Enregistrer. Les photos ne sont envoyées nulle part.
 
+**Calendrier et widgets.** Si tu actives « Ajouter aussi à mon calendrier » pour un rappel, Annura demande l'accès au calendrier et écrit ce rappel dans son propre calendrier « Annura » sur ton téléphone. Il ne lit pas tes autres événements. Les widgets de l'écran d'accueil et de l'écran verrouillé affichent tes anneaux et tes objectifs du jour à partir des données stockées sur ton téléphone.
+
 **Rappels.** Les rappels sont programmés localement sur ton appareil. Nous n'utilisons pas de serveur de notifications push.
 
 **Mises à jour de l'app.** Au démarrage, l'app peut interroger le service de mise à jour d'Expo (EAS Update, géré par 650 Industries) pour vérifier si une version plus récente du code existe. Cette requête contient des informations techniques comme ton adresse IP, la plateforme de l'appareil et la version de l'app, mais aucun objectif, aucune photo ni aucun autre contenu.
 
-**Publicité (version gratuite).** La version gratuite affiche une bannière publicitaire fournie par Google AdMob. Pour afficher et mesurer les annonces, Google peut collecter des informations comme l'identifiant publicitaire de ton appareil, l'adresse IP (dont on peut déduire une localisation approximative), des informations sur l'appareil et l'application, et tes interactions avec les annonces.
+**Publicité (version gratuite).** La version gratuite affiche une bannière publicitaire fournie par Google AdMob et, avant un export gratuit (tableau de vision ou feuille de l'année), une courte vidéo avec récompense, également de Google AdMob. Pour afficher et mesurer les annonces, Google peut collecter des informations comme l'identifiant publicitaire de ton appareil, l'adresse IP (dont on peut déduire une localisation approximative), des informations sur l'appareil et l'application, et tes interactions avec les annonces.
 - Sur iOS, l'identifiant publicitaire n'est utilisé que si tu l'autorises dans la fenêtre Apple « Transparence du suivi des apps », affichée juste avant la première annonce. Sinon, tu vois toujours des annonces, mais elles ne sont pas personnalisées avec cet identifiant.
 - Dans l'Espace économique européen, au Royaume-Uni et en Suisse, un message de consentement de Google te permet d'accepter ou de refuser les annonces personnalisées ; tu peux modifier ton choix plus tard dans les réglages de l'application.
 - Utilisation des données par Google : https://policies.google.com/technologies/partner-sites
@@ -141,11 +149,13 @@ Annura es una aplicación de seguimiento de metas y hábitos creada por EsyApps.
 
 **Fotos.** Annura lee una foto solo cuando la eliges para un vision board, y guarda una imagen en tu fototeca solo cuando pulsas Guardar. Las fotos no se suben a ningún sitio.
 
+**Calendario y widgets.** Si activas «Añadir también a mi calendario» en un recordatorio, Annura pide acceso al calendario y escribe ese recordatorio en su propio calendario «Annura» en tu teléfono. No lee tus otros eventos. Los widgets de la pantalla de inicio y de bloqueo muestran tus anillos y tus metas de hoy a partir de datos guardados en tu teléfono.
+
 **Recordatorios.** Los recordatorios se programan localmente en tu dispositivo. No usamos un servidor de notificaciones push.
 
 **Actualizaciones de la app.** Al iniciarse, la app puede consultar el servicio de actualizaciones de Expo (EAS Update, gestionado por 650 Industries) para ver si hay una versión más reciente del código. Esta solicitud contiene información técnica como tu dirección IP, la plataforma del dispositivo y la versión de la app, pero ninguna meta, foto ni otro contenido.
 
-**Anuncios (versión gratuita).** La versión gratuita muestra un banner de Google AdMob. Para mostrar y medir anuncios, Google puede recopilar información como el identificador de publicidad del dispositivo, la dirección IP (de la que puede deducirse una ubicación aproximada), información del dispositivo y de la aplicación, y tu interacción con los anuncios.
+**Anuncios (versión gratuita).** La versión gratuita muestra un banner de Google AdMob y, antes de una exportación gratuita (tablero de visión u hoja del año), un vídeo corto con recompensa, también de Google AdMob. Para mostrar y medir anuncios, Google puede recopilar información como el identificador de publicidad del dispositivo, la dirección IP (de la que puede deducirse una ubicación aproximada), información del dispositivo y de la aplicación, y tu interacción con los anuncios.
 - En iOS, el identificador de publicidad solo se usa si lo permites en la ventana de Apple «Transparencia de seguimiento de apps», que aparece justo antes del primer anuncio. Si no lo permites, seguirás viendo anuncios, pero no se personalizarán con ese identificador.
 - En el Espacio Económico Europeo, el Reino Unido y Suiza, un mensaje de consentimiento de Google te permite aceptar o rechazar los anuncios personalizados; puedes cambiar tu elección después en los ajustes de la aplicación.
 - Uso de datos por Google: https://policies.google.com/technologies/partner-sites
