@@ -354,7 +354,7 @@ export const details: Record<string, Detail> = {
         title: "A week of meals from our own recipes.",
         text: "The meal plan draws on a library of 331 recipes from eleven regions of the world, each with ingredients, steps and nutrition values. Answer a few questions and it plans one or two weeks to your daily target, different on training days, rest days and in race week.",
         bullets: [
-          "Choose meals, diet, cuisines and foods you don't eat; nine common allergens are never suggested once you mark them",
+          "Choose meals and cuisines, list foods you avoid and filter recipes by nine common allergens",
           "Swap any meal for another recipe that keeps the day on target",
           "Skip a meal, write your own or add one, and log it with “Eaten”",
           "A shopping list by aisle that you can share as text",
@@ -671,9 +671,8 @@ export const details: Record<string, Detail> = {
       },
       {
         kicker: "Timing Garden",
-        title: "Three advanced puzzles with gates.",
+        title: "Gates that change the timing.",
         text: "In the Timing Garden, lettered gates can hold the light for a beat. Decide which gates to activate and where to turn, and the same route lands on a different count.",
-        note: "English and Turkish. No accounts and no analytics in the current build.",
         shots: [sgShots.garden],
       },
     ],
@@ -698,7 +697,7 @@ export const details: Record<string, Detail> = {
   hushloop: game("hushloop", [
     [
       "play",
-      "Hush Loop round 42 of 120: tapping the remembered beats, shifted one slot to the right",
+      "Hush Loop round 42: tapping the remembered beats, shifted one slot to the right",
       "Your turn",
     ],
     ["lesson", "Round 1: a one-beat practice loop", "One-beat practice"],
@@ -713,7 +712,7 @@ export const details: Record<string, Detail> = {
   inkrelay: game("inkrelay", [
     [
       "trail",
-      "Ink Relay letter 34 of 120: an ink trail across the desk with a stamp, a coral gate and the envelope",
+      "Ink Relay letter 34: an ink trail across the desk with a stamp, a coral gate and the envelope",
       "Ink trail",
     ],
     ["lesson", "Practice desk: an ink well changes the nib colour", "Practice"],
@@ -817,7 +816,7 @@ export const details: Record<string, Detail> = {
         label: "Formats",
         items: ["16:9 (YouTube)", "9:16 (TikTok/Reels)", "1:1 (Square)"],
       },
-      { label: "Durations", items: ["1 min", "5 min", "10 min", "15 min"] },
+      { label: "Duration", items: ["Guest: 1 minute", "Signed in: 1–15 minutes"] },
       {
         label: "Narrator voices",
         items: [
@@ -864,12 +863,12 @@ export const details: Record<string, Detail> = {
         items: [
           "None",
           "Lo-Fi Chill",
-          "Dramatic & Tension",
+          "Dramatic & Tense",
           "Energetic & Punchy",
-          "Soft Piano",
-          "Mythology & Epic",
-          "Bedtime Lullaby",
-          "Upbeat Kids Story",
+          "Soft & Sentimental",
+          "Epic & Mythology",
+          "Kids Lullaby",
+          "Cheerful Kids",
         ],
       },
     ],

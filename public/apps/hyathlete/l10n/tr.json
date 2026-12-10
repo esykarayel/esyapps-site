@@ -1,4 +1,6 @@
 {
+"Log a pool or open-water swim with its distance, time and pace.": "Havuzda veya açık suda yaptığın yüzmenin mesafesini, süresini ve temposunu kaydet.",
+"Swim log": "Yüzme kaydı",
 "A plan built around your week and your race date, a coach that knows your data, and your watch recording every run and every station.": "Haftana ve yarış tarihine göre kurulan bir plan, verini bilen bir koç ve her koşuyu, her istasyonu kaydeden saatin.",
 "Download on the App Store": "App Store'dan İndirin",
 "Get it on Google Play": "Google Play'den indir",
@@ -150,7 +152,7 @@
 "Recipe library": "Tarif kütüphanesi",
 "A week of meals from our own recipes.": "Kendi tariflerimizden bir haftalık yemek.",
 "The meal plan draws on a library of 331 recipes from eleven regions of the world, each with ingredients, steps and nutrition values. Answer a few questions and it plans one or two weeks to your daily target, different on training days, rest days and in race week.": "Öğün planı, dünyanın on bir bölgesinden 331 tariflik bir kütüphaneden beslenir; her tarifin malzemeleri, adımları ve besin değerleri vardır. Birkaç soruyu yanıtla; günlük hedefine göre bir ya da iki haftayı planlar: antrenman günü, dinlenme günü ve yarış haftası için ayrı ayrı.",
-"Choose meals, diet, cuisines and foods you don't eat; nine common allergens are never suggested once you mark them": "Öğünleri, beslenme biçimini, mutfakları ve yemediğin yiyecekleri seç; işaretlediğin dokuz yaygın alerjen bir daha önerilmez",
+"Choose meals and cuisines, list foods you avoid and filter recipes by nine common allergens": "Öğünleri ve mutfakları seç, yemediğin gıdaları belirt ve tarifleri dokuz yaygın alerjene göre filtrele",
 "Swap any meal for another recipe that keeps the day on target": "Bir öğünü, günü hedefte tutan başka bir tarifle değiştir",
 "Skip a meal, write your own or add one, and log it with “Eaten”": "Öğünü atla, kendin yaz ya da yeni öğün ekle; “Yedim” ile kaydet",
 "A shopping list by aisle that you can share as text": "Reyonlara göre alışveriş listesi, metin olarak paylaşılabilir",
