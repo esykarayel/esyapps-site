@@ -1,4 +1,6 @@
 {
+"Log a pool or open-water swim with its distance, time and pace.": "Consigne la distance, la durée et l’allure de tes séances en piscine ou en eau libre.",
+"Swim log": "Carnet de natation",
 "A plan built around your week and your race date, a coach that knows your data, and your watch recording every run and every station.": "Un plan construit autour de ta semaine et de ta date de course, un coach qui connaît tes données, et ta montre qui enregistre chaque course et chaque station.",
 "Download on the App Store": "Télécharger dans l'App Store",
 "Get it on Google Play": "Disponible sur Google Play",
@@ -150,7 +152,7 @@
 "Recipe library": "Bibliothèque de recettes",
 "A week of meals from our own recipes.": "Une semaine de repas tirés de nos propres recettes.",
 "The meal plan draws on a library of 331 recipes from eleven regions of the world, each with ingredients, steps and nutrition values. Answer a few questions and it plans one or two weeks to your daily target, different on training days, rest days and in race week.": "Le plan de repas puise dans une bibliothèque de 331 recettes de onze régions du monde, chacune avec ses ingrédients, ses étapes et ses valeurs nutritionnelles. Réponds à quelques questions et il planifie une ou deux semaines selon ton objectif quotidien, différent les jours d’entraînement, les jours de repos et la semaine de course.",
-"Choose meals, diet, cuisines and foods you don't eat; nine common allergens are never suggested once you mark them": "Choisis les repas, le régime, les cuisines et les aliments que tu ne manges pas ; neuf allergènes courants ne sont plus jamais proposés une fois cochés",
+"Choose meals and cuisines, list foods you avoid and filter recipes by nine common allergens": "Choisis tes repas et tes cuisines, indique les aliments que tu évites et filtre les recettes selon neuf allergènes courants",
 "Swap any meal for another recipe that keeps the day on target": "Remplace un repas par une autre recette qui garde la journée dans l’objectif",
 "Skip a meal, write your own or add one, and log it with “Eaten”": "Saute un repas, écris le tien ou ajoutes-en un, et enregistre-le avec « Mangé »",
 "A shopping list by aisle that you can share as text": "Une liste de courses par rayon, à partager en texte",

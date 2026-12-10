@@ -75,7 +75,7 @@ export const apps: App[] = [
       {
         icon: "play",
         title: "Three formats",
-        text: "16:9 for YouTube, 9:16 for TikTok and Reels, or 1:1 square, from 1 to 15 minutes.",
+        text: "Choose landscape, portrait or square video. Guest videos are one minute long. Signed-in creators can set a duration from 1 to 15 minutes.",
       },
       {
         icon: "ring",
@@ -85,7 +85,7 @@ export const apps: App[] = [
       {
         icon: "globe",
         title: "7 languages",
-        text: "Publish the same story worldwide.",
+        text: "Choose English, Turkish, German, French, Spanish, Italian or Portuguese for the script, narration and captions.",
       },
     ],
     stats: [
@@ -119,6 +119,11 @@ export const apps: App[] = [
     lead: "A plan built around your week and your race date, a coach that knows your data, and your watch recording every run and every station.",
     theme: ["#080907", "#14160e", "#d6f31f", "#d9dde0"],
     features: [
+      {
+        icon: "wave",
+        title: "Swim log",
+        text: "Log a pool or open-water swim with its distance, time and pace.",
+      },
       {
         icon: "bolt",
         title: "Stations & strength",
@@ -267,6 +272,11 @@ export const apps: App[] = [
     theme: ["#0c1428", "#17223d", "#f8705f", "#35c4b3"],
     features: [
       {
+        icon: "grid",
+        title: "Hobby calendar",
+        text: "See planned and logged sessions by day, and find your hobby reminders in one list.",
+      },
+      {
         icon: "yarn",
         title: "Hobby tracker",
         text: "12 hobby types, from crochet and knitting to reading and gardening, each with its own measure: rows, pages, pieces or a unit you name.",
@@ -274,7 +284,7 @@ export const apps: App[] = [
       {
         icon: "clock",
         title: "Timer & row counter",
-        text: "Run a timer or add time afterwards. One big plus button counts rows and repeats, with undo and notes.",
+        text: "Follow a running hobby timer on your iPhone Lock Screen. The row counter tracks rows and repeats, with undo and notes.",
       },
       {
         icon: "heart",
@@ -335,6 +345,11 @@ export const apps: App[] = [
     theme: ["#071221", "#0f1f38", "#a3bcff", "#ffb08a"],
     features: [
       {
+        icon: "swap",
+        title: "Echo Bridge",
+        text: "Guide the blue light across two stars, then follow its trail home with the orange light.",
+      },
+      {
         icon: "grid",
         title: "500 levels",
         text: "Light Routes runs across ten planets, from Moon Shore to Dawn.",
@@ -352,7 +367,7 @@ export const apps: App[] = [
       {
         icon: "offline",
         title: "No account",
-        text: "Progress and settings stay on your device.",
+        text: "Level progress is saved on your device. On iOS, Game Center handles the leaderboard.",
       },
       {
         icon: "hand",
@@ -480,7 +495,7 @@ export const apps: App[] = [
       {
         icon: "target",
         title: "Timing Garden",
-        text: "Three advanced puzzles with gates that hold the light for a beat.",
+        text: "Use gates to hold the light for a beat.",
       },
       {
         icon: "heart",
@@ -488,14 +503,19 @@ export const apps: App[] = [
         text: "Send a numbered puzzle to a friend.",
       },
       {
+        icon: "offline",
+        title: "Offline play",
+        text: "Play without an account or an internet connection.",
+      },
+      {
         icon: "globe",
-        title: "5 languages",
-        text: "English, Turkish, German, French and Spanish.",
+        title: "19 languages",
+        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
       },
     ],
     stats: [
-      ["256+", "levels"],
-      ["5", "languages"],
+      ["1", "tile per beat"],
+      ["19", "languages"],
       ["iOS", "soon"],
     ],
     email: "info@esyapps.com",
@@ -525,8 +545,8 @@ export const apps: App[] = [
     features: [
       {
         icon: "grid",
-        title: "120 patterns",
-        text: "30 classic patterns and 90 crease-workshop puzzles, each with a proven minimum fold count.",
+        title: "Classic patterns",
+        text: "Learn how petals mirror and cancel. Each puzzle has a checked minimum fold count.",
       },
       {
         icon: "swap",
@@ -550,13 +570,13 @@ export const apps: App[] = [
       },
       {
         icon: "globe",
-        title: "5 languages",
-        text: "English, Turkish, German, French and Spanish.",
+        title: "19 languages",
+        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
       },
     ],
     stats: [
-      ["120", "puzzles"],
-      ["5", "languages"],
+      ["4", "fold directions"],
+      ["19", "languages"],
       ["iOS", "soon"],
     ],
     email: "info@esyapps.com",
@@ -586,8 +606,8 @@ export const apps: App[] = [
     features: [
       {
         icon: "play",
-        title: "120 loops",
-        text: "Eight hand-scored openers, then 112 more up to twelve slots long.",
+        title: "Rhythm loops",
+        text: "Start with eight hand-scored loops, then replay patterns up to twelve slots long.",
       },
       {
         icon: "clock",
@@ -610,14 +630,19 @@ export const apps: App[] = [
         text: "Play without sound or switch on soft synthesized tones.",
       },
       {
+        icon: "offline",
+        title: "Offline play",
+        text: "Play without an account or an internet connection.",
+      },
+      {
         icon: "globe",
-        title: "5 languages",
-        text: "English, Turkish, German, French and Spanish.",
+        title: "19 languages",
+        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
       },
     ],
     stats: [
-      ["120", "loops"],
-      ["5", "languages"],
+      ["12", "slots at most"],
+      ["19", "languages"],
       ["iOS", "soon"],
     ],
     email: "info@esyapps.com",
@@ -647,7 +672,7 @@ export const apps: App[] = [
     features: [
       {
         icon: "grid",
-        title: "120 letters",
+        title: "Practice desks",
         text: "From 3x3 practice desks up to 7x7, every board proven solvable.",
       },
       {
@@ -672,13 +697,13 @@ export const apps: App[] = [
       },
       {
         icon: "globe",
-        title: "5 languages",
-        text: "English, Turkish, German, French and Spanish.",
+        title: "19 languages",
+        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
       },
     ],
     stats: [
-      ["120", "letters"],
-      ["5", "languages"],
+      ["7×7", "largest desk"],
+      ["19", "languages"],
       ["iOS", "soon"],
     ],
     email: "info@esyapps.com",
@@ -733,13 +758,13 @@ export const apps: App[] = [
       },
       {
         icon: "globe",
-        title: "5 languages",
-        text: "English, Turkish, German, French and Spanish.",
+        title: "19 languages",
+        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
       },
     ],
     stats: [
       ["∞", "levels"],
-      ["5", "languages"],
+      ["19", "languages"],
       ["iOS", "soon"],
     ],
     email: "info@esyapps.com",
@@ -764,7 +789,7 @@ export const apps: App[] = [
       es: "Un año, anillo a anillo.",
     },
     headline: "Your year, ring by ring.",
-    lead: "Set a few goals for the year and grow them day by day: habits on the weekdays you choose, yearly totals to reach, and milestones planned month by month.",
+    lead: "Track weekly habits and yearly goals offline, without an account. Set a target, log your progress and watch the ring for each goal fill.",
     theme: ["#130d05", "#21170a", "#ffc24b", "#ff7a3d"],
     features: [
       {
@@ -780,7 +805,7 @@ export const apps: App[] = [
       {
         icon: "grid",
         title: "Milestones",
-        text: "Break a goal into ordered steps, usually twelve, one per month.",
+        text: "Break an annual goal into 12 monthly milestones.",
       },
       {
         icon: "ring",
@@ -795,12 +820,17 @@ export const apps: App[] = [
       {
         icon: "key",
         title: "Letter to your future self",
-        text: "Write it now; it stays sealed until the day you choose.",
+        text: "Write a letter now and open it at year end.",
       },
       {
-        icon: "clock",
-        title: "Reminders",
-        text: "A daily reminder time per goal.",
+        icon: "grid",
+        title: "40 goal templates",
+        text: "Choose a template for a weekly habit or a goal you can count.",
+      },
+      {
+        icon: "image",
+        title: "Vision boards",
+        text: "Arrange your photos as a lock screen wallpaper. You can save one board with an Annura mark for free. Pro adds unlimited boards and print-quality exports without the mark.",
       },
       {
         icon: "globe",
@@ -835,26 +865,49 @@ export const apps: App[] = [
       es: "Un compañero sereno para Ramadán.",
     },
     headline: "A quiet companion for Ramadan.",
-    lead: "Prayer times, suhoor and iftar countdowns in many languages, working fully offline.",
+    lead: "See prayer times for your location, follow the Hijri calendar and read the Quran offline throughout the year.",
     theme: ["#04141a", "#082128", "#e9c46a", "#2a9d8f"],
     features: [
-      { icon: "moon", title: "Prayer times", text: "Calculated on device." },
+      {
+        icon: "moon",
+        title: "Prayer times",
+        text: "Prayer times are calculated on your phone. Set reminders for prayers, suhoor and iftar.",
+      },
       {
         icon: "clock",
-        title: "Iftar countdown",
-        text: "Suhoor and iftar at a glance.",
+        title: "Ramadan",
+        text: "Follow the suhoor and iftar countdowns and record your fasting days.",
       },
       {
         icon: "globe",
-        title: "Many languages",
-        text: "For Muslims everywhere.",
+        title: "Quran reader",
+        text: "Read the Arabic text with translations of its meanings in nine languages. The Malay interface uses the Indonesian translation.",
       },
-      { icon: "offline", title: "Offline", text: "No account, no tracking." },
+      {
+        icon: "grid",
+        title: "Widgets",
+        text: "On iOS, see the next prayer and its countdown on the Home or Lock Screen. The Android home screen widget shows today’s prayer times for your city.",
+      },
+      {
+        icon: "target",
+        title: "Qibla compass",
+        text: "Find the direction of the Qibla from your location.",
+      },
+      {
+        icon: "check",
+        title: "Qada tracker",
+        text: "Estimate missed prayers and fasts, then record them as you make them up.",
+      },
+      {
+        icon: "ring",
+        title: "Tasbih counter",
+        text: "Count in rounds of 33, 99 or 100.",
+      },
     ],
     stats: [
-      ["Offline", "first"],
-      ["Many", "languages"],
-      ["2027", "Ramadan"],
+      ["11", "interface languages"],
+      ["9", "Quran translation languages"],
+      ["30", "days in the reading plan"],
     ],
     email: "info@esyapps.com",
     privacy: "/hilalia/privacy/",

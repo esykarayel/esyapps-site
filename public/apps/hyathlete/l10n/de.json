@@ -1,4 +1,6 @@
 {
+"Log a pool or open-water swim with its distance, time and pace.": "Erfasse Distanz, Zeit und Tempo beim Schwimmen im Becken oder im Freiwasser.",
+"Swim log": "Schwimmprotokoll",
 "A plan built around your week and your race date, a coach that knows your data, and your watch recording every run and every station.": "Ein Plan, der zu deiner Woche und deinem Renntermin passt, ein Coach, der deine Daten kennt, und deine Uhr, die jeden Lauf und jede Station aufzeichnet.",
 "Download on the App Store": "Laden im App Store",
 "Get it on Google Play": "Jetzt bei Google Play",
@@ -150,7 +152,7 @@
 "Recipe library": "Rezeptbibliothek",
 "A week of meals from our own recipes.": "Eine Woche Mahlzeiten aus unseren eigenen Rezepten.",
 "The meal plan draws on a library of 331 recipes from eleven regions of the world, each with ingredients, steps and nutrition values. Answer a few questions and it plans one or two weeks to your daily target, different on training days, rest days and in race week.": "Der Essensplan schöpft aus einer Bibliothek mit 331 Rezepten aus elf Regionen der Welt, jedes mit Zutaten, Schritten und Nährwerten. Beantworte ein paar Fragen, und er plant ein oder zwei Wochen passend zu deinem Tagesziel – anders an Trainingstagen, Ruhetagen und in der Rennwoche.",
-"Choose meals, diet, cuisines and foods you don't eat; nine common allergens are never suggested once you mark them": "Wähle Mahlzeiten, Ernährungsweise, Küchen und Lebensmittel, die du nicht isst; neun häufige Allergene werden nie vorgeschlagen, sobald du sie markierst",
+"Choose meals and cuisines, list foods you avoid and filter recipes by nine common allergens": "Wähle Mahlzeiten und Küchen, gib Lebensmittel an, die du meidest, und filtere Rezepte nach neun häufigen Allergenen",
 "Swap any meal for another recipe that keeps the day on target": "Tausche jede Mahlzeit gegen ein anderes Rezept, das den Tag im Ziel hält",
 "Skip a meal, write your own or add one, and log it with “Eaten”": "Mahlzeit auslassen, selbst eintragen oder hinzufügen und mit „Gegessen“ erfassen",
 "A shopping list by aisle that you can share as text": "Eine Einkaufsliste nach Regalen, die du als Text teilen kannst",
