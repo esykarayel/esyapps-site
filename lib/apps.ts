@@ -774,7 +774,7 @@ export const apps: App[] = [
   {
     slug: "annura",
     name: "Annura",
-    status: "soon",
+    status: "live",
     category: {
       en: "Goals & habits",
       tr: "Hedef ve alışkanlık",
@@ -845,6 +845,7 @@ export const apps: App[] = [
       ["5", "languages"],
     ],
     email: "info@esyapps.com",
+    appStore: "https://apps.apple.com/app/id6844064171",
     privacy: "/annura/privacy/",
   },
   {
