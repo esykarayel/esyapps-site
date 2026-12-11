@@ -392,7 +392,7 @@ export const apps: App[] = [
   {
     slug: "qilto",
     name: "QILTO",
-    status: "soon",
+    status: "live",
     category: {
       en: "Line puzzle",
       tr: "Çizgi bulmacası",
@@ -450,9 +450,10 @@ export const apps: App[] = [
     stats: [
       ["2", "taps"],
       ["500", "levels"],
-      ["iPhone + iPad", "soon"],
+      ["iPhone + iPad", "App Store"],
     ],
     email: "qilto@esyapps.com",
+    appStore: "https://apps.apple.com/app/id6842522823",
     privacy: "/qilto/privacy/",
   },
   {
