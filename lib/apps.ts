@@ -180,7 +180,7 @@ export const apps: App[] = [
   {
     slug: "marpesia",
     name: "Marpesia",
-    status: "review",
+    status: "live",
     category: {
       en: "Women's strength",
       tr: "Kadınlar için kuvvet",
@@ -243,10 +243,11 @@ export const apps: App[] = [
     stats: [
       ["86", "moves"],
       ["5", "languages"],
-      ["iOS + Android", "soon"],
+      ["iOS", "App Store"],
     ],
     languages: ["tr", "de", "fr", "es"],
     email: "marpesia@esyapps.com",
+    appStore: "https://apps.apple.com/app/id6830210664",
     privacy: "https://marpesia.esyapps.com/app-privacy",
   },
   {
