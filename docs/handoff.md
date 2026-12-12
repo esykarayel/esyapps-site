@@ -7,7 +7,7 @@ Ready for your Vercel preview/deployment step. **Not yet live.** Codex did not c
 ## Delivered
 
 - A restrained dark studio page: `#1B1D22` background, `#E5E7EB` text, emerald-family accent with lighter AA-readable link text, Fraunces headings and Inter body. Mobile single column, desktop three columns (the two YouTube cards share the third column).
-- ESYAPPS text wordmark, one-sentence introduction and Ankara, Türkiye. No legal entity designation, establishment date, team size, prices, reviews or invented usage counts.
+- ESYAPPS text wordmark and one-sentence introduction. No legal entity designation, establishment date, team size, prices, reviews or invented usage counts.
 - AutoNarrate, HyAthlete Beta with email-only request, ESYTravels and Baby Bear Bobo. No social icons or external embeds. AI transparency paragraph and direct email contact.
 - English default `/`, then `/tr`, `/de`, `/fr`, `/es`; privacy and terms in all five languages. All authored copy in messages JSON. Each legal page is two factual paragraphs, not invented liability/retention/jurisdiction terms. Elif should review these factual notices before publication, particularly actual hosting settings.
 - Language preference in localStorage, first-entry marker in sessionStorage; no cookies. Unprefixed first entries negotiate supported browser languages. Direct localized links remain stable and crawlable; bot UAs bypass negotiation. Manual language choice overrides browser preference. LocalStorage denial leaves usable navigation.

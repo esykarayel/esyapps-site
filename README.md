@@ -28,7 +28,7 @@ With the QA server still running, run `npm run audit:mobile` in another terminal
 
 `npm run build` runs `scripts/share-pages.mjs` after Next exports the site. It writes standalone HTML and JPEGs directly to `out/`. Use `npm run serve` to check these routes locally. They are unavailable in `next dev`.
 
-Live App Store apps get `/<slug>/get` and `/<slug>/get-tr`. Additional suffixes follow the app's translated pages in `lib/apps.ts`. The preview images use `/apps/<slug>/og-v1-<lang>.jpg`. Bump the image version when replacing artwork to avoid stale image caches.
+Live App Store apps get `/<slug>/get` and `/<slug>/get-tr`. Additional suffixes follow the app's translated pages in `lib/apps.ts`. The preview images use `/apps/<slug>/og-<version>-<lang>.jpg`. Share slogans and image versions are maintained in `scripts/share-copy.mjs`. Bump the version when replacing artwork to avoid stale image caches.
 
 With the QA server running, use a second terminal for these checks.
 

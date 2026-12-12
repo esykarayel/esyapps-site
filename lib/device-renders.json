@@ -77,6 +77,10 @@
     "a": [
       681,
       1403
+    ],
+    "hero": [
+      681,
+      1403
     ]
   },
   "hyathlete/nutrition": {
@@ -96,42 +100,6 @@
     ]
   },
   "hyathlete/recovery": {
-    "a": [
-      681,
-      1403
-    ],
-    "b": [
-      681,
-      1403
-    ]
-  },
-  "hyathlete/run": {
-    "a": [
-      681,
-      1403
-    ]
-  },
-  "hyathlete/share": {
-    "a": [
-      681,
-      1403
-    ],
-    "b": [
-      681,
-      1403
-    ]
-  },
-  "hyathlete/strategy": {
-    "a": [
-      681,
-      1403
-    ]
-  },
-  "hyathlete/today": {
-    "hero": [
-      853,
-      1597
-    ],
     "a": [
       681,
       1403

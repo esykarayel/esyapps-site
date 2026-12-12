@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { load } from "cheerio";
 import sharp from "sharp";
+import { shareCopy } from "./share-copy.mjs";
 import { apps } from "../lib/apps.ts";
 
 const origin = "https://esyapps.com";
@@ -19,7 +20,7 @@ for (const app of apps.filter((a) => a.status === "live" && a.appStore)) {
   for (const lang of new Set(["en", "tr", ...(app.languages ?? [])])) {
     const path = "/" + app.slug + (lang === "en" ? "/get" : "/get-" + lang);
     const $ = load(await (await get(path, "text/html")).text());
-    const image = `/apps/${app.slug}/og-v1-${lang}.jpg`;
+    const { image, line, title } = shareCopy(app, lang);
     const meta = (key) => {
       const attr = key.startsWith("og:") ? "property" : "name";
       const nodes = $(`head meta[${attr}="${key}"]`);
@@ -32,7 +33,10 @@ for (const app of apps.filter((a) => a.status === "live" && a.appStore)) {
     assert.equal($('meta[http-equiv="refresh"]').length, 0);
     assert.equal(meta("og:url"), origin + path);
     assert.equal(meta("og:type"), "website");
-    assert.equal(meta("og:title"), `${app.name} · ${app.category[lang]}`);
+    assert.equal(meta("og:title"), title);
+    assert.equal($("title").text(), title);
+    assert.equal($("main p").text(), line);
+    assert.equal(meta("og:image:alt"), title);
     assert.equal(meta("og:description"), meta("description"));
     assert.equal(meta("og:image"), origin + image);
     assert.equal(meta("og:image:type"), "image/jpeg");

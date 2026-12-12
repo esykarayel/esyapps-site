@@ -24,12 +24,12 @@ function text(value, x, y, size, stroke, color, maxWidth) {
 
 // Only use real screenshots. Apps with concept renders get a large icon instead.
 const screens = {
-  hyathlete: "today",
+  hyathlete: "haftam",
   yumika: "hob",
   winkway: "swap",
   qilto: "hero",
 };
-export async function shareImage(app, lang, file) {
+export async function shareImage(app, line, file) {
   const [bg, , accent, secondary] = app.theme;
   const screen = screens[app.slug];
   const size = screen ? 128 : 330;
@@ -61,7 +61,6 @@ export async function shareImage(app, lang, file) {
       top: 38,
     });
   }
-  const line = app.tagline[lang];
   const split =
     line.length > 27 ? line.lastIndexOf(" ", Math.ceil(line.length * 0.6)) : -1;
   const lines =

@@ -113,11 +113,6 @@ const hyMove = (name: string, alt: string, caption: string) =>
   });
 
 const hyShots = {
-  today: hy(
-    "today",
-    "HyAthlete Today screen: the week strip, start a session, recovery score and race tools",
-    "Today",
-  ),
   week: hy(
     "haftam",
     "Plan: this week's sessions day by day, under the active 12-week plan",
@@ -133,25 +128,10 @@ const hyShots = {
     "Coach offering plan options: sessions a week, one recommended",
     "Coach",
   ),
-  run: hy(
-    "run",
-    "Run detail with the GPS route, total time and heart rate",
-    "Run detail",
-  ),
-  share: hy(
-    "share",
-    "Share card with the route, distance, time and pace",
-    "Share card",
-  ),
   nutrition: hy(
     "nutrition",
     "Nutrition today: calories, protein, carbs, fat and water",
     "Nutrition",
-  ),
-  strategy: hy(
-    "strategy",
-    "Race strategy with a target for each station and run",
-    "Race strategy",
   ),
   recovery: hy(
     "recovery",
@@ -309,7 +289,7 @@ const hyMoves = [
 
 export const details: Record<string, Detail> = {
   hyathlete: {
-    hero: hyShots.today,
+    hero: hyShots.week,
     film: { dir: "/apps/hyathlete/film", label: "HyAthlete intro film" },
     credit: "Screens from the app, with example data.",
     stories: [
@@ -352,7 +332,7 @@ export const details: Record<string, Detail> = {
       {
         kicker: "Recipe library",
         title: "A week of meals from our own recipes.",
-        text: "The meal plan draws on a library of 331 recipes from eleven regions of the world, each with ingredients, steps and nutrition values. Answer a few questions and it plans one or two weeks to your daily target, different on training days, rest days and in race week.",
+        text: "The meal plan draws on a library of 331 recipes, each with ingredients, steps and nutrition values. Answer a few questions and it plans one or two weeks to your daily target, different on training days, rest days and in race week.",
         bullets: [
           "Choose meals and cuisines, list foods you avoid and filter recipes by nine common allergens",
           "Swap any meal for another recipe that keeps the day on target",
@@ -363,21 +343,15 @@ export const details: Record<string, Detail> = {
         shots: [],
         figures: [
           ["331", "recipes"],
-          ["11", "regions"],
+          ["9", "allergens"],
           ["5", "languages"],
         ],
         tags: [
-          "Turkish",
-          "Mediterranean",
-          "Middle East and North Africa",
-          "Europe",
-          "East Asia",
-          "India and South Asia",
-          "Southeast Asia",
-          "Latin America",
-          "North America",
-          "Africa",
-          "International",
+          "Ingredients",
+          "Instructions",
+          "Nutrition facts",
+          "Meal swaps",
+          "Shopping list",
         ],
       },
       {
@@ -389,13 +363,13 @@ export const details: Record<string, Detail> = {
           "A HyAthlete app for Garmin watches",
           "On Android, watch data comes in through Health Connect",
         ],
-        shots: [hyShots.watchReady, hyShots.watchStation],
+        shots: [hyShots.watchStation],
       },
       {
         kicker: "Runs",
         title: "Every run, with its route.",
         text: "The GPS route on the map, km splits and heart rate on one screen, from your watch or your phone. When you are done, pick Card, Sticker or Collage and add it to your Instagram Story with one tap.",
-        shots: [hyShots.run, hyShots.share],
+        shots: [hyShots.watchReady],
       },
       {
         kicker: "Nutrition",
@@ -416,19 +390,16 @@ export const details: Record<string, Detail> = {
           "Race strategy: a target for every station and every 1 km run, from your own sessions (Ultra)",
           "Recovery analysis: HRV, resting heart rate and sleep against your own last 7 and 28 days (Ultra)",
         ],
-        shots: [hyShots.strategy, hyShots.recovery],
+        shots: [hyShots.recovery],
       },
     ],
     gallery: [
-      hyShots.today,
       hyShots.week,
       hyShots.calendar,
       hyShots.coach,
       ...hyMoves,
-      hyShots.run,
-      hyShots.share,
+      hyShots.watchReady,
       hyShots.nutrition,
-      hyShots.strategy,
       hyShots.recovery,
     ],
     platforms: [

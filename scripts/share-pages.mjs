@@ -2,6 +2,7 @@
 // receive all metadata in the first response, without React or language negotiation.
 import fs from "node:fs";
 import { apps, iconFor } from "../lib/apps.ts";
+import { shareCopy } from "./share-copy.mjs";
 import { shareImage } from "./share-image.mjs";
 
 const origin = "https://esyapps.com";
@@ -52,8 +53,8 @@ function escape(text) {
     .replaceAll(">", "&gt;");
 }
 
-function page(app, lang, path, image) {
-  const title = escape(`${app.name} · ${app.category[lang]}`);
+function page(app, lang, path, { title: rawTitle, line, image }) {
+  const title = escape(rawTitle);
   const desc = escape(description(app, lang));
   const [ios, android] = labels[lang];
   const [bg, surface, accent] = app.theme;
@@ -97,7 +98,7 @@ a+a{margin-top:.85rem;background:${surface};color:white;box-shadow:inset 0 0 0 1
 <main>
 <img src="${iconFor(app)}" alt="" width="124" height="124">
 <h1>${escape(app.name)}</h1>
-<p>${escape(app.tagline[lang])}</p>
+<p>${escape(line)}</p>
 <a id="ios" href="${escape(app.appStore)}">${ios}</a>
 ${app.googlePlay ? `<a id="android" href="${escape(app.googlePlay)}">${android}</a>` : ""}
 </main>
@@ -119,9 +120,9 @@ let count = 0;
 for (const app of apps.filter((a) => a.status === "live" && a.appStore)) {
   for (const lang of new Set(["en", "tr", ...(app.languages ?? [])])) {
     const path = `/${app.slug}/get${lang === "en" ? "" : "-" + lang}`;
-    const image = `/apps/${app.slug}/og-v1-${lang}.jpg`;
-    await shareImage(app, lang, "out" + image);
-    fs.writeFileSync("out" + path + ".html", page(app, lang, path, image));
+    const copy = shareCopy(app, lang);
+    await shareImage(app, copy.line, "out" + copy.image);
+    fs.writeFileSync("out" + path + ".html", page(app, lang, path, copy));
     count++;
   }
 }

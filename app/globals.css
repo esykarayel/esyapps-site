@@ -1807,7 +1807,7 @@ p {
 .media-watch .frame {
   width: min(44%, 230px);
 }
-.media-watch .frame:last-child {
+.media-watch.n2 .frame:last-child {
   margin-top: 44px;
 }
 .story-media.media-card {
@@ -2053,7 +2053,7 @@ p {
     width: min(78%, 280px);
   }
   .media-phone.n2 .frame:last-child,
-  .media-watch .frame:last-child {
+  .media-watch.n2 .frame:last-child {
     margin-top: 32px;
   }
   .faq-list summary {
