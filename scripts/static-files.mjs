@@ -20,10 +20,9 @@ const paths = [
   ...slugs.flatMap((s) => [
     `https://esyapps.com/${s}`,
     `https://esyapps.com/${s}/support`,
-    // first-party privacy pages kept as static files under public/<slug>/privacy
-    ...(fs.existsSync(`public/${s}/privacy/index.html`)
-      ? [`https://esyapps.com/${s}/privacy/`]
-      : []),
+    ...["privacy", "app-privacy", "terms"]
+      .filter((kind) => fs.existsSync(`public/${s}/${kind}/index.html`))
+      .map((kind) => `https://esyapps.com/${s}/${kind}/`),
   ]),
 ];
 fs.writeFileSync(

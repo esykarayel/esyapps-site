@@ -1,5 +1,4 @@
-// Builds the static /<slug>/privacy/ pages for Annura and Hilalia from the
-// policy texts in docs/privacy/<slug>.md (written by the app teams; do not reword here).
+// Static legal documents. Edit the matching docs/{privacy,terms} source.
 import fs from "node:fs";
 
 const LANGS = {
@@ -10,13 +9,18 @@ const LANGS = {
   Español: ["es", "Español"],
 };
 const PAGES = {
-  annura: { name: "Annura" },
-  hilalia: {
+  "annura/terms": { name: "Annura", type: "terms" },
+  "annura/privacy": { name: "Annura" },
+  "marpesia/app-privacy": { name: "Marpesia" },
+  "yumika/app-privacy": { name: "Yumika" },
+  "hyathlete/app-privacy": { name: "HyAthlete" },
+  "winkway/app-privacy": { name: "Winkway" },
+  "hilalia/privacy": {
     name: "Hilalia",
     // The Hilalia text has no per-language title or date line; the source file's header gives both.
     head: {
-      en: ["Privacy Policy", "Last updated: 8 December 2026"],
-      tr: ["Gizlilik Politikası", "Son güncelleme: 8 Aralık 2026"],
+      en: ["Privacy Policy", "Last updated: 12 December 2026"],
+      tr: ["Gizlilik Politikası", "Son güncelleme: 12 Aralık 2026"],
     },
   },
 };
@@ -48,8 +52,11 @@ function body(md) {
   return out;
 }
 
-for (const [slug, page] of Object.entries(PAGES)) {
-  const src = fs.readFileSync(`docs/privacy/${slug}.md`, "utf8");
+for (const [route, page] of Object.entries(PAGES)) {
+  const slug = route.split("/")[0];
+  const kind = page.type || "privacy";
+  const title = kind === "terms" ? "Terms of Use" : "Privacy Policy";
+  const src = fs.readFileSync(`docs/${kind}/${slug}.md`, "utf8");
   const sections = src.split(/^---\s*$/m).map((s) => s.trim()).filter(Boolean).map((s) => {
     const [first, ...rest] = s.split("\n");
     const [id, label] = LANGS[first.replace(/^## /, "").trim()];
@@ -59,13 +66,18 @@ for (const [slug, page] of Object.entries(PAGES)) {
     return { id, label, html: html.join("\n") };
   });
   const nav = sections.map((s) => `<a href="#${s.id}" lang="${s.id}">${s.label}</a>`).join("");
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.name} · Privacy Policy</title><link rel="stylesheet" href="/qilto/style.css"></head><body><main>
-<h1>${page.name}. Privacy</h1>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.name} · ${title}</title><link rel="stylesheet" href="/qilto/style.css"><style>main{overflow-wrap:anywhere}section{scroll-margin-top:1rem}nav{flex-wrap:wrap}a:focus-visible{outline:2px solid currentColor}</style></head><body><main>
+<h1>${page.name} · ${title}</h1>
 <nav style="position:static">${nav}</nav>
 ${sections.map((s) => `\n<section id="${s.id}" lang="${s.id}">\n${s.html}\n</section>`).join("\n")}
 </main></body></html>
 `;
-  fs.mkdirSync(`public/${slug}/privacy`, { recursive: true });
-  fs.writeFileSync(`public/${slug}/privacy/index.html`, html);
-  console.log(slug, sections.map((s) => s.id).join(" "), html.length);
+  const file = `public/${route}/index.html`;
+  if (process.argv.includes("--check")) {
+    if (fs.readFileSync(file, "utf8") !== html) throw new Error("Outdated legal page " + route);
+  } else {
+    fs.mkdirSync(`public/${route}`, { recursive: true });
+    fs.writeFileSync(file, html);
+  }
+  console.log(route, sections.map((s) => s.id).join(" "));
 }

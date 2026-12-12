@@ -2,7 +2,7 @@
 
 **Hilalia: Prayer & Ramadan** ("Hilalia") is made by EsyApps. This policy explains what data the app uses.
 
-**Short version:** Hilalia has no accounts and no servers of its own. Prayer times, the Hijri calendar, Qibla and the Quran all work on your device. We do not collect, store or sell your personal data. Two outside services receive limited technical data, as described below: Google (AdMob) for ad consent and advertising, and Expo for app updates.
+**In brief.** Hilalia does not require an account. Prayer times, the calendar, Qibla and reading progress work on your device. Advertising, consent and app updates can involve outside providers as explained below.
 
 ### What stays on your device
 - **Location.** If you tap "Use my location", the app reads your location once, only while you are using it, to calculate prayer times and the Qibla direction. It is saved on your device so the times keep working offline. We never receive it. You can instead pick a city from the built-in list, and the app works without location permission. Background location is never requested.
@@ -11,8 +11,8 @@
 - **Settings and progress.** Language, calculation method, reminders, Quran reading progress, fasting and good-deed checklists are stored only on your device. Deleting the app deletes them.
 - **Notifications.** Prayer, sahur and iftar reminders are local notifications scheduled on your device. No push server is used.
 
-### Advertising (Google AdMob)
-Hilalia shows a small banner ad on some screens (never on prayer times, Quran or dua screens). Ads are provided by Google AdMob and are requested as **non-personalized**: they are not based on your interests or history. To show ads, limit how often you see them, measure them and prevent fraud, Google may process your IP address and an approximate location derived from it, device or app identifiers including the advertising identifier, which ads were shown and your interactions with them, and crash and performance diagnostics. Hilalia turns off the ad SDK's own collection of device location, so the location you allow for prayer times is not used for ads. Hilalia has no separate analytics or crash-reporting SDK. In the EEA, UK and Switzerland the app asks for consent through Google's consent form before showing ads, and you can change your choice any time in Settings > Ad privacy options. We do not use tracking across other companies' apps, so the app does not show Apple's tracking (ATT) prompt. Google's policy: https://policies.google.com/technologies/ads
+### Advertising
+On iOS and in older Android releases, Hilalia uses Google AdMob. Android releases with Unity LevelPlay use Unity Ads and Meta Audience Network for banners on Calendar, More and Zakat. Google UMP manages consent. The app requests non-personalized ads. Depending on your choices, providers may process IP address, approximate location derived from it, device and user identifiers, impressions, interactions, usage duration and diagnostics for advertising, measurement and fraud prevention. Prayer records, precise location and Zakat calculations are not sent for advertising. You can revisit privacy options in Settings where available.
 
 ### What we do not do
 - No account, sign-in or profile.
@@ -41,7 +41,7 @@ We will post any change to this policy on this page with a new date.
 
 **Hilalia: Prayer & Ramadan** ("Hilalia") EsyApps tarafından geliştirilmiştir. Bu politika uygulamanın hangi verileri kullandığını açıklar.
 
-**Kısaca:** Hilalia'da hesap yoktur, kendimize ait bir sunucu yoktur. Namaz vakitleri, Hicri takvim, kıble ve Kuran cihazında çalışır. Kişisel verini toplamayız, saklamayız, satmayız. Aşağıda anlatıldığı gibi iki dış hizmet sınırlı teknik veri alır: reklam onayı ve reklam için Google (AdMob), uygulama güncellemeleri için Expo.
+**Kısaca.** Hilalia hesap gerektirmez. Namaz vakitleri, takvim, kıble ve okuma ilerlemen cihazında çalışır. Reklam, izin ve uygulama güncelleme hizmetleri aşağıda açıklanan sağlayıcıları kullanabilir.
 
 ### Cihazında kalanlar
 - **Konum.** "Konumumu kullan"a dokunursan uygulama, yalnız kullanırken, namaz vakitlerini ve kıble yönünü hesaplamak için konumunu bir kez okur. İnternetsiz çalışmaya devam etsin diye cihazına kaydedilir. Bize hiç gelmez. İstersen yerleşik listeden şehir seçebilirsin; uygulama konum izni olmadan da çalışır. Arka planda konum hiç istenmez.
@@ -50,8 +50,8 @@ We will post any change to this policy on this page with a new date.
 - **Ayarlar ve ilerleme.** Dil, hesaplama yöntemi, hatırlatmalar, Kuran okuma ilerlemesi, oruç ve iyilik listeleri yalnız cihazında tutulur. Uygulamayı silince silinir.
 - **Bildirimler.** Namaz, sahur ve iftar hatırlatmaları cihazında kurulan yerel bildirimlerdir. Bildirim sunucusu kullanılmaz.
 
-### Reklam (Google AdMob)
-Hilalia bazı ekranlarda küçük bir banner reklam gösterir (namaz vakti, Kuran ve dua ekranlarında asla). Reklamlar Google AdMob'dan **kişiselleştirilmemiş** olarak istenir: ilgi alanlarına ya da geçmişine dayanmaz. Reklamı göstermek, ne sıklıkta gösterildiğini sınırlamak, ölçmek ve sahtekârlığı önlemek için Google IP adresini ve ondan çıkarılan yaklaşık konumu, reklam kimliği dahil cihaz ya da uygulama kimliklerini, hangi reklamların gösterildiğini ve onlarla etkileşimini, çökme ve performans teşhis verilerini işleyebilir. Hilalia, reklam SDK'sının cihaz konumunu kendisinin toplamasını kapatır; namaz vakitleri için verdiğin konum reklamda kullanılmaz. Hilalia'da ayrı bir analiz ya da çökme raporu SDK'sı yoktur. AB, İngiltere ve İsviçre'de uygulama reklam göstermeden önce Google'ın onay formuyla izin ister; seçimini istediğin zaman Ayarlar > Reklam gizliliği seçeneklerinden değiştirebilirsin. Başka şirketlerin uygulamaları arasında takip yapmadığımız için Apple'ın takip izni (ATT) penceresi gösterilmez. Google'ın politikası: https://policies.google.com/technologies/ads
+### Reklamlar
+Hilalia iOS’ta ve eski Android sürümlerinde Google AdMob kullanır. Unity LevelPlay içeren Android sürümlerinde Takvim, Diğer ve Zekât ekranlarında Unity Ads ve Meta Audience Network üzerinden banner reklamlar gösterilebilir. Google UMP izinleri yönetir. Kişiselleştirilmemiş reklam istenir. Tercihlerine göre sağlayıcılar reklam sunumu, ölçüm ve dolandırıcılığı önlemek için IP adresini, bundan çıkarılan yaklaşık konumu, cihaz ve kullanıcı kimliklerini, gösterimleri, etkileşimleri, kullanım süresini ve tanılama verilerini işleyebilir. İbadet kayıtların, kesin konumun ve zekât hesapların reklam amacıyla gönderilmez. Sunulduğu yerlerde Ayarlar bölümünden gizlilik tercihlerini değiştirebilirsin.
 
 ### Yapmadıklarımız
 - Hesap, giriş ya da profil yok.

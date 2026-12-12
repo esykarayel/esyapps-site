@@ -96,6 +96,7 @@ export function AppFooter({ app }: { app: App }) {
           <a href={`/${app.slug}`}>{app.name}</a>
           <a href={`/${app.slug}/support`}>Support</a>
           {privacy ? <a href={privacy}>Privacy</a> : null}
+          {app.slug === "annura" ? <a href="/annura/terms/">Terms</a> : null}
           <a href="/">← {m.back}</a>
         </nav>
       </div>

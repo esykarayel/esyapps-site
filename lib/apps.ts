@@ -175,7 +175,7 @@ export const apps: App[] = [
     appStore: "https://apps.apple.com/app/id6818499433",
     googlePlay:
       "https://play.google.com/store/apps/details?id=com.esyapps.hyathlete",
-    privacy: "https://hyathlete.esyapps.com/app-privacy",
+    privacy: "/hyathlete/app-privacy/",
   },
   {
     slug: "marpesia",
@@ -248,7 +248,7 @@ export const apps: App[] = [
     languages: ["tr", "de", "fr", "es"],
     email: "marpesia@esyapps.com",
     appStore: "https://apps.apple.com/app/id6830210664",
-    privacy: "https://marpesia.esyapps.com/app-privacy",
+    privacy: "/marpesia/app-privacy/",
   },
   {
     slug: "yumika",
@@ -321,7 +321,7 @@ export const apps: App[] = [
     languages: ["tr", "de", "fr", "es"],
     email: "yumika@esyapps.com",
     appStore: "https://apps.apple.com/app/id6831029996",
-    privacy: "https://yumika.esyapps.com/privacy",
+    privacy: "/yumika/app-privacy/",
   },
   {
     slug: "winkway",
@@ -388,7 +388,7 @@ export const apps: App[] = [
     ],
     email: "winkway@esyapps.com",
     appStore: "https://apps.apple.com/app/id6842216036",
-    privacy: "https://winkway.vercel.app/privacy-en",
+    privacy: "/winkway/app-privacy/",
   },
   {
     slug: "qilto",
