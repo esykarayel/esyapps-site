@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/static-files.mjs && next build",
+    "build": "node scripts/static-files.mjs && next build && node scripts/share-pages.mjs",
     "typecheck": "tsc --noEmit",
     "serve": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
