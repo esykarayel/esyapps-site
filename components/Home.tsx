@@ -66,10 +66,7 @@ export default function Home({ lang }: { lang: Language }) {
                 </a>
               </div>
             </div>
-            <div className="hero-meta">
-              <p>{m.hero.location}</p>
-              <p>{m.hero.focus}</p>
-            </div>
+            <p className="hero-meta">{m.hero.focus}</p>
           </div>
         </div>
         <a className="scroll-cue" href="#apps">

@@ -41,15 +41,11 @@ const APPS = {
   hyathlete: {
     kind: "full",
     shots: {
-      today: ["hero", "a"],
-      haftam: ["a"],
+      haftam: ["hero", "a"],
       plan: ["a", "b"],
       coach: ["a"],
-      run: ["a"],
-      share: ["a", "b"],
       nutrition: ["a"],
-      strategy: ["a"],
-      recovery: ["a", "b"],
+      recovery: ["a"],
     },
   },
   yumika: {

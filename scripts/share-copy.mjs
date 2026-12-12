@@ -37,12 +37,13 @@ export function shareCopy(app, lang) {
   const translations = slogans[app.slug];
   const slogan = translations?.[lang] ?? translations?.en;
   const line = slogan ?? app.tagline[lang];
-  // Keep existing image URLs when the rendered text hasn't changed.
-  const version = ["marpesia", "hyathlete", "yumika", "winkway"].includes(
-    app.slug,
-  )
-    ? "v2"
-    : "v1";
+  const version =
+    {
+      hyathlete: "v3",
+      marpesia: "v2",
+      yumika: "v2",
+      winkway: "v2",
+    }[app.slug] ?? "v1";
   return {
     title: `${app.name} · ${slogan ?? app.category[lang]}`,
     line,

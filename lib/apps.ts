@@ -137,7 +137,7 @@ export const apps: App[] = [
       {
         icon: "grid",
         title: "Recipe library & meal plan",
-        text: "331 recipes from eleven regions. A one or two week meal plan matched to your daily target, with swaps and a shopping list.",
+        text: "331 recipes. A one or two week meal plan matched to your daily target, with swaps and a shopping list.",
       },
       {
         icon: "check",
@@ -512,7 +512,7 @@ export const apps: App[] = [
       {
         icon: "globe",
         title: "19 languages",
-        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
+        text: "Languages include Turkish, Japanese, Arabic and Portuguese.",
       },
     ],
     stats: [
@@ -573,7 +573,7 @@ export const apps: App[] = [
       {
         icon: "globe",
         title: "19 languages",
-        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
+        text: "Languages include Turkish, Japanese, Arabic and Portuguese.",
       },
     ],
     stats: [
@@ -639,7 +639,7 @@ export const apps: App[] = [
       {
         icon: "globe",
         title: "19 languages",
-        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
+        text: "Languages include Turkish, Japanese, Arabic and Portuguese.",
       },
     ],
     stats: [
@@ -700,7 +700,7 @@ export const apps: App[] = [
       {
         icon: "globe",
         title: "19 languages",
-        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
+        text: "Languages include Turkish, Japanese, Arabic and Portuguese.",
       },
     ],
     stats: [
@@ -761,7 +761,7 @@ export const apps: App[] = [
       {
         icon: "globe",
         title: "19 languages",
-        text: "Languages include Turkish, Japanese, Arabic and Brazilian Portuguese.",
+        text: "Languages include Turkish, Japanese, Arabic and Portuguese.",
       },
     ],
     stats: [

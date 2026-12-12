@@ -24,7 +24,7 @@ function text(value, x, y, size, stroke, color, maxWidth) {
 
 // Only use real screenshots. Apps with concept renders get a large icon instead.
 const screens = {
-  hyathlete: "today",
+  hyathlete: "haftam",
   yumika: "hob",
   winkway: "swap",
   qilto: "hero",
