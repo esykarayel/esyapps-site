@@ -4,7 +4,7 @@ Single-page studio website plus privacy and terms in English, Turkish, German, F
 
 ## Local use
 
-Node.js 22 or 24 and npm are required (validated with Node 24.19.0).
+Node.js 22.18+ or 24 and npm are required (validated with Node 24.19.0).
 
 ```sh
 npm ci
@@ -23,6 +23,21 @@ npm run serve
 The export is `out/`; the QA server is http://localhost:8091. It serves clean URLs and gzip, similar to CDN delivery. `scripts/serve.mjs` is a local test utility, NOT an application backend and is not deployed.
 
 With the QA server still running, run `npm run audit:mobile` in another terminal. This needs a locally installed Chrome and creates five mobile Lighthouse reports in `docs/lighthouse/`. The audit uses a separate temporary headless Chrome profile, not your signed-in browser. On Windows Chrome may release temporary profile files late; a cleanup warning does not mean an audit failed. Inspect the scores and runtimeError fields.
+
+## App share links
+
+`npm run build` runs `scripts/share-pages.mjs` after Next exports the site. It writes standalone HTML and JPEGs directly to `out/`. Use `npm run serve` to check these routes locally. They are unavailable in `next dev`.
+
+Live App Store apps get `/<slug>/get` and `/<slug>/get-tr`. Additional suffixes follow the app's translated pages in `lib/apps.ts`. The preview images use `/apps/<slug>/og-v1-<lang>.jpg`. Bump the image version when replacing artwork to avoid stale image caches.
+
+With the QA server running, use a second terminal for these checks.
+
+```sh
+node scripts/check-share-pages.mjs
+node scripts/check-store-links.mjs
+```
+
+The first command fetches local share documents and JPEGs. The second checks the original app page links in Chrome. Set `CHROME_PATH` if necessary.
 
 ## Content and translations
 

@@ -221,6 +221,7 @@ p {
 
 /* ───────── shader + hero ───────── */
 .shader {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -263,6 +264,7 @@ p {
   isolation: isolate;
 }
 .hero-scrim {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -1197,6 +1199,12 @@ p {
   padding-top: calc(var(--header) + 40px);
   padding-bottom: 72px;
 }
+/* Keep the links above the animated device when the hero stacks. */
+.app-hero .cta-row,
+.app-hero .cta-row .btn {
+  position: relative;
+  z-index: 1;
+}
 .app-kicker {
   display: flex;
   flex-wrap: wrap;
@@ -1238,6 +1246,7 @@ p {
   width: min(100%, 318px);
 }
 .device-halo {
+  pointer-events: none;
   position: absolute;
   inset: -18%;
   border-radius: 50%;
@@ -2163,6 +2172,7 @@ p {
   perspective: 620px;
 }
 .app-icon-glow {
+  pointer-events: none;
   position: absolute;
   inset: -34%;
   border-radius: 50%;

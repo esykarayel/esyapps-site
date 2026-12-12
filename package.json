@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/static-files.mjs && next build",
+    "build": "node scripts/static-files.mjs && next build && node scripts/share-pages.mjs",
     "typecheck": "tsc --noEmit",
     "serve": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
@@ -27,6 +27,7 @@
     "fontkit": "^2.0.4",
     "lighthouse": "^13.0.3",
     "prettier": "^3.9.8",
+    "puppeteer-core": "^25.11.0",
     "sharp": "^0.34.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5.9.3"
